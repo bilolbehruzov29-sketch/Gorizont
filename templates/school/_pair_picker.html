@@ -1,0 +1,13 @@
+{% load i18n %}
+<form method="get" class="ev-card ev-card-body mb-4 d-flex flex-wrap gap-2 align-items-end">
+  <div><label class="form-label" for="pair-select">{% trans "Класс и предмет" %}</label><select id="pair-select" name="pair" class="form-select" onchange="this.form.submit()"><option value="">{% trans "Выберите…" %}</option>
+    {% for p in pairs %}<option value="{{ p.school_class_id }}:{{ p.subject_id }}" {% if pair and pair.pk == p.pk %}selected{% endif %}>{{ p.school_class }} — {{ p.subject }}</option>{% endfor %}</select></div>
+  {% block extra %}{% endblock %}
+</form>
+{% if not pair %}
+<div class="pustoblok"><i class="bi bi-journal-check"></i>
+  {% if pairs %}<h3>{% trans "Выберите класс и предмет" %}</h3><p>{% trans "Откроется список учеников класса." %}</p>
+  <div class="d-flex flex-wrap gap-2 justify-content-center">{% for p in pairs %}<a href="?pair={{ p.school_class_id }}:{{ p.subject_id }}" class="btn btn-ghost btn-sm">{{ p.school_class }} · {{ p.subject }}</a>{% endfor %}</div>
+  {% else %}<h3>{% trans "Нагрузка не назначена" %}</h3><p>{% trans "Нагрузка не назначена — обратитесь к администратору." %}</p>{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,58 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ hw.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'school:homework' %}">{% trans "Задания" %}</a> / {{ hw.subject }}</nav>
+<div class="row g-4"><div class="col-lg-7">
+  <div class="ev-card ev-card-body mb-4">
+    <div class="d-flex gap-2 mb-2 flex-wrap"><span class="ev-chip ev-chip-primary">{{ hw.subject }}</span><span class="ev-chip {% if hw.kind == 'classwork' %}rozmetka{% endif %}">{{ hw.get_kind_display }}</span>{% source_badge hw %}
+      {% if status == 'overdue' %}<span class="ev-status st-rejected">{% trans "Просрочено" %}</span>{% elif status == 'completed' %}<span class="ev-status st-approved">{% trans "Выполнено" %}</span>{% elif status == 'in_progress' %}<span class="ev-status st-in_progress">{% trans "В процессе" %}</span>{% elif status %}<span class="ev-status st-pending">{% trans "Новое" %}</span>{% endif %}</div>
+    <h1 class="h3">{{ hw.title }}</h1>
+    <div class="d-flex flex-wrap gap-3 small text-muted mb-3"><span><i class="bi bi-person"></i> {{ hw.teacher|default:"—" }}</span><span><i class="bi bi-calendar-plus"></i> {% trans "Выдано" %} {{ hw.issue_date|date:"d.m.Y" }}</span><span><i class="bi bi-calendar-check"></i> {% trans "Срок" %} {{ hw.due_date|date:"d.m.Y" }}</span>{% if hw.school_class %}<span><i class="bi bi-people"></i> {{ hw.school_class }}</span>{% endif %}</div>
+    <div class="ev-prose">{{ hw.description|linebreaks|default:"—" }}</div>
+    {% if hw.attachment %}<a href="{% url 'school:homework_file' hw.pk 'attachment' %}" class="btn btn-ghost btn-sm"><i class="bi bi-paperclip"></i> {% trans "Файл задания" %}</a>{% endif %}
+  </div>
+  {% if not teacher_view %}
+  <div class="ev-card ev-card-body"><h2 class="h6"><i class="bi bi-stars text-primary"></i> {% trans "Помощь с заданием" %}</h2>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <a href="{% url 'ai_tutor:teacher' %}?context=school&homework={{ hw.pk }}" class="btn btn-soft"><i class="bi bi-stars"></i> {% trans "Объяснить задание (AI Teacher)" %}</a>
+      <a href="{% url 'ai_tutor:videos' %}?q={{ hw.subject|urlencode }}%20{{ hw.title|urlencode }}" class="btn btn-ghost"><i class="bi bi-play-btn"></i> {% trans "Найти видеоуроки" %}</a>
+      {% for t in textbooks %}<a href="{{ t.get_absolute_url }}" class="btn btn-ghost"><i class="bi bi-book-half"></i> {{ t.title|truncatechars:32 }}</a>{% endfor %}
+    </div>
+    {% if not textbooks %}<p class="small text-muted mt-2 mb-0">{% trans "Проверенный учебник для этого предмета пока не найден." %} <a href="{% url 'school:library' %}">{% trans "Школьная библиотека" %}</a></p>{% endif %}
+  </div>
+  {% endif %}
+</div>
+<div class="col-lg-5">
+  {% if teacher_view %}
+  <div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-inbox"></i> {% trans "Сданные работы" %}</h3><span class="ms-auto fw-semibold">{{ done }}/{{ total }}</span></div>
+    <ul class="ev-list">{% for u, p in rows %}<li class="d-block">
+      <div class="d-flex align-items-center gap-2">{% avatar u "sm" %}<span class="fw-medium">{{ u.display_name }}</span>
+        <span class="ms-auto">{% if p.status == 'completed' %}<span class="ev-status st-approved">{% trans "Сдано" %}</span>{% elif p.status == 'in_progress' %}<span class="ev-status st-in_progress">{% trans "В процессе" %}</span>{% else %}<span class="ev-status st-pending">{% trans "Не сдано" %}</span>{% endif %}</span></div>
+      {% if p.status == 'completed' %}
+        {% if p.answer %}<div class="small mt-2 p-2 rounded" style="background:var(--ev-bg-2)">{{ p.answer|linebreaksbr }}</div>{% endif %}
+        <div class="small text-muted mt-1">{{ p.completed_at|date:"d.m H:i" }}{% if p.work_file %} · <a href="{% url 'school:homework_file' hw.pk 'work' %}?student={{ u.pk }}"><i class="bi bi-paperclip"></i> {% trans "файл" %}</a>{% endif %}</div>
+      {% endif %}
+      <form method="post" class="d-flex gap-2 mt-2 align-items-center">{% csrf_token %}<input type="hidden" name="student" value="{{ u.pk }}">
+        <select name="value" class="form-select form-select-sm" style="max-width:72px" aria-label="{% trans 'Оценка' %}"><option value="">—</option>{% for v in "5432" %}<option value="{{ v }}" {% if p.grade and p.grade.value|floatformat:0 == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+        <input name="comment" class="form-control form-control-sm" maxlength="500" placeholder="{% trans 'Комментарий' %}" value="{{ p.teacher_comment }}">
+        <button class="btn btn-sm btn-primary" aria-label="{% trans 'Сохранить' %}"><i class="bi bi-check-lg"></i></button></form>
+    </li>{% empty %}<li class="ev-empty d-block small">{% trans "В классе нет учеников с подтверждённым профилем." %}</li>{% endfor %}</ul></div>
+  {% else %}
+  {% if progress.grade or progress.teacher_comment %}
+  <div class="ev-card ev-card-body mb-3"><h2 class="h6"><i class="bi bi-check2-circle text-success"></i> {% trans "Проверено учителем" %}</h2>
+    {% if progress.grade %}<span class="ev-grade g{{ progress.grade.value|floatformat:0 }} fs-5">{{ progress.grade.value|floatformat:0 }}</span>{% endif %}
+    {% if progress.teacher_comment %}<p class="mb-0 mt-2">{{ progress.teacher_comment }}</p>{% endif %}</div>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" class="ev-card ev-card-body">{% csrf_token %}<h2 class="h6">{% trans "Моя работа" %}</h2>
+    {% include "partials/form_fields.html" %}
+    {% if progress.work_file %}<p class="small"><a href="{% url 'school:homework_file' hw.pk 'work' %}"><i class="bi bi-file-earmark"></i> {% trans "Мой файл" %}</a></p>{% endif %}
+    <div class="d-flex gap-2">
+      {% if not hw.owner_id and status != 'completed' %}<button name="submit_work" value="1" class="btn btn-primary flex-fill"><i class="bi bi-send"></i> {% trans "Сдать работу" %}</button>{% endif %}
+      <button class="btn {% if hw.owner_id or status == 'completed' %}btn-primary flex-fill{% else %}btn-ghost{% endif %}">{% trans "Сохранить" %}</button>
+    </div>
+    <p class="small text-muted mt-2 mb-0"><i class="bi bi-info-circle"></i> {% if hw.owner_id %}{% trans "Личное задание — видно только вам." %}{% else %}{% trans "Учитель увидит ответ и файл на платформе «Горизонт». В eDonish работа не отправляется." %}{% endif %}</p>
+  </form>
+  {% if hw.owner_id == user.pk %}<form method="post" action="{% url 'school:homework_delete' hw.pk %}" class="mt-2" onsubmit="return confirm('{% trans "Удалить задание?" %}')">{% csrf_token %}<button class="btn btn-link text-danger btn-sm">{% trans "Удалить личное задание" %}</button></form>{% endif %}
+  {% endif %}
+</div></div>
+{% endblock %}

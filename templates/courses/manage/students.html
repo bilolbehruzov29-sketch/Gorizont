@@ -1,0 +1,26 @@
+{% extends "courses/manage/_layout.html" %}{% load i18n eduverse %}
+{% block manage %}
+<form method="post" class="ev-card ev-card-body mb-4">{% csrf_token %}<input type="hidden" name="action" value="add">
+  <div class="row g-2 align-items-end"><div class="col-md-5"><label class="form-label">{% trans "Записать ученика" %}</label>{{ add_form.student }}</div>
+  <div class="col-md-4"><label class="form-label">{% trans "Группа" %}</label>{{ add_form.group }}</div>
+  <div class="col-md-3"><button class="btn btn-primary w-100"><i class="bi bi-person-plus"></i> {% trans "Добавить" %}</button></div></div>
+</form>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Ученик" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Группа" %}</th><th>{% trans "Прогресс" %}</th><th>{% trans "Дата" %}</th><th></th></tr></thead><tbody>
+{% for e, p in rows %}<tr>
+<td><div class="d-flex align-items-center gap-2">{% avatar e.student "sm" %}<div><a href="{% url 'accounts:public_profile' e.student.username %}" class="fw-semibold">{{ e.student.display_name }}</a><div class="small text-muted">{{ e.student.email }}</div></div></div></td>
+<td>{% status_badge e.status e.get_status_display %}</td>
+<td><form method="post" class="d-flex gap-1">{% csrf_token %}<input type="hidden" name="action" value="group"><input type="hidden" name="enrollment" value="{{ e.pk }}">
+  <select name="group" class="form-select form-select-sm" onchange="this.form.submit()" style="min-width:120px"><option value="">—</option>{% for g in groups %}<option value="{{ g.pk }}" {% if e.group_id == g.pk %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select></form></td>
+<td style="min-width:120px"><div class="ev-progress"><span style="width:{{ p }}%"></span></div><div class="small text-muted">{{ p }}%</div></td>
+<td class="small text-muted">{{ e.requested_at|date:"d.m.Y" }}</td>
+<td class="text-end text-nowrap">
+  {% if e.status == 'pending' or e.status == 'rejected' %}
+  <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="enrollment" value="{{ e.pk }}"><button name="action" value="approve" class="btn btn-sm btn-success">{% trans "Подтвердить" %}</button>{% if e.status == 'pending' %} <button name="action" value="reject" class="btn btn-sm btn-outline-danger">{% trans "Отклонить" %}</button>{% endif %}</form>
+  {% elif e.status == 'approved' %}
+  <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="enrollment" value="{{ e.pk }}">
+  <button name="action" value="complete" class="btn btn-sm btn-soft" onclick="return confirm('{% trans "Завершить курс для ученика и выдать сертификат?" %}')"><i class="bi bi-award"></i></button>
+  <button name="action" value="remove" class="btn btn-sm btn-ghost text-danger" onclick="return confirm('{% trans "Исключить ученика из курса?" %}')"><i class="bi bi-person-x"></i></button></form>
+  {% endif %}
+  <a class="btn btn-sm btn-ghost" href="{% url 'notifications:conversation' e.student.pk %}"><i class="bi bi-chat"></i></a>
+</td></tr>{% empty %}<tr><td colspan="6" class="ev-empty">{% trans "Пока нет учеников." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

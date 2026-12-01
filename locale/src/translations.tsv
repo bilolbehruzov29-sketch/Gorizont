@@ -1,0 +1,1420 @@
+# ru	en	tg — edit here, then run: python manage.py build_locale
+1️⃣ Тело сохраняет покой или движение, пока на него не подействует сила. 2️⃣ F = m·a — чем больше сила, тем больше ускорение. 3️⃣ Действие равно противодействию…	1️⃣ A body stays at rest or in motion until a force acts on it. 2️⃣ F = m·a — the greater the force, the greater the acceleration. 3️⃣ Action equals reaction…	1️⃣ Ҷисм то таъсири қувва ором ё дар ҳаракат мемонад. 2️⃣ F = m·a — қувва калонтар, шитоб калонтар. 3️⃣ Таъсир ба аксуламал баробар аст…
+AI Teacher не подключён	AI Teacher is not connected	AI Teacher пайваст нест
+AI готовит объяснение…	AI is preparing an explanation…	AI шарҳ омода мекунад…
+AI не подключён (ANTHROPIC_API_KEY).	AI is not connected (ANTHROPIC_API_KEY).	AI пайваст нест (ANTHROPIC_API_KEY).
+AI не подключён: администратор должен указать ANTHROPIC_API_KEY в .env.	AI is not connected: the administrator must set ANTHROPIC_API_KEY in .env.	AI пайваст нест: маъмур бояд ANTHROPIC_API_KEY-ро дар .env нишон диҳад.
+AI объяснит содержание видео на выбранном языке, и вы сможете слушать объяснение без просмотра видео.	AI will explain the video in the selected language, and you can listen to the explanation without watching.	AI мазмуни видеоро бо забони интихобшуда шарҳ медиҳад ва шумо метавонед бе тамошо гӯш кунед.
+AI-озвучка субтитров	AI voice-over of subtitles	Овоздиҳии AI-и субтитрҳо
+AI-перевод	AI translation	Тарҷумаи AI
+AI-перевод недоступен: не задан ANTHROPIC_API_KEY.	AI translation unavailable: ANTHROPIC_API_KEY is not set.	Тарҷумаи AI дастрас нест: ANTHROPIC_API_KEY муқаррар нашудааст.
+AI-пространство	AI space	Фазои AI
+Горизонт объединяет учеников, учителей, курсы, онлайн-уроки и AI: персональный AI Teacher, видеоуроки YouTube с русскими субтитрами и озвучкой, живые занятия с доской и чатом.	Gorizont brings together students, teachers, courses, live lessons and AI: a personal AI Teacher, YouTube video lessons with Russian subtitles and voice-over, live classes with a whiteboard and chat.	Горизонт хонандагон, омӯзгорон, курсҳо, дарсҳои онлайн ва AI-ро муттаҳид мекунад: AI Teacher-и шахсӣ, видеодарсҳои YouTube бо субтитр ва овоздиҳӣ, дарсҳои зинда бо тахта ва чат.
+Email	Email	Почтаи электронӣ
+Email или логин	Email or username	Почта ё логин
+English	English	English
+PDF, презентации, документы и таблицы.	PDFs, presentations, documents and spreadsheets.	PDF, презентатсияҳо, ҳуҷҷатҳо ва ҷадвалҳо.
+WebRTC-видеоуроки: камера, микрофон, демонстрация экрана, чат, участники и виртуальная доска.	WebRTC video lessons: camera, microphone, screen sharing, chat, participants and a virtual whiteboard.	Видеодарсҳои WebRTC: камера, микрофон, намоиши экран, чат, иштирокчиён ва тахтаи виртуалӣ.
+XP, серии дней, награды за прогресс и проверяемые сертификаты об окончании курса.	XP, daily streaks, progress badges and verifiable course completion certificates.	XP, силсилаи рӯзҳо, мукофотҳо барои пешрафт ва шаҳодатномаҳои тасдиқшаванда.
+YouTube (официальный API)	YouTube (official API)	YouTube (API-и расмӣ)
+Автоматическая запись	Automatic enrollment	Сабти автоматӣ
+Автоматически подтверждать запись на курсы	Automatically approve course enrollments	Сабти курсҳоро худкор тасдиқ кардан
+Администратор	Administrator	Маъмур
+Администратор должен получить ключ на console.anthropic.com и указать его в .env: ANTHROPIC_API_KEY=… , затем перезапустить сервер. Подробнее — README.md, раздел «AI».	The administrator must get a key at console.anthropic.com and set it in .env: ANTHROPIC_API_KEY=… , then restart the server. See README.md, section “AI”.	Маъмур бояд калидро дар console.anthropic.com гирад ва дар .env нависад: ANTHROPIC_API_KEY=… , баъд серверро аз нав оғоз кунад. Муфассал — README.md, бахши «AI».
+Администратор должен создать ключ YouTube Data API v3 в Google Cloud Console и указать YOUTUBE_API_KEY в .env. Пока можно открыть видео по ссылке:	The administrator must create a YouTube Data API v3 key in Google Cloud Console and set YOUTUBE_API_KEY in .env. Meanwhile you can open a video by link:	Маъмур бояд калиди YouTube Data API v3-ро дар Google Cloud Console созад ва YOUTUBE_API_KEY-ро дар .env нишон диҳад. Ҳоло видеоро бо истинод кушода метавонед:
+Администрирование	Administration	Маъмурият
+Аккаунт активен (снимите, чтобы заблокировать)	Account active (uncheck to block)	Ҳисоб фаъол аст (барои бастан бардоред)
+Аккаунт восстановлен.	Account restored.	Ҳисоб барқарор шуд.
+Аккаунт заблокирован администратором. %(reason)s	The account has been blocked by an administrator. %(reason)s	Ҳисоб аз ҷониби маъмур баста шудааст. %(reason)s
+Аккаунт заблокирован.	Account blocked.	Ҳисоб баста шуд.
+Активен	Active	Фаъол
+Активность	Activity	Фаъолият
+Активность (действия в журнале), 14 дней	Activity (log actions), 14 days	Фаъолият (амалҳо дар журнал), 14 рӯз
+Активны за 7 дней	Active in 7 days	Дар 7 рӯз фаъол
+Активные	Active	Фаъолҳо
+Балл	Score	Хол
+Балл больше максимального.	Score exceeds the maximum.	Хол аз ҳадди аксар зиёд аст.
+Балл должен быть от 0 до %d.	Score must be between 0 and %d.	Хол бояд аз 0 то %d бошад.
+Баллы	Points	Холҳо
+Без границ.	Without limits.	Бе марз.
+Без курса	No course	Бе курс
+Без текста	No text	Бе матн
+Без урока	No lesson	Бе дарс
+Библиотека	Library	Китобхона
+Библиотека учебных материалов	Learning materials library	Китобхонаи маводи таълимӣ
+Ближайшие занятия	Upcoming classes	Машғулиятҳои наздик
+Ближайшие онлайн-уроки	Upcoming live lessons	Дарсҳои онлайни наздик
+Ближайшие уроки	Upcoming lessons	Дарсҳои наздик
+Браузер не поддерживает синтез речи.	Your browser does not support speech synthesis.	Браузер синтези нутқро дастгирӣ намекунад.
+В браузере нет голоса для выбранного языка. Установите системный голос (Windows/macOS/Android) или используйте Chrome/Edge.	Your browser has no voice for the selected language. Install a system voice (Windows/macOS/Android) or use Chrome/Edge.	Дар браузер барои забони интихобшуда овоз нест. Овози системавӣ насб кунед (Windows/macOS/Android) ё Chrome/Edge-ро истифода баред.
+В избранное	Add to favorites	Ба интихобшудаҳо
+В избранном	In favorites	Дар интихобшудаҳо
+В категории есть курсы — удаление невозможно.	The category contains courses — it cannot be deleted.	Дар категория курсҳо ҳастанд — нест кардан мумкин нест.
+В очереди	Queued	Дар навбат
+В процессе	In progress	Дар ҷараён
+В тесте нет вопросов.	The test has no questions.	Дар тест савол нест.
+Важные действия пользователей и администраторов.	Important actions of users and administrators.	Амалҳои муҳими корбарон ва маъмурон.
+Вариант	Option	Вариант
+Варианты ответа (отметьте правильные)	Answer options (mark the correct ones)	Вариантҳои ҷавоб (дурустҳоро қайд кунед)
+Ваш ответ	Your answer	Ҷавоби шумо
+Ваш прогресс	Your progress	Пешрафти шумо
+Ваша работа	Your work	Кори шумо
+Ваши курсы, ученики и ближайшие занятия.	Your courses, students and upcoming classes.	Курсҳо, хонандагон ва машғулиятҳои наздики шумо.
+Введите минимум 2 символа	Enter at least 2 characters	Ҳадди ақал 2 аломат ворид кунед
+Ведёт курсов	Courses taught	Курсҳои таълимдода
+Вернуть на доработку	Return for rework	Барои ислоҳ баргардонидан
+Видео	Video	Видео
+Видео (YouTube)	Video (YouTube)	Видео (YouTube)
+Видео на английском	Videos in English	Видео бо забони англисӣ
+Видео на русском	Videos in Russian	Видео бо забони русӣ
+Видео на таджикском	Videos in Tajik	Видео бо забони тоҷикӣ
+Видео не найдены	No videos found	Видео ёфт нашуд
+Видео по Django	Django videos	Видео дар бораи Django
+Видеоконференции с доской, чатом и демонстрацией экрана.	Video conferences with a whiteboard, chat and screen sharing.	Видеоконфронсҳо бо тахта, чат ва намоиши экран.
+Возвращено на доработку	Returned for rework	Барои ислоҳ баргардонида шуд
+Возможности	Features	Имкониятҳо
+Войдите, чтобы записаться	Log in to enroll	Барои сабт ворид шавед
+Войдите, чтобы продолжить обучение.	Log in to continue learning.	Барои идомаи таҳсил ворид шавед.
+Войти	Log in	Ворид шудан
+Войти в зал ожидания	Enter the waiting room	Ба толори интизорӣ ворид шудан
+Войти в комнату	Enter the room	Ба утоқ ворид шудан
+Вопрос	Question	Савол
+Вопрос AI по уроку	Ask AI about the lesson	Саволи AI оид ба дарс
+Вопрос добавлен.	Question added.	Савол илова шуд.
+Вопросов	Questions	Саволҳо
+Вопросов AI Teacher	AI Teacher questions	Саволҳо ба AI Teacher
+Вопросов пока нет.	No questions yet.	Ҳоло савол нест.
+Вопросы	Questions	Саволҳо
+Воскресенье	Sunday	Якшанбе
+Восстановить	Restore	Барқарор кардан
+Восстановление пароля	Password recovery	Барқарории парол
+Время	Time	Вақт
+Время вышло — тест отправлен автоматически.	Time is up — the test was submitted automatically.	Вақт тамом шуд — тест худкор фиристода шуд.
+Время вышло. Тест отправлен автоматически.	Time is up. The test was submitted automatically.	Вақт тамом шуд. Тест худкор фиристода шуд.
+Время занятия уже прошло.	The class time has already passed.	Вақти машғулият аллакай гузаштааст.
+Время окончания должно быть позже начала.	End time must be later than start time.	Вақти анҷом бояд баъд аз оғоз бошад.
+Время, мин (0 — без ограничения)	Time, min (0 — unlimited)	Вақт, дақ (0 — бе маҳдудият)
+Все	All	Ҳама
+Все задания по вашим курсам.	All assignments for your courses.	Ҳамаи супоришҳо аз курсҳои шумо.
+Все категории	All categories	Ҳамаи категорияҳо
+Все курсы	All courses	Ҳамаи курсҳо
+Все пользователи платформы	All platform users	Ҳамаи корбарони платформа
+Все роли	All roles	Ҳамаи нақшҳо
+Все статусы	All statuses	Ҳамаи ҳолатҳо
+Все ученики курса	All students of the course	Ҳамаи хонандагони курс
+Все учителя	All teachers	Ҳамаи омӯзгорон
+Всё для современной онлайн-школы	Everything for a modern online school	Ҳама чиз барои мактаби онлайни муосир
+Всё проверено!	Everything is checked!	Ҳама санҷида шуд!
+Вторник	Tuesday	Сешанбе
+Вход	Log in	Воридшавӣ
+Вы	You	Шумо
+Вы ещё не записаны ни на один курс.	You are not enrolled in any course yet.	Шумо ҳанӯз ба ягон курс сабт нашудаед.
+Вы ещё не смотрели видео.	You haven't watched any videos yet.	Шумо ҳанӯз видео тамошо накардаед.
+Вы записаны на курс «%s»	You are enrolled in “%s”	Шумо ба курси «%s» сабт шудед
+Вы записаны на курс!	You are enrolled in the course!	Шумо ба курс сабт шудед!
+Вы назначены преподавателем курса «%s»	You have been assigned as the teacher of “%s”	Шумо омӯзгори курси «%s» таъин шудед
+Вы пока не записаны на курсы.	You are not enrolled in any courses yet.	Шумо ҳоло ба курсҳо сабт нашудаед.
+Вы попадёте в урок автоматически, когда учитель его начнёт.	You will join the lesson automatically when the teacher starts it.	Вақте омӯзгор дарсро оғоз кунад, шумо худкор пайваст мешавед.
+Вы уже подали заявку или записаны на этот курс.	You have already applied or are enrolled in this course.	Шумо аллакай дархост додаед ё ба ин курс сабт шудаед.
+Выберите или получите субтитры на вкладке «Источники».	Select or get subtitles on the “Sources” tab.	Субтитрҳоро дар ҷадвали «Манбаъҳо» интихоб кунед ё гиред.
+Выберите курс.	Select a course.	Курсро интихоб кунед.
+Выберите режим и задайте вопрос. AI знает контекст выбранного курса и урока.	Choose a mode and ask a question. AI knows the context of the selected course and lesson.	Реҷаро интихоб кунед ва савол диҳед. AI контексти курс ва дарси интихобшударо медонад.
+Выберите файл .srt/.vtt и язык.	Choose an .srt/.vtt file and a language.	Файли .srt/.vtt ва забонро интихоб кунед.
+Выдаются после завершения курса. У каждого — уникальный номер для проверки.	Issued after completing a course. Each has a unique number for verification.	Баъд аз анҷоми курс дода мешаванд. Ҳар кадом рақами ягонаи санҷишӣ дорад.
+Выйти	Log out	Баромадан
+Выключить микрофон	Mute microphone	Микрофонро хомӯш кардан
+Выставить оценку	Grade	Баҳо гузоштан
+Выставить оценку вручную	Add a grade manually	Баҳоро дастӣ гузоштан
+Главная	Home	Асосӣ
+Голос	Voice	Овоз
+Готово	Ready	Тайёр
+Групп нет. Группы позволяют назначать задания и уроки части учеников.	No groups. Groups let you assign tasks and lessons to part of the students.	Гурӯҳ нест. Гурӯҳҳо имкон медиҳанд супоришҳоро ба қисми хонандагон диҳед.
+Группа	Group	Гурӯҳ
+Группа с таким названием уже есть.	A group with this name already exists.	Гурӯҳ бо чунин ном аллакай ҳаст.
+Группа создана.	Group created.	Гурӯҳ сохта шуд.
+Группы	Groups	Гурӯҳҳо
+Группы должны принадлежать выбранному курсу.	Groups must belong to the selected course.	Гурӯҳҳо бояд ба курси интихобшуда тааллуқ дошта бошанд.
+Группы: удерживайте Ctrl/Cmd для выбора нескольких. Если ничего не выбрано — задание получат все ученики курса.	Groups: hold Ctrl/Cmd to select several. If none is selected, all course students get the assignment.	Гурӯҳҳо: барои интихоби якчанд Ctrl/Cmd-ро нигоҳ доред. Агар чизе интихоб нашавад — ҳамаи хонандагони курс супоришро мегиранд.
+Дата	Date	Сана
+Дата выдачи	Issue date	Санаи додан
+Дата начала	Start date	Санаи оғоз
+Дата окончания	End date	Санаи анҷом
+Дата окончания раньше даты начала.	End date is earlier than start date.	Санаи анҷом пеш аз санаи оғоз аст.
+Действие	Action	Амал
+Действие, например user.block	Action, e.g. user.block	Амал, масалан user.block
+Действий	Actions	Амалҳо
+Демонстрация экрана	Screen sharing	Намоиши экран
+Диалогов пока нет.	No conversations yet.	Ҳоло гуфтугӯ нест.
+Длительность, мин	Duration, min	Давомнокӣ, дақ
+Для вопроса с одним ответом отметьте ровно один вариант.	For a single-answer question, mark exactly one option.	Барои саволи якҷавоба маҳз як вариантро қайд кунед.
+Дней подряд	Day streak	Рӯзҳо пай дар пай
+Добавить	Add	Илова кардан
+Добавить вопрос	Add a question	Илова кардани савол
+Добавить занятие в неделю	Add a weekly class	Илова кардани машғулияти ҳарҳафтаина
+Добавить урок	Add lesson	Илова кардани дарс
+Добавить ученика	Add student	Илова кардани хонанда
+Добавить учителя	Add teacher	Илова кардани омӯзгор
+Добавляйте курсы в избранное из каталога.	Add courses to favorites from the catalog.	Курсҳоро аз каталог ба интихобшудаҳо илова кунед.
+Добавьте первый урок.	Add the first lesson.	Дарси аввалро илова кунед.
+Добавьте текст ответа или файл.	Add answer text or a file.	Матни ҷавоб ё файл илова кунед.
+Добавьте хотя бы один вопрос.	Add at least one question.	Ҳадди ақал як савол илова кунед.
+Добро пожаловать в «Горизонт»!	Welcome to Gorizont!	Ба Горизонт хуш омадед!
+Документ	Document	Ҳуҷҷат
+Должно быть позже даты начала.	Must be later than the start date.	Бояд баъд аз санаи оғоз бошад.
+Должно относиться к выбранному курсу.	Must belong to the selected course.	Бояд ба курси интихобшуда тааллуқ дошта бошад.
+Домашние задания	Homework	Вазифаи хонагӣ
+Домашние задания с файлами, тесты с таймером и автопроверкой, журнал оценок.	Homework with files, timed tests with auto-grading, gradebook.	Вазифаҳои хонагӣ бо файлҳо, тестҳо бо таймер ва санҷиши худкор, журнали баҳоҳо.
+Дорожки на YouTube (captions.list)	YouTube tracks (captions.list)	Роҳчаҳои YouTube (captions.list)
+Доска	Whiteboard	Тахта
+Достижение	Achievement	Дастовард
+Достижения	Achievements	Дастовардҳо
+Достижения и награды	Achievements and badges	Дастовардҳо ва мукофотҳо
+Достижения и сертификаты	Achievements and certificates	Дастовардҳо ва шаҳодатномаҳо
+Доступ	Access	Дастрасӣ
+Доступен до	Available until	Дастрас то
+Доступен с	Available from	Дастрас аз
+Доступных тестов нет.	No tests available.	Тестҳои дастрас нест.
+Другое	Other	Дигар
+Единый календарь занятий, дедлайнов и экзаменов с напоминаниями.	A single calendar of classes, deadlines and exams with reminders.	Тақвими ягонаи машғулиятҳо, мӯҳлатҳо ва имтиҳонҳо бо ёдраскунӣ.
+Если аккаунт с таким email существует, мы отправили инструкции по сбросу пароля.	If an account with this email exists, we have sent password reset instructions.	Агар ҳисоб бо ин почта вуҷуд дошта бошад, мо дастурҳоро барои иваз кардани парол фиристодем.
+Журнал	Log	Журнал
+Журнал действий	Activity log	Журнали амалҳо
+Журнал оценок	Gradebook	Журнали баҳоҳо
+Заблокирован	Blocked	Баста
+Заблокированные	Blocked	Бастаҳо
+Заблокировать	Block	Бастан
+Забыли пароль?	Forgot password?	Паролро фаромӯш кардед?
+Завершено курсов	Courses completed	Курсҳои анҷомёфта
+Завершить	Finish	Анҷом додан
+Завершить курс для ученика и выдать сертификат?	Complete the course for the student and issue a certificate?	Курсро барои хонанда анҷом дода, шаҳодатнома диҳем?
+Завершить можно только активную запись.	Only an active enrollment can be completed.	Танҳо сабти фаъолро анҷом додан мумкин аст.
+Завершить тест	Finish test	Анҷоми тест
+Завершить урок	End lesson	Анҷоми дарс
+Завершить урок для всех?	End the lesson for everyone?	Дарсро барои ҳама анҷом диҳем?
+Завершён	Completed	Анҷомёфта
+Заголовок	Title	Сарлавҳа
+Загружен преподавателем	Uploaded by a teacher	Аз ҷониби омӯзгор боршуда
+Загрузите аудио и подтвердите право на его использование.	Upload audio and confirm your right to use it.	Аудиоро бор кунед ва ҳуқуқи истифодаро тасдиқ намоед.
+Загрузить	Upload	Бор кардан
+Загрузить в библиотеку	Upload to library	Ба китобхона бор кардан
+Загрузить файл субтитров (.srt / .vtt)	Upload a subtitle file (.srt / .vtt)	Файли субтитрро бор кунед (.srt / .vtt)
+Загрузка дорожек через captions.download требует OAuth владельца канала (YOUTUBE_OAUTH_*).	Downloading tracks via captions.download requires the channel owner's OAuth (YOUTUBE_OAUTH_*).	Боргирии роҳчаҳо тавассути captions.download OAuth-и соҳиби каналро талаб мекунад (YOUTUBE_OAUTH_*).
+Загрузка материала	Upload material	Бор кардани мавод
+Задание	Assignment	Супориш
+Задание сдано	Assignment submitted	Супориш супорида шуд
+Задание сохранено.	Assignment saved.	Супориш нигоҳ дошта шуд.
+Заданий нет.	No assignments.	Супориш нест.
+Заданий пока нет.	No assignments yet.	Ҳоло супориш нест.
+Задания	Assignments	Супоришҳо
+Задания и тесты	Assignments and tests	Супоришҳо ва тестҳо
+Задания к уроку	Lesson assignments	Супоришҳои дарс
+Законы Ньютона	Newton's laws	Қонунҳои Нютон
+Зал ожидания	Waiting room	Толори интизорӣ
+Занятий идёт сейчас	Classes in progress now	Машғулиятҳои ҳозира
+Записать ученика	Enroll a student	Хонандаро сабт кардан
+Записаться на курс	Enroll in the course	Ба курс сабт шудан
+Записи	Recordings	Сабтҳо
+Записи на курсы	Course enrollments	Сабтҳо ба курсҳо
+Записываться на курсы могут только ученики.	Only students can enroll in courses.	Танҳо хонандагон метавонанд ба курсҳо сабт шаванд.
+Запись	Recording	Сабт
+Запись закрыта	Enrollment closed	Сабт баста аст
+Запись запрещена настройками приватности.	Recording is forbidden by privacy settings.	Сабт тибқи танзимоти махфият манъ аст.
+Запись на курс	Course enrollment	Сабт ба курс
+Запись на курс «%s» подтверждена	Enrollment in “%s” confirmed	Сабт ба курси «%s» тасдиқ шуд
+Запись на курс сейчас закрыта.	Enrollment in this course is currently closed.	Сабт ба ин курс ҳоло баста аст.
+Запись на этот курс сейчас недоступна.	Enrollment in this course is currently unavailable.	Сабт ба ин курс ҳоло дастрас нест.
+Запись отменена.	Enrollment cancelled.	Сабт бекор шуд.
+Запись подтверждает администратор или преподаватель.	Enrollment is confirmed by an administrator or teacher.	Сабтро маъмур ё омӯзгор тасдиқ мекунад.
+Запись сохранена	Recording saved	Сабт нигоҳ дошта шуд
+Запланирован	Scheduled	Ба нақша гирифта шуд
+Запланировать онлайн-урок	Schedule a live lesson	Дарси онлайнро ба нақша гирифтан
+Запланировать урок	Schedule a lesson	Дарсро ба нақша гирифтан
+Запрос на запись урока	Lesson recording request	Дархости сабти дарс
+Запросить снова	Request again	Дубора дархост кардан
+Запросить согласие на запись	Request recording consent	Розигӣ барои сабтро дархост кардан
+Зарегистрирован	Registered	Сабти ном шуд
+Зарегистрироваться	Sign up	Сабти ном шудан
+Заявка на курс «%s»	Application for “%s”	Дархост ба курси «%s»
+Заявка на курс «%s» отклонена	Application for “%s” was rejected	Дархост ба курси «%s» рад шуд
+Заявка ожидает подтверждения.	Application awaiting approval.	Дархост интизори тасдиқ аст.
+Заявка отправлена. Ожидайте подтверждения.	Application sent. Wait for approval.	Дархост фиристода шуд. Тасдиқро интизор шавед.
+Заявки	Applications	Дархостҳо
+Заявки на запись	Enrollment applications	Дархостҳои сабт
+Заявок на запись ожидают решения	Enrollment applications awaiting decision	Дархостҳои сабт, ки қарорро интизоранд
+Здравствуйте	Hello	Салом
+Идёт обучение	In progress	Таҳсил ҷараён дорад
+Идёт сейчас	Live now	Ҳозир ҷараён дорад
+Избранное	Favorites	Интихобшудаҳо
+Избранные курсы	Favorite courses	Курсҳои интихобшуда
+Изменения сохранены.	Changes saved.	Тағйирот нигоҳ дошта шуд.
+Изменить / перенести урок	Edit / reschedule lesson	Тағйир / интиқоли дарс
+Иконка — класс Bootstrap Icons, например	Icon — a Bootstrap Icons class, e.g.	Нишона — синфи Bootstrap Icons, масалан
+Имя, логин, email	Name, username, email	Ном, логин, почта
+Инструкция	Instructions	Дастур
+Исключить ученика из курса?	Remove the student from the course?	Хонандаро аз курс хориҷ кунем?
+Исполняемые файлы запрещены.	Executable files are not allowed.	Файлҳои иҷрошаванда манъ аст.
+История диалогов	Conversation history	Таърихи гуфтугӯҳо
+История обучения	Learning history	Таърихи таҳсил
+История пока пуста.	History is empty so far.	Таърих ҳоло холӣ аст.
+История попыток	Attempt history	Таърихи кӯшишҳо
+История просмотров	Watch history	Таърихи тамошо
+Источники	Sources	Манбаъҳо
+Итого	Total	Ҳамагӣ
+Итоговый балл	Final score	Холи ниҳоӣ
+К тесту	Back to test	Ба тест
+Как в настройках платформы	As in platform settings	Мисли танзимоти платформа
+Календарь	Calendar	Тақвим
+Камера	Camera	Камера
+Камера/микрофон недоступны — вы подключены только для просмотра.	Camera/microphone unavailable — you are connected in view-only mode.	Камера/микрофон дастрас нест — шумо танҳо барои тамошо пайваст ҳастед.
+Каталог	Catalog	Каталог
+Каталог курсов	Course catalog	Каталоги курсҳо
+Категории	Categories	Категорияҳо
+Категории предметов	Subject categories	Категорияҳои фанҳо
+Категория	Category	Категория
+Категория сохранена.	Category saved.	Категория нигоҳ дошта шуд.
+Квадратное уравнение	Quadratic equation	Муодилаи квадратӣ
+Класс / курс	Grade / year	Синф / курс
+Ключевые показатели «Горизонт» в реальном времени.	Gorizont key metrics in real time.	Нишондиҳандаҳои асосии Горизонт дар вақти воқеӣ.
+Ключи хранятся только в файле .env на сервере и не редактируются через веб-интерфейс. Инструкции — в README.md.	Keys are stored only in the .env file on the server and are not editable through the web interface. Instructions are in README.md.	Калидҳо танҳо дар файли .env дар сервер нигоҳ дошта мешаванд ва тавассути интерфейси веб таҳрир намешаванд. Дастурҳо — дар README.md.
+Комментарий	Comment	Шарҳ
+Комментарий ученику	Comment to student	Шарҳ ба хонанда
+Комментарий учителя	Teacher's comment	Шарҳи омӯзгор
+Консоль (dev)	Console (dev)	Консол (dev)
+Конспект: фотосинтез	Summary: photosynthesis	Конспект: фотосинтез
+Копировать	Copy	Нусха бардоштан
+Краткий конспект	Short summary	Конспекти мухтасар
+Кратко	Summary	Мухтасар
+Краткое описание	Short description	Тавсифи мухтасар
+Курс	Course	Курс
+Курс завершён, сертификат выдан.	Course completed, certificate issued.	Курс анҷом ёфт, шаҳодатнома дода шуд.
+Курс обновлён.	Course updated.	Курс навсозӣ шуд.
+Курс пройден	Course passed	Курс гузашт
+Курс создан. Добавьте уроки.	Course created. Add lessons.	Курс сохта шуд. Дарсҳо илова кунед.
+Курс удалён.	Course deleted.	Курс нест карда шуд.
+Курсов	Courses	Курсҳо
+Курсов пока нет.	No courses yet.	Ҳоло курс нест.
+Курсы	Courses	Курсҳо
+Курсы не найдены. Измените фильтры.	No courses found. Change the filters.	Курс ёфт нашуд. Филтрҳоро тағйир диҳед.
+Курсы от преподавателей «Горизонт» — от основ до продвинутого уровня.	Courses by Gorizont teachers — from basics to advanced.	Курсҳо аз омӯзгорони Горизонт — аз асосҳо то сатҳи пешрафта.
+Курсы преподавателя	Teacher's courses	Курсҳои омӯзгор
+Курсы, которые я веду	Courses I teach	Курсҳое, ки ман дарс медиҳам
+Курсы, онлайн-уроки, AI-учитель и видеоуроки с русскими субтитрами — в одной образовательной вселенной.	Courses, live lessons, an AI teacher and video lessons with Russian subtitles — in one learning universe.	Курсҳо, дарсҳои онлайн, омӯзгори AI ва видеодарсҳо бо субтитрҳо — дар як олами таълимӣ.
+Ластик	Eraser	Поккунак
+Лимит сообщений AI в день на пользователя	Daily AI message limit per user	Ҳадди паёмҳои AI дар як рӯз барои ҳар корбар
+Личная переписка учеников и учителей.	Private messages between students and teachers.	Мукотибаи шахсии хонандагон ва омӯзгорон.
+Любой	Any	Ҳар кадом
+Любой статус	Any status	Ҳар гуна ҳолат
+Любой тип	Any type	Ҳар гуна навъ
+Люди	People	Одамон
+Макс.	Max.	Ҳадди аксар
+Максимальный балл	Maximum score	Холи ҳадди аксар
+Максимум учеников	Maximum students	Ҳадди аксари хонандагон
+Материал добавлен в библиотеку.	Material added to the library.	Мавод ба китобхона илова шуд.
+Материал добавлен.	Material added.	Мавод илова шуд.
+Материалов нет.	No materials.	Мавод нест.
+Материалы	Materials	Маводҳо
+Материалы можно добавить после сохранения урока.	Materials can be added after saving the lesson.	Маводҳоро баъд аз нигоҳ доштани дарс илова кардан мумкин аст.
+Материалы урока	Lesson materials	Маводҳои дарс
+Мгновенная запись.	Instant enrollment.	Сабти фаврӣ.
+Мест нет.	No seats left.	Ҷой нест.
+Место / формат	Location / format	Ҷой / формат
+Микрофон	Microphone	Микрофон
+Мои курсы	My courses	Курсҳои ман
+Мои курсы (преподаю)	My courses (teaching)	Курсҳои ман (дарс медиҳам)
+Мои оценки	My grades	Баҳоҳои ман
+Мои ученики	My students	Хонандагони ман
+Мой профиль	My profile	Профили ман
+Мой файл	My file	Файли ман
+Моя панель	My dashboard	Панели ман
+На главную	To the home page	Ба саҳифаи асосӣ
+На курсе нет свободных мест.	There are no free seats in the course.	Дар курс ҷойи холӣ нест.
+На проверке	Under review	Дар санҷиш
+Нажмите «Обновить», чтобы AI проанализировал ваш прогресс и предложил план.	Click “Refresh” so AI analyzes your progress and suggests a plan.	«Навсозӣ»-ро пахш кунед, то AI пешрафти шуморо таҳлил карда, нақша пешниҳод кунад.
+Нажмите, чтобы присоединиться	Click to join	Барои пайвастан пахш кунед
+Назад	Back	Ба қафо
+Название	Title	Ном
+Название или фамилия учителя	Title or teacher's last name	Ном ё насаби омӯзгор
+Название, автор и длительность появятся после подключения YOUTUBE_API_KEY.	Title, author and duration will appear once YOUTUBE_API_KEY is configured.	Ном, муаллиф ва давомнокӣ баъд аз пайваст кардани YOUTUBE_API_KEY пайдо мешаванд.
+Название, тема, преподаватель	Title, topic, teacher	Ном, мавзӯъ, омӯзгор
+Найдите свой курс	Find your course	Курси худро ёбед
+Найти	Search	Ёфтан
+Найти видео	Find videos	Видео ёфтан
+Найти курс	Find a course	Курс ёфтан
+Написать	Message	Навиштан
+Например: Пн, Ср 18:00	E.g.: Mon, Wed 18:00	Масалан: Дш, Чш 18:00
+Настоящим подтверждается, что	This is to certify that	Ҳамин тасдиқ мекунад, ки
+Настройки	Settings	Танзимот
+Настройки платформы	Platform settings	Танзимоти платформа
+Настройки сохранены.	Settings saved.	Танзимот нигоҳ дошта шуд.
+Начало	Start	Оғоз
+Начальный	Beginner	Ибтидоӣ
+Начать обучение	Start learning	Оғози таҳсил
+Начать тест	Start test	Оғози тест
+Начать тест? Таймер запустится сразу.	Start the test? The timer starts immediately.	Тестро оғоз кунем? Таймер фавран оғоз мешавад.
+Начать урок	Start lesson	Оғози дарс
+Начать учиться	Start learning	Ба омӯзиш шурӯъ кардан
+Начните диалог	Start a conversation	Гуфтугӯро оғоз кунед
+Не все участники дали согласие на запись.	Not all participants have consented to recording.	На ҳамаи иштирокчиён ба сабт розӣ шудаанд.
+Не настроено	Not configured	Танзим нашудааст
+Не настроено: укажите STT_API_URL (и STT_API_KEY) в .env.	Not configured: set STT_API_URL (and STT_API_KEY) in .env.	Танзим нашудааст: STT_API_URL (ва STT_API_KEY)-ро дар .env нишон диҳед.
+Не определено: нет YOUTUBE_API_KEY.	Unknown: no YOUTUBE_API_KEY.	Муайян нашуд: YOUTUBE_API_KEY нест.
+Не сдан	Failed	Нагузашт
+Не сдано	Not submitted	Супорида нашуд
+Не согласен	I do not agree	Розӣ нестам
+Не удалось разобрать файл субтитров.	Could not parse the subtitle file.	Файли субтитрро таҳлил кардан нашуд.
+Недавние	Recent	Охирин
+Недопустимый тип файла: %(ext)s	Invalid file type: %(ext)s	Навъи файл иҷозат нест: %(ext)s
+Недостаточно прав.	Insufficient permissions.	Ҳуқуқ кофӣ нест.
+Нельзя заблокировать себя.	You cannot block yourself.	Худро бастан мумкин нест.
+Нельзя отменить завершённый курс.	A completed course cannot be cancelled.	Курси анҷомёфтаро бекор кардан мумкин нест.
+Нельзя понизить или заблокировать собственную учётную запись.	You cannot demote or block your own account.	Ҳисоби худро паст кардан ё бастан мумкин нест.
+Нельзя удалить себя.	You cannot delete yourself.	Худро нест кардан мумкин нест.
+Необязательно	Optional	Ихтиёрӣ
+Несколько вариантов	Multiple choice	Якчанд вариант
+Нет готовых субтитров	No subtitles ready	Субтитрҳои тайёр нест
+Нет доступа к выбранному курсу или уроку.	No access to the selected course or lesson.	Ба курс ё дарси интихобшуда дастрасӣ нест.
+Нет доступа к этому уроку.	No access to this lesson.	Ба ин дарс дастрасӣ нест.
+Нет записей	No records	Сабт нест
+Нет запланированных занятий	No scheduled classes	Машғулиятҳои банақшагирифта нест
+Нет запланированных уроков	No scheduled lessons	Дарсҳои банақшагирифта нест
+Нет запланированных уроков.	No scheduled lessons.	Дарсҳои банақшагирифта нест.
+Нет материалов	No materials	Мавод нест
+Нет назначенных учеников.	No students assigned.	Хонандагони таъиншуда нест.
+Нет несданных заданий	No pending assignments	Супоришҳои насупурда нест
+Нет учеников	No students	Хонанда нест
+Ничего не найдено.	Nothing found.	Чизе ёфт нашуд.
+Новая группа	New group	Гурӯҳи нав
+Новая категория	New category	Категорияи нав
+Новая оценка	New grade	Баҳои нав
+Новая оценка: %s	New grade: %s	Баҳои нав: %s
+Новое время: %s	New time: %s	Вақти нав: %s
+Новое задание	New assignment	Супориши нав
+Новое задание: %s	New assignment: %s	Супориши нав: %s
+Новое сообщение	New message	Паёми нав
+Новое сообщение от %s	New message from %s	Паёми нав аз %s
+Новые	Newest	Навҳо
+Новые домашние задания на проверку	New homework to review	Вазифаҳои нав барои санҷиш
+Новые материалы курса	New course materials	Маводҳои нави курс
+Новые материалы: %s	New materials: %s	Маводҳои нав: %s
+Новые награды	New badges	Мукофотҳои нав
+Новые пользователи	New users	Корбарони нав
+Новый диалог	New conversation	Гуфтугӯи нав
+Новый диалог с…	New conversation with…	Гуфтугӯи нав бо…
+Новый курс	New course	Курси нав
+Новый онлайн-урок	New live lesson	Дарси нави онлайн
+Новый онлайн-урок: %s	New live lesson: %s	Дарси нави онлайн: %s
+Новый пароль	New password	Пароли нав
+Новый пользователь	New user	Корбари нав
+Новый тест	New test	Тести нав
+Новый тест: %s	New test: %s	Тести нав: %s
+Новый урок	New lesson	Дарси нав
+Новый урок: %s	New lesson: %s	Дарси нав: %s
+Новый ученик на курсе «%s»	New student in “%s”	Хонандаи нав дар курси «%s»
+Нужна доработка	Needs rework	Ислоҳ лозим аст
+Нужно минимум два варианта ответа.	At least two answer options are required.	Ҳадди ақал ду варианти ҷавоб лозим аст.
+О курсе	About the course	Дар бораи курс
+Обзор платформы	Platform overview	Шарҳи платформа
+Обложка	Cover	Муқова
+Обновить	Refresh	Навсозӣ
+Обрабатывается	Processing	Коркард мешавад
+Обработано заявок: %d	Applications processed: %d	Дархостҳои коркардшуда: %d
+Образовательная экосистема с искусственным интеллектом	An AI-powered learning ecosystem	Экосистемаи таълимӣ бо зеҳни сунъӣ
+Обучение	Learning	Таҳсил
+Объявление	Announcement	Эълон
+Объявление отправлено.	Announcement sent.	Эълон фиристода шуд.
+Объявлений пока нет.	No announcements yet.	Ҳоло эълон нест.
+Объявления	Announcements	Эълонҳо
+Объяснения, пошаговые решения, проверка ответов, конспекты и тесты — на русском и английском, с контекстом курса и урока.	Explanations, step-by-step solutions, answer checks, summaries and tests — in Russian and English, with course and lesson context.	Шарҳҳо, ҳалли қадам ба қадам, санҷиши ҷавобҳо, конспектҳо ва тестҳо — бо забонҳои русӣ ва англисӣ, бо контексти курс ва дарс.
+Объясни законы Ньютона простыми словами	Explain Newton's laws in simple words	Қонунҳои Нютонро бо забони содда шарҳ деҳ
+Объяснить тему	Explain a topic	Мавзӯъро шарҳ додан
+Один вариант	Single choice	Як вариант
+Ожидает подтверждения	Awaiting approval	Интизори тасдиқ
+Ожидает проверки	Awaiting review	Интизори санҷиш
+Онлайн-урок	Live lesson	Дарси онлайн
+Онлайн-урок сохранён.	Live lesson saved.	Дарси онлайн нигоҳ дошта шуд.
+Онлайн-уроки	Live lessons	Дарсҳои онлайн
+Онлайн-уроки, регулярные занятия, сроки заданий и экзамены.	Live lessons, regular classes, assignment deadlines and exams.	Дарсҳои онлайн, машғулиятҳои мунтазам, мӯҳлати супоришҳо ва имтиҳонҳо.
+Описание	Description	Тавсиф
+Описание задания	Assignment description	Тавсифи супориш
+Определить автоматически	Detect automatically	Худкор муайян кардан
+Опубликован	Published	Нашр шудааст
+Опубликовано	Published	Нашр шудааст
+Опубликовать	Publish	Нашр кардан
+Основано на	Based on	Дар асоси
+Основная информация	Basic information	Маълумоти асосӣ
+Основное	General	Асосӣ
+Оставьте пустым, чтобы не менять (для нового пользователя — обязательно).	Leave empty to keep it unchanged (required for a new user).	Барои тағйир надодан холӣ гузоред (барои корбари нав ҳатмӣ).
+Ответ	Answer	Ҷавоб
+Ответы отправлены	Answers submitted	Ҷавобҳо фиристода шуданд
+Ответы сохраняются автоматически	Answers are saved automatically	Ҷавобҳо худкор нигоҳ дошта мешаванд
+Отклонена	Rejected	Рад шуд
+Отклонить	Reject	Рад кардан
+Отклонить выбранные	Reject selected	Интихобшудаҳоро рад кардан
+Откроется	Opens	Кушода мешавад
+Открыт для записи	Open for enrollment	Барои сабт кушода
+Открыть	Open	Кушодан
+Открыть в AI Video Tutor (субтитры на русском, озвучка)	Open in AI Video Tutor (Russian subtitles, voice-over)	Дар AI Video Tutor кушодан (субтитрҳо, овоздиҳӣ)
+Открыть в Video Tutor	Open in Video Tutor	Дар Video Tutor кушодан
+Открыть курс	Open course	Кушодани курс
+Отмена	Cancel	Бекор кардан
+Отменена	Cancelled	Бекор шуд
+Отменить	Cancel	Бекор кардан
+Отменить запись	Cancel enrollment	Бекор кардани сабт
+Отменить запись на курс?	Cancel your enrollment in this course?	Сабт ба курсро бекор кунем?
+Отменить урок?	Cancel the lesson?	Дарсро бекор кунем?
+Отменён	Cancelled	Бекор шудааст
+Отметить все прочитанными	Mark all as read	Ҳамаро хондашуда қайд кардан
+Отметить как пройденный	Mark as completed	Ҳамчун гузашта қайд кардан
+Отметьте правильный вариант.	Mark the correct option.	Варианти дурустро қайд кунед.
+Отозвать заявку	Withdraw application	Дархостро бозпас гирифтан
+Отправить	Send	Фиристодан
+Отправить заново	Resubmit	Дубора фиристодан
+Отправить объявление	Send announcement	Фиристодани эълон
+Отправить ответы? Изменить их будет нельзя.	Submit answers? You won't be able to change them.	Ҷавобҳоро фиристем? Тағйир додани онҳо имконнопазир мешавад.
+Отправить ссылку	Send link	Фиристодани истинод
+Отправка сообщений этому пользователю недоступна.	Sending messages to this user is not available.	Фиристодани паём ба ин корбар дастрас нест.
+Отправлено	Submitted	Фиристода шуд
+Отправлено автоматически по окончании времени.	Submitted automatically when time ran out.	Пас аз тамом шудани вақт худкор фиристода шуд.
+Оценено	Graded	Баҳогузорӣ шуд
+Оцените все ответы.	Grade all answers.	Ҳамаи ҷавобҳоро баҳо диҳед.
+Оценка	Grade	Баҳо
+Оценка выставлена.	Grade recorded.	Баҳо гузошта шуд.
+Оценок пока нет.	No grades yet.	Ҳоло баҳо нест.
+Ошибка	Error	Хато
+Панель администратора	Administrator dashboard	Панели маъмур
+Панель учителя	Teacher dashboard	Панели омӯзгор
+Пароль	Password	Парол
+Пароль изменён	Password changed	Парол иваз шуд
+Пароль изменён.	Password changed.	Парол иваз шуд.
+Перевести на русский	Translate to Russian	Ба русӣ тарҷума кардан
+Перейти в каталог	Go to catalog	Ба каталог гузаштан
+Перенести / изменить	Reschedule / edit	Интиқол / тағйир
+Перенесён с	Rescheduled from	Интиқол дода шуд аз
+Перенос урока	Lesson rescheduled	Интиқоли дарс
+Переподключение…	Reconnecting…	Аз нав пайваст шудан…
+Печать / сохранить в PDF	Print / save as PDF	Чоп / ҳамчун PDF нигоҳ доштан
+Повторите пароль	Repeat password	Паролро такрор кунед
+Подготовка к экзамену	Exam preparation	Омодагӣ ба имтиҳон
+Подключение…	Connecting…	Пайвастшавӣ…
+Подключено	Connected	Пайваст шуд
+Поднять руку	Raise hand	Даст бардоштан
+Подобрать видео	Find videos	Видео интихоб кардан
+Подробнее	Details	Муфассал
+Подтвердить	Approve	Тасдиқ кардан
+Подтвердить выбранные	Approve selected	Интихобшудаҳоро тасдиқ кардан
+Подтверждена	Approved	Тасдиқ шуд
+Подтверждение заявок и история записей.	Application approvals and enrollment history.	Тасдиқи дархостҳо ва таърихи сабтҳо.
+Поиск	Search	Ҷустуҷӯ
+Поиск YouTube не подключён	YouTube search is not connected	Ҷустуҷӯи YouTube пайваст нест
+Поиск курсов, уроков, материалов…	Search courses, lessons, materials…	Ҷустуҷӯи курсҳо, дарсҳо, маводҳо…
+Поиск образовательных видео YouTube, русские субтитры с AI-переводом и озвучка.	Search YouTube educational videos, Russian subtitles with AI translation and voice-over.	Ҷустуҷӯи видеоҳои таълимии YouTube, субтитрҳо бо тарҷумаи AI ва овоздиҳӣ.
+Поиск образовательных видео через YouTube Data API, русские субтитры с AI-переводом и синхронная озвучка.	Educational video search via the YouTube Data API, Russian subtitles with AI translation and synchronized voice-over.	Ҷустуҷӯи видеоҳои таълимӣ тавассути YouTube Data API, субтитрҳо бо тарҷумаи AI ва овоздиҳии ҳамоҳанг.
+Поиск по платформе	Platform search	Ҷустуҷӯ дар платформа
+Пока нет субтитров.	No subtitles yet.	Ҳоло субтитр нест.
+Пока нет учеников.	No students yet.	Ҳоло хонанда нест.
+Пока пусто	Empty for now	Ҳоло холӣ
+Показывать правильные ответы после сдачи	Show correct answers after submission	Баъд аз супоридан ҷавобҳои дурустро нишон додан
+Получить текст	Get text	Матнро гирифтан
+Пользователей	Users	Корбарон
+Пользователи	Users	Корбарон
+Пользователь	User	Корбар
+Пользователь не является учеником.	The user is not a student.	Корбар хонанда нест.
+Пользователь с таким email уже существует.	A user with this email already exists.	Корбар бо ин почта аллакай вуҷуд дорад.
+Пользователь сохранён.	User saved.	Корбар нигоҳ дошта шуд.
+Пользователь удалён.	User deleted.	Корбар нест карда шуд.
+Понедельник	Monday	Душанбе
+Популярные	Popular	Маъмул
+Популярные курсы	Popular courses	Курсҳои маъмул
+Попытка оценена.	Attempt graded.	Кӯшиш баҳогузорӣ шуд.
+Попытка уже завершена.	The attempt is already finished.	Кӯшиш аллакай анҷом ёфтааст.
+Попытки закончились.	No attempts left.	Кӯшишҳо тамом шуданд.
+Попыток	Attempts	Кӯшишҳо
+Попыток пока нет.	No attempts yet.	Ҳоло кӯшиш нест.
+Порядок	Order	Тартиб
+Посещаемость	Attendance	Ҳозиршавӣ
+Посещено онлайн-уроков	Live lessons attended	Дарсҳои онлайни ҳозиршуда
+Последние действия пользователей	Recent user activity	Амалҳои охирини корбарон
+Последние оценки	Latest grades	Баҳоҳои охирин
+Последний вход	Last login	Воридшавии охирин
+Последний результат	Last result	Натиҷаи охирин
+Пошагово	Step by step	Қадам ба қадам
+Пошаговое решение	Step-by-step solution	Ҳалли қадам ба қадам
+Пояснение	Explanation	Шарҳ
+Практические задания	Practice tasks	Машқҳои амалӣ
+Предстоящее занятие	Upcoming class	Машғулияти наздик
+Предстоящие	Upcoming	Наздик
+Предыдущая заявка была отклонена.	Your previous application was rejected.	Дархости қаблӣ рад шуда буд.
+Презентация	Presentation	Презентатсия
+Преподаватель	Teacher	Омӯзгор
+При изменении времени ученики получат уведомление о переносе.	If you change the time, students will be notified about the rescheduling.	Ҳангоми тағйири вақт хонандагон дар бораи интиқол огоҳинома мегиранд.
+Привет	Hi	Салом
+Прикрепите файл или укажите ссылку.	Attach a file or provide a link.	Файл замима кунед ё истинод нишон диҳед.
+Принимать после срока	Accept after the deadline	Баъд аз мӯҳлат қабул кардан
+Присоединиться	Join	Пайвастан
+Причина блокировки	Reason for blocking	Сабаби бастан
+Проверено	Checked	Санҷида шуд
+Проверить	Check	Санҷидан
+Проверить мой ответ	Check my answer	Ҷавоби маро санҷед
+Проверить ответы	Check answers	Ҷавобҳоро санҷидан
+Проверка	Review	Санҷиш
+Проверка теста	Test review	Санҷиши тест
+Проверьте почту	Check your email	Почтаи худро санҷед
+Программа курса	Course syllabus	Барномаи курс
+Прогресс	Progress	Пешрафт
+Продвинутый	Advanced	Пешрафта
+Продолжайте с того места, где остановились.	Continue where you left off.	Аз ҳамон ҷое, ки истодед, идома диҳед.
+Продолжайте учиться — каждый день приближает к цели.	Keep learning — every day brings you closer to your goal.	Омӯзишро идома диҳед — ҳар рӯз шуморо ба ҳадаф наздик мекунад.
+Продолжительность (недель)	Duration (weeks)	Давомнокӣ (ҳафта)
+Продолжить обучение	Continue learning	Идомаи таҳсил
+Продолжить попытку	Continue attempt	Идомаи кӯшиш
+Пройдено уроков	Lessons completed	Дарсҳои гузашта
+Просмотр	Preview	Пешнамоиш
+Просмотрено видео	Videos watched	Видеоҳои тамошошуда
+Просрочено	Overdue	Мӯҳлат гузашт
+Профиль	Profile	Профил
+Профиль обновлён.	Profile updated.	Профил навсозӣ шуд.
+Профиль ученика	Student profile	Профили хонанда
+Профиль учителя	Teacher profile	Профили омӯзгор
+Проходной балл, %	Passing score, %	Холи гузариш, %
+Прошедшие	Past	Гузашта
+Пусто — для всех учеников курса	Empty — for all students of the course	Холӣ — барои ҳамаи хонандагони курс
+Пятница	Friday	Ҷумъа
+Работ на проверке	Works under review	Корҳо дар санҷиш
+Работа возвращена на доработку: %s	Work returned for rework: %s	Кор барои ислоҳ баргардонида шуд: %s
+Работа отправлена на проверку.	Work submitted for review.	Кор барои санҷиш фиристода шуд.
+Работа уже проверена. Повторная сдача невозможна.	The work has already been graded. Resubmission is not possible.	Кор аллакай санҷида шудааст. Дубора супоридан мумкин нест.
+Разбор	Review	Таҳлил
+Разрешены документы, презентации, таблицы, PDF, изображения и архивы. Исполняемые файлы блокируются, содержимое проверяется по сигнатуре.	Documents, presentations, spreadsheets, PDFs, images and archives are allowed. Executable files are blocked and content is checked by signature.	Ҳуҷҷатҳо, презентатсияҳо, ҷадвалҳо, PDF, тасвирҳо ва бойгониҳо иҷозат дода мешаванд. Файлҳои иҷрошаванда баста мешаванд, мундариҷа аз рӯи имзо санҷида мешавад.
+Разрешить запись (при согласии всех участников)	Allow recording (with consent of all participants)	Сабтро иҷозат додан (бо розигии ҳамаи иштирокчиён)
+Разрешить запись онлайн-уроков (с согласия участников)	Allow live lesson recording (with participants' consent)	Сабти дарсҳои онлайнро иҷозат додан (бо розигии иштирокчиён)
+Разрешить самостоятельную регистрацию учеников	Allow students to self-register	Ба хонандагон сабти номи мустақилро иҷозат додан
+Расписание	Schedule	Ҷадвали дарсҳо
+Расписание и календарь	Schedule and calendar	Ҷадвал ва тақвим
+Распознавание речи	Speech recognition	Шинохти нутқ
+Распознавание речи не настроено (STT_API_URL).	Speech recognition is not configured (STT_API_URL).	Шинохти нутқ танзим нашудааст (STT_API_URL).
+Распознано (STT)	Recognized (STT)	Шинохта шуд (STT)
+Распознать	Recognize	Шинохтан
+Распознать речь из аудио (Speech-to-Text)	Recognize speech from audio (Speech-to-Text)	Шинохти нутқ аз аудио (Speech-to-Text)
+Регистрации	Registrations	Сабти номҳо
+Регистрации и записи на курсы по месяцам	Registrations and course enrollments by month	Сабти номҳо ва сабтҳо ба курсҳо аз рӯи моҳ
+Регистраций за 30 дней	Registrations in 30 days	Сабти номҳо дар 30 рӯз
+Регистрация	Sign up	Сабти ном
+Регистрация закрыта	Registration closed	Сабти ном баста аст
+Регистрация ученика	Student registration	Сабти номи хонанда
+Регулярное занятие	Regular class	Машғулияти мунтазам
+Регулярное расписание не задано.	No regular schedule set.	Ҷадвали мунтазам муқаррар нашудааст.
+Редактирование урока	Editing lesson	Таҳрири дарс
+Редактировать	Edit	Таҳрир кардан
+Редактировать задание	Edit assignment	Таҳрири супориш
+Режим записи	Enrollment mode	Реҷаи сабт
+Результат	Result	Натиҷа
+Результат теста: %s	Test result: %s	Натиҷаи тест: %s
+Результаты	Results	Натиҷаҳо
+Рейтинг учеников	Student leaderboard	Рейтинги хонандагон
+Рекомендации AI Teacher	AI Teacher recommendations	Тавсияҳои AI Teacher
+Рекомендации обновлены.	Recommendations updated.	Тавсияҳо навсозӣ шуданд.
+Ресурсы	Resources	Захираҳо
+Реши пошагово: 2x² − 8x + 6 = 0	Solve step by step: 2x² − 8x + 6 = 0	Қадам ба қадам ҳал кун: 2x² − 8x + 6 = 0
+Роль	Role	Нақш
+Рост платформы — всего пользователей	Platform growth — total users	Афзоиши платформа — ҳамагӣ корбарон
+Русский	Русский	Русский
+С возвращением	Welcome back	Хуш омадед
+Самостоятельная регистрация отключена администратором. Обратитесь в администрацию школы.	Self-registration has been disabled by the administrator. Contact the school administration.	Сабти номи мустақил аз ҷониби маъмур хомӯш карда шудааст. Ба маъмурияти мактаб муроҷиат кунед.
+Свободный диалог	Free conversation	Гуфтугӯи озод
+Свободный ответ	Free answer	Ҷавоби озод
+Свободных мест:	Free seats:	Ҷойҳои холӣ:
+Сгенерировать объяснение	Generate explanation	Шарҳ тавлид кардан
+Сдано	Submitted	Супорида шуд
+Сдано заданий	Assignments submitted	Супоришҳои супурдашуда
+Сдано тестов	Tests passed	Тестҳои супурдашуда
+Сдать работу	Submit work	Корро супоридан
+Сделай конспект по фотосинтезу	Make a summary on photosynthesis	Дар бораи фотосинтез конспект тайёр кун
+Сертификат	Certificate	Шаҳодатнома
+Сертификат об окончании курса	Certificate of course completion	Шаҳодатномаи хатми курс
+Сертификатов пока нет. Завершите курс, чтобы получить первый!	No certificates yet. Complete a course to earn your first one!	Ҳоло шаҳодатнома нест. Курсро анҷом диҳед, то аввалинашро гиред!
+Сертификаты	Certificates	Шаҳодатномаҳо
+Синхронизация (пауза видео)	Synchronization (pause video)	Ҳамоҳангсозӣ (таваққуфи видео)
+Системное	System	Системавӣ
+Скачать	Download	Боргирӣ
+Скорость	Speed	Суръат
+Следующий урок	Next lesson	Дарси навбатӣ
+Слот расписания добавлен.	Schedule slot added.	Вақти ҷадвал илова шуд.
+Слушать	Listen	Гӯш кардан
+Сменить пароль	Change password	Иваз кардани парол
+Смотреть курсы	Browse courses	Дидани курсҳо
+Сначала переназначьте курсы этого учителя.	Reassign this teacher's courses first.	Аввал курсҳои ин омӯзгорро ба дигар кас супоред.
+Снять с публикации	Unpublish	Аз нашр гирифтан
+Согласен	I agree	Розӣ ҳастам
+Содержание урока	Lesson content	Мундариҷаи дарс
+Содержимое файла не соответствует расширению %(ext)s.	The file content does not match the %(ext)s extension.	Мундариҷаи файл ба пасванди %(ext)s мувофиқ нест.
+Создайте свой первый курс.	Create your first course.	Курси аввалини худро созед.
+Создание курсов учителями отключено администратором.	Course creation by teachers has been disabled by the administrator.	Сохтани курсҳо аз ҷониби омӯзгорон аз тарафи маъмур хомӯш карда шудааст.
+Создать	Create	Сохтан
+Создать аккаунт	Create an account	Сохтани ҳисоб
+Создать курс	Create course	Сохтани курс
+Создать тест	Create a test	Сохтани тест
+Сообщение…	Message…	Паём…
+Сообщения	Messages	Паёмҳо
+Сорт.	Sort	Тартиб
+Сохранено	Saved	Нигоҳ дошта шуд
+Сохранено.	Saved.	Нигоҳ дошта шуд.
+Сохранить	Save	Нигоҳ доштан
+Сохранить как черновик теста	Save as a test draft	Ҳамчун лоиҳаи тест нигоҳ доштан
+Сохранить оценку	Save grade	Нигоҳ доштани баҳо
+Спросите что угодно… (Enter — отправить, Shift+Enter — новая строка)	Ask anything… (Enter — send, Shift+Enter — new line)	Ҳар чиз пурсед… (Enter — фиристодан, Shift+Enter — сатри нав)
+Спросить AI Teacher	Ask AI Teacher	Аз AI Teacher пурсидан
+Сразу перевести на русский	Translate to Russian right away	Фавран ба русӣ тарҷума кардан
+Среда	Wednesday	Чоршанбе
+Средний	Intermediate	Миёна
+Средний балл	Average score	Холи миёна
+Срок	Deadline	Мӯҳлат
+Срок задания	Assignment deadline	Мӯҳлати супориш
+Срок сдачи	Due date	Мӯҳлати супоридан
+Срок сдачи истёк, приём работ закрыт.	The deadline has passed; submissions are closed.	Мӯҳлат гузашт, қабули корҳо баста аст.
+Срок сдачи истёк.	The deadline has passed.	Мӯҳлати супоридан гузашт.
+Срок сдачи: %s	Due: %s	Мӯҳлат: %s
+Ссылка	Link	Истинод
+Ссылка недействительна	Invalid link	Истинод беэътибор аст
+Ссылка устарела или уже использована. Запросите новую.	The link has expired or was already used. Request a new one.	Мӯҳлати истинод гузаштааст ё аллакай истифода шудааст. Истиноди нав дархост кунед.
+Ставить видео на паузу, пока озвучка не договорит реплику	Pause the video until the voice finishes the line	Видеоро то анҷоми овоздиҳии ҷумла таваққуф кардан
+Статус	Status	Ҳолат
+Статус интеграций	Integration status	Ҳолати интегратсияҳо
+Статусы, назначение учителей и наборы.	Statuses, teacher assignment and enrollment.	Ҳолатҳо, таъини омӯзгорон ва қабул.
+Страница курса	Course page	Саҳифаи курс
+Суббота	Saturday	Шанбе
+Субтитры	Subtitles	Субтитрҳо
+Субтитры на платформе	Subtitles on the platform	Субтитрҳо дар платформа
+Таблица	Table	Ҷадвал
+Текст	Text	Матн
+Текст дорожек YouTube отдаёт только через captions.download с OAuth-доступом владельца канала (YOUTUBE_OAUTH_*). Без него — загрузите .srt/.vtt или используйте распознавание речи.	YouTube provides track text only via captions.download with the channel owner's OAuth access (YOUTUBE_OAUTH_*). Without it, upload .srt/.vtt or use speech recognition.	YouTube матни роҳчаҳоро танҳо тавассути captions.download бо дастрасии OAuth-и соҳиби канал медиҳад (YOUTUBE_OAUTH_*). Бе он — .srt/.vtt бор кунед ё шинохти нутқро истифода баред.
+Тема	Topic	Мавзӯъ
+Теперь вы можете войти с новым паролем.	You can now log in with your new password.	Акнун бо пароли нав ворид шуда метавонед.
+Тест	Test	Тест
+Тест ждёт проверки: %s	Test awaiting review: %s	Тест интизори санҷиш: %s
+Тест по Python	Python test	Тест оид ба Python
+Тест по основам Python: переменные, списки, циклы	Python basics test: variables, lists, loops	Тест оид ба асосҳои Python: тағйирёбандаҳо, рӯйхатҳо, давраҳо
+Тест сдан	Test passed	Тест супорида шуд
+Тест сейчас недоступен.	The test is currently unavailable.	Тест ҳоло дастрас нест.
+Тест сохранён. Добавьте вопросы.	Test saved. Add questions.	Тест нигоҳ дошта шуд. Саволҳо илова кунед.
+Тестов на 100%	Tests at 100%	Тестҳо бо 100%
+Тестов нет. Создайте вручную или сгенерируйте в AI Teacher.	No tests. Create one manually or generate it in AI Teacher.	Тест нест. Дастӣ созед ё дар AI Teacher тавлид кунед.
+Тесты	Tests	Тестҳо
+Тесты и экзамены	Tests and exams	Тестҳо ва имтиҳонҳо
+Только просмотр	View only	Танҳо тамошо
+Только участники курса	Course participants only	Танҳо иштирокчиёни курс
+Тоҷикӣ	Тоҷикӣ	Тоҷикӣ
+Требуется подтверждение	Approval required	Тасдиқ лозим аст
+Уведомлений нет	No notifications	Огоҳинома нест
+Уведомления	Notifications	Огоҳиномаҳо
+Удалено.	Deleted.	Нест карда шуд.
+Удалить вопрос?	Delete the question?	Саволро нест кунем?
+Удалить группу?	Delete the group?	Гурӯҳро нест кунем?
+Удалить диалог?	Delete the conversation?	Гуфтугӯро нест кунем?
+Удалить из урока	Remove from lesson	Аз дарс хориҷ кардан
+Удалить курс	Delete course	Нест кардани курс
+Удалить курс со всеми данными?	Delete the course with all its data?	Курсро бо ҳамаи маълумот нест кунем?
+Удалить пользователя безвозвратно?	Delete the user permanently?	Корбарро бебозгашт нест кунем?
+Удалить урок?	Delete the lesson?	Дарсро нест кунем?
+Удалить?	Delete?	Нест кунем?
+Уже есть аккаунт?	Already have an account?	Ҳисоб доред?
+Укажите email — мы отправим ссылку для сброса пароля.	Enter your email — we'll send a password reset link.	Почтаро нишон диҳед — мо истиноди иваз кардани паролро мефиристем.
+Укажите балл.	Enter a score.	Холро нишон диҳед.
+Укажите пароль для нового пользователя.	Set a password for the new user.	Барои корбари нав парол нишон диҳед.
+Укажите ссылку на видео YouTube.	Provide a YouTube video link.	Истиноди видеои YouTube-ро нишон диҳед.
+Управление	Manage	Идоракунӣ
+Управление курсами	Course management	Идоракунии курсҳо
+Управление курсом	Course management	Идоракунии курс
+Уровень	Level	Сатҳ
+Урок	Lesson	Дарс
+Урок должен принадлежать выбранному курсу.	The lesson must belong to the selected course.	Дарс бояд ба курси интихобшуда тааллуқ дошта бошад.
+Урок ещё не начался. Вы подключитесь автоматически, как только учитель его запустит.	The lesson hasn't started yet. You will connect automatically as soon as the teacher starts it.	Дарс ҳанӯз оғоз нашудааст. Ҳамин ки омӯзгор онро оғоз кунад, шумо худкор пайваст мешавед.
+Урок завершён учителем.	The teacher has ended the lesson.	Омӯзгор дарсро анҷом дод.
+Урок завершён.	Lesson ended.	Дарс анҷом ёфт.
+Урок начался	Lesson started	Дарс оғоз шуд
+Урок начался: %s	Lesson started: %s	Дарс оғоз шуд: %s
+Урок открыт	Lesson opened	Дарс кушода шуд
+Урок отменён: %s	Lesson cancelled: %s	Дарс бекор шуд: %s
+Урок отмечен как пройденный. Прогресс курса: %s%%	Lesson marked as completed. Course progress: %s%%	Дарс ҳамчун гузашта қайд шуд. Пешрафти курс: %s%%
+Урок перенесён: %s	Lesson rescheduled: %s	Дарс интиқол ёфт: %s
+Урок пройден	Lesson completed	Дарс гузашт
+Урок сохранён.	Lesson saved.	Дарс нигоҳ дошта шуд.
+Урок удалён.	Lesson deleted.	Дарс нест карда шуд.
+Уроки	Lessons	Дарсҳо
+Уроки курса	Course lessons	Дарсҳои курс
+Уроки пока не добавлены.	No lessons added yet.	Ҳоло дарс илова нашудааст.
+Уроки, задания, тесты и видео — в хронологическом порядке.	Lessons, assignments, tests and videos — in chronological order.	Дарсҳо, супоришҳо, тестҳо ва видеоҳо — бо тартиби хронологӣ.
+Уроков	Lessons	Дарсҳо
+Уроков на неделе	Lessons this week	Дарсҳо дар ин ҳафта
+Успеваемость по курсам (средний балл)	Course performance (average score)	Муваффақият аз рӯи курсҳо (холи миёна)
+Участники	Participants	Иштирокчиён
+Ученик	Student	Хонанда
+Ученик добавлен.	Student added.	Хонанда илова шуд.
+Ученики	Students	Хонандагон
+Ученики могут рисовать на доске	Students can draw on the whiteboard	Хонандагон метавонанд дар тахта кашанд
+Учеников	Students	Хонандагон
+Учителей	Teachers	Омӯзгорон
+Учителей добавляет администратор платформы.	Teachers are added by the platform administrator.	Омӯзгоронро маъмури платформа илова мекунад.
+Учитель	Teacher	Омӯзгор
+Учитель выключил ваш микрофон	The teacher muted your microphone	Омӯзгор микрофони шуморо хомӯш кард
+Учитель удалил вас из урока.	The teacher removed you from the lesson.	Омӯзгор шуморо аз дарс хориҷ кард.
+Учитель хочет записать этот урок. Запись начнётся, только если согласятся все участники. Запись доступна учителю, администрации и согласившимся участникам.	The teacher wants to record this lesson. Recording starts only if all participants agree. The recording is available to the teacher, administration and consenting participants.	Омӯзгор мехоҳад ин дарсро сабт кунад. Сабт танҳо бо розигии ҳамаи иштирокчиён оғоз мешавад. Сабт ба омӯзгор, маъмурият ва иштирокчиёни розишуда дастрас аст.
+Учителя могут создавать курсы	Teachers can create courses	Омӯзгорон метавонанд курс созанд
+Учитесь по лучшим видео мира — на русском	Learn from the world's best videos — in your language	Аз беҳтарин видеоҳои ҷаҳон — бо забони худ омӯзед
+Учитесь умнее.	Learn smarter.	Оқилона омӯзед.
+Файл	File	Файл
+Файл задания	Assignment file	Файли супориш
+Файл слишком большой (максимум %(mb)s МБ).	File is too large (maximum %(mb)s MB).	Файл хеле калон аст (ҳадди аксар %(mb)s МБ).
+Фильтр	Filter	Филтр
+Хочу видео про Django REST Framework	I want videos about Django REST Framework	Видео дар бораи Django REST Framework мехоҳам
+Часть ответов проверяет учитель. Результат появится в «Мои оценки».	Some answers are checked by the teacher. The result will appear in “My grades”.	Баъзе ҷавобҳоро омӯзгор месанҷад. Натиҷа дар «Баҳоҳои ман» пайдо мешавад.
+Чат	Chat	Чат
+Чему научимся сегодня?	What shall we learn today?	Имрӯз чӣ меомӯзем?
+Черновик	Draft	Лоиҳа
+Черновик теста создан. Проверьте вопросы и опубликуйте.	Test draft created. Review the questions and publish.	Лоиҳаи тест сохта шуд. Саволҳоро санҷед ва нашр кунед.
+Четверг	Thursday	Панҷшанбе
+Что изучать дальше	What to learn next	Минбаъд чӣ омӯхтан лозим
+Экзамен	Exam	Имтиҳон
+Эталон	Reference	Намуна
+Эталонный ответ (для автопроверки свободного ответа, необязательно)	Reference answer (for auto-checking a free answer, optional)	Ҷавоби намунавӣ (барои санҷиши худкори ҷавоби озод, ихтиёрӣ)
+Этот email уже используется.	This email is already in use.	Ин почта аллакай истифода мешавад.
+Этот урок уже завершён.	This lesson has already ended.	Ин дарс аллакай анҷом ёфтааст.
+Я имею право использовать эту аудиодорожку (собственная запись, лицензия или разрешение автора)	I have the right to use this audio track (own recording, license or author's permission)	Ман ҳуқуқи истифодаи ин аудиоро дорам (сабти худ, иҷозатнома ё розигии муаллиф)
+Язык обучения	Teaching language	Забони таълим
+авто-отправка	auto-submitted	худкор фиристода шуд
+автоматические	automatic	автоматӣ
+админов	admins	маъмурон
+б.	pts	хол
+баллов	points	хол
+без ограничения	unlimited	бе маҳдудият
+верно	correct	дуруст
+вопросов	questions	савол
+восстановление пароля	password recovery	барқарории парол
+готово	ready	тайёр
+дней подряд	days in a row	рӯз пай дар пай
+до	until	то
+ждём ответа	waiting for answer	интизори ҷавоб
+заблокировано	blocked	баста
+загрузок	downloads	боргирӣ
+записей	enrollments	сабт
+изображения, архивы	images, archives	тасвирҳо, бойгониҳо
+курсов	courses	курс
+лет опыта	years of experience	сол таҷриба
+макс. балл	max. score	холи ҳадди аксар
+мест занято	seats taken	ҷой банд
+мест свободно	seats free	ҷой холӣ
+мин	min	дақ
+минут	minutes	дақиқа
+на проверке	under review	дар санҷиш
+наград	badges	мукофот
+не настроен	not configured	танзим нашудааст
+не сдан	failed	нагузашт
+неверно	incorrect	нодуруст
+нед.	wk.	ҳафта
+недель	weeks	ҳафта
+несколько ответов	multiple answers	якчанд ҷавоб
+отказ	declined	рад
+перевод	translation	тарҷума
+перенесён	rescheduled	интиқол ёфт
+поднял(а) руку	raised a hand	даст бардошт
+поздно	late	дер
+попыток	attempts	кӯшиш
+попыток осталось	attempts left	кӯшиш боқӣ
+приглашено	invited	даъват шуд
+проверено	checked	санҷида шуд
+проверка	review	санҷиш
+прогресс	progress	пешрафт
+проходной	passing	гузариш
+реплик	lines	ҷумла
+с опозданием	late	бо таъхир
+сдан	passed	гузашт
+сдано	submitted	супорида
+скрыт	hidden	пинҳон
+согласен	agreed	розӣ
+ср. оценка	avg. grade	баҳои миёна
+удалён	removed	хориҷ шуд
+уроков	lessons	дарс
+успешно завершил(а) курс	has successfully completed the course	курсро бомуваффақият хатм кард
+уч.	st.	хон.
+учеников	students	хонанда
+учителей	teachers	омӯзгор
+фраза	sentence	ҷумла
+черновик	draft	лоиҳа
+язык видео	video language	забони видео
+Доступ запрещён	Access denied	Дастрасӣ манъ аст
+У вашей роли нет прав на эту страницу или объект.	Your role has no permission for this page or object.	Нақши шумо ба ин саҳифа ё объект ҳуқуқ надорад.
+Страница не найдена	Page not found	Саҳифа ёфт нашуд
+Возможно, она была удалена или у вас нет к ней доступа.	It may have been deleted, or you don't have access to it.	Шояд он нест карда шуда бошад ё шумо ба он дастрасӣ надоред.
+Ошибка сервера	Server error	Хатои сервер
+Мы уже разбираемся. Попробуйте позже.	We're already looking into it. Please try again later.	Мо аллакай корро таҳқиқ мекунем. Баъдтар кӯшиш кунед.
+7 дней	7 days	7 рӯз
+AI Teacher готов: задайте вопрос, разберите тему, идите дальше.	Your AI teacher is ready. Ask a question, explore an idea, go further.	AI Teacher омода аст: савол диҳед, мавзӯъро таҳлил кунед, пеш равед.
+AI Teacher объясняет и проверяет, Video Tutor переводит видео YouTube и озвучивает их на русском.	AI Teacher explains and checks; Video Tutor translates YouTube videos and voices them in Russian.	AI Teacher шарҳ медиҳад ва месанҷад, Video Tutor видеоҳои YouTube-ро тарҷума ва овоздиҳӣ мекунад.
+AI Teacher появится, когда администратор подключит ключ ANTHROPIC_API_KEY.	AI Teacher becomes available once the administrator connects ANTHROPIC_API_KEY.	AI Teacher вақте пайдо мешавад, ки маъмур калиди ANTHROPIC_API_KEY-ро пайваст кунад.
+Большие вопросы. Ясные ответы.	Big questions. Clear answers.	Саволҳои калон. Ҷавобҳои равшан.
+Ваш AI Teacher	Your AI Teacher	AI Teacher-и шумо
+Ваш персональный помощник в учёбе	Your personal learning companion	Ёрдамчии шахсии шумо дар таҳсил
+Ваш потенциал — без ограничений	Your potential, unlocked	Имкониятҳои шумо — бе маҳдудият
+Ваш путь в обучении начинается с любопытства.	Your learning journey starts with a little curiosity.	Роҳи таҳсили шумо аз кунҷковӣ оғоз мешавад.
+Ваша следующая глава ждёт.	Your next chapter is waiting.	Боби навбатии шумо интизор аст.
+Ваша следующая глава.	Your next chapter.	Боби навбатии шумо.
+Ваше будущее начинается с	Your future starts with	Ояндаи шумо оғоз мешавад бо
+Ваше пространство обучения	Your learning space	Фазои таҳсили шумо
+Ваши амбиции. Более умный путь вперёд.	Your ambition. A smarter way forward.	Ормонҳои шумо. Роҳи оқилонатар ба пеш.
+Вдохновляйте на новые открытия.	Inspire the next breakthrough.	Ба кашфиётҳои нав илҳом бахшед.
+Великое начинается	Great things begin	Корҳои бузург оғоз мешаванд
+Войти в своё пространство	Sign in to your workspace	Ба фазои худ ворид шавед
+Задайте вопрос, разберите тему или создайте тест вместе с AI Teacher.	Ask a question, explore a topic or create a test with AI Teacher.	Бо AI Teacher савол диҳед, мавзӯъро таҳлил кунед ё тест созед.
+Задания, тесты с автопроверкой, достижения и сертификаты об окончании курса.	Assignments, auto-graded tests, achievements and course completion certificates.	Супоришҳо, тестҳо бо санҷиши худкор, дастовардҳо ва шаҳодатномаҳои хатми курс.
+Кабинет админа	Admin workspace	Кабинети маъмур
+Кабинет ученика	Student workspace	Кабинети хонанда
+Кабинет учителя	Teacher workspace	Кабинети омӯзгор
+Каждый шаг вперёд — шаг к вашему будущему. Сделаем сегодняшний день полезным.	Every step forward is a step toward your future. Let's make today count.	Ҳар қадам ба пеш — қадам ба сӯи ояндаи шумост. Имрӯзро пурсамар гузаронем.
+Как это работает	How it works	Чӣ тавр кор мекунад
+Курсов завершено	Courses completed	Курсҳои анҷомёфта
+Курсы от экспертов, онлайн-уроки с доской и чатом, расписание и напоминания.	Expert-led courses, live lessons with a whiteboard and chat, schedules and reminders.	Курсҳо аз коршиносон, дарсҳои онлайн бо тахта ва чат, ҷадвал ва ёдраскуниҳо.
+НЕМНОГО ПРОГРЕССА КАЖДЫЙ ДЕНЬ	A LITTLE PROGRESS, EVERY DAY	КАМЕ ПЕШРАФТ ҲАР РӮЗ
+Найдите направление	Find your direction	Самти худро ёбед
+Начать	Get started	Оғоз кардан
+Начать путь	Start your journey	Роҳро оғоз кунед
+Немного любопытства. Безграничные возможности.	A little curiosity. Limitless possibilities.	Каме кунҷковӣ. Имкониятҳои беохир.
+Новая глава обучения уже здесь	The next chapter of learning is here	Боби нави таҳсил аллакай дар ин ҷост
+Обзор	Overview	Шарҳ
+Одна интеллектуальная платформа, чтобы учиться, расти и достигать большего. Курсы, онлайн-уроки, AI-учитель и видеоуроки с русскими субтитрами.	One intelligent platform to learn, grow and achieve more. Courses, live lessons, an AI teacher and video lessons with subtitles.	Як платформаи зеҳнӣ барои омӯхтан, рушд ва ба даст овардани бештар. Курсҳо, дарсҳои онлайн, омӯзгори AI ва видеодарсҳо бо субтитр.
+Оценки	Grades	Баҳоҳо
+Перейти	Open	Гузаштан
+Поговорить	Let's talk	Сӯҳбат кардан
+Подсказка, новый взгляд, следующий прорыв.	A little guidance. A new perspective. Your next breakthrough.	Маслиҳат, нигоҳи нав, муваффақияти навбатӣ.
+Познакомьтесь с AI Teacher	Meet your AI Teacher	Бо AI Teacher шинос шавед
+Поиск по платформе…	Search anything…	Ҷустуҷӯ дар платформа…
+Получайте результат	Make it count	Натиҷа ба даст оред
+Последние достижения	Recent achievements	Дастовардҳои охирин
+Принесите любопытство — возможности мы обеспечим.	Bring your curiosity. We'll bring the possibilities.	Кунҷковии худро биёред — имкониятҳоро мо фароҳам меорем.
+Продолжайте двигаться вперёд.	Keep moving forward.	Ба пеш ҳаракатро идома диҳед.
+Пройдите первый урок, чтобы получить награду.	Complete your first lesson to earn a badge.	Барои гирифтани мукофот дарси аввалро гузаред.
+Пространство	Workspace	Фазо
+Пространство администратора	Admin workspace	Фазои маъмур
+Пространство учителя	Teacher workspace	Фазои омӯзгор
+С возвращением.	Welcome back.	Хуш омадед.
+Средняя оценка	Average grade	Баҳои миёна
+Так держать!	Keep up the great work!	Офарин, ҳамин тавр идома диҳед!
+Терпеливый наставник для каждого «почему» и «что если».	A patient guide for every “why” and “what if.”	Мураббии сабур барои ҳар «чаро» ва «агар чӣ».
+Уроков пройдено	Lessons completed	Дарсҳои гузашта
+Учебная активность	Learning activity	Фаъолияти таълимӣ
+Учитесь по-своему	Learn your way	Бо роҳи худ омӯзед
+Учитесь с AI	Learn with AI	Бо AI омӯзед
+Учиться с AI	Learn with AI	Бо AI омӯхтан
+Что вы хотите понять сегодня?	What would you like to understand today?	Имрӯз чиро фаҳмидан мехоҳед?
+курсов от экспертов	expert-led courses	курс аз коршиносон
+направлений	subject areas	самт
+с любопытства.	with a curious mind.	бо кунҷковӣ.
+умного обучения.	smarter learning.	таҳсили оқилона.
+уроков пройдено	lessons completed	дарс гузашт
+%(c)s активны за 7 дней	%(c)s active in 7 days	%(c)s дар 7 рӯз фаъол
+%(c)s активных записей	%(c)s active enrollments	%(c)s сабти фаъол
+%(s)s дн. подряд · %(x)s XP	%(s)s-day streak · %(x)s XP	%(s)s рӯз пай дар пай · %(x)s XP
++%(c)s регистраций за 30 дней	+%(c)s sign-ups in 30 days	+%(c)s сабти ном дар 30 рӯз
++%(n)s за месяц	+%(n)s this month	+%(n)s дар ин моҳ
++%(n)s за неделю	+%(n)s this week	+%(n)s дар ин ҳафта
+0 — бесплатный курс. Онлайн-оплата пока не подключена: платные записи подтверждает администратор.	0 means a free course. Online payment is not connected yet: paid enrollments are confirmed by an administrator.	0 — курси ройгон. Пардохти онлайн ҳоло пайваст нест: сабтномҳои пулакиро маъмур тасдиқ мекунад.
+AI Teacher и Video Tutor с переводом	AI Teacher and Video Tutor with translation	AI Teacher ва Video Tutor бо тарҷума
+CSV-файл	CSV file	Файли CSV
+CSV-файл (UTF-8)	CSV file (UTF-8)	Файли CSV (UTF-8)
+ID ученика в eDonish	Student ID in eDonish	ID-и хонанда дар eDonish
+ID школы в eDonish	School ID in eDonish	ID-и мактаб дар eDonish
+PDF	PDF	PDF
+PDF (если есть право распространения)	PDF (if distribution is permitted)	PDF (агар ҳуқуқи паҳнкунӣ бошад)
+eDonish (синхронизация)	eDonish (sync)	eDonish (ҳамоҳангсозӣ)
+eDonish подключён.	eDonish connected.	eDonish пайваст шуд.
+Автор	Author	Муаллиф
+Авторизация eDonish истекла. Подключитесь заново.	eDonish authorization has expired. Please reconnect.	Иҷозати eDonish ба охир расид. Аз нав пайваст шавед.
+Авторизация истекла	Authorization expired	Иҷозат ба охир расид
+Авторы	Authors	Муаллифон
+Адрес	Address	Суроға
+Аккаунт	Account	Ҳисоб
+Аккаунт «Горизонт», если учитель пользуется платформой	Gorizont account, if the teacher uses the platform	Ҳисоби Горизонт, агар муаллим аз платформа истифода барад
+Активна	Active	Фаъол
+Активные задания	Active assignments	Супоришҳои фаъол
+Аналитика курсов	Course analytics	Таҳлили курсҳо
+Английский	English	Англисӣ
+Без задания	No assignment	Бе супориш
+Без книги	No book	Бе китоб
+Без учебника	No textbook	Бе китоби дарсӣ
+Бесплатно	Free	Ройгон
+Ближайшие контрольные	Upcoming tests	Корҳои назоратии наздик
+В документе нет оглавления	This document has no table of contents	Дар ҳуҷҷат мундариҷа нест
+В классе нет учеников с подтверждённым профилем.	There are no students with a confirmed profile in this class.	Дар синф хонандагони дорои профили тасдиқшуда нестанд.
+Валюта	Currency	Асъор
+Включить импорт данных	Enable data import	Воридоти маълумотро фаъол кардан
+Вопрос AI по учебнику	Ask AI about the textbook	Савол ба AI дар бораи китоби дарсӣ
+Время / кабинет	Time / room	Вақт / синфхона
+Все задания выполнены	All assignments completed	Ҳамаи супоришҳо иҷро шуданд
+Все пользователи	All users	Ҳамаи корбарон
+Все предметы	All subjects	Ҳамаи фанҳо
+Всё о вашей школе в одном месте.	Everything about your school in one place.	Ҳама чиз дар бораи мактаби шумо дар як ҷо.
+Выбор окружения	Choose environment	Интихоби муҳит
+Выдано	Issued	Дода шуд
+Выполнено	Completed	Иҷро шуд
+Выполняется	In progress	Дар ҷараён
+Говорите…	Speak…	Гап занед…
+Год	Year	Сол
+Год издания	Publication year	Соли нашр
+Годовая	Annual	Солона
+Голосовой ввод	Voice input	Вуруди овозӣ
+Голосовой ввод не поддерживается этим браузером (используйте Chrome или Edge).	Voice input is not supported by this browser (use Chrome or Edge).	Вуруди овозӣ дар ин браузер дастгирӣ намешавад (Chrome ё Edge-ро истифода баред).
+Город	City	Шаҳр
+Громкость озвучки	Voice volume	Баландии овоз
+Данные о школе подтверждены учеником	School details confirmed by the student	Маълумоти мактабро хонанда тасдиқ кард
+День	Day	Рӯз
+Динамика	Trend	Динамика
+Для проверки нужен источник (название и ссылка или файл).	Verification requires a source (name and link or file).	Барои санҷиш манбаъ лозим аст (ном ва пайванд ё файл).
+Добавить в личное расписание	Add to personal schedule	Ба ҷадвали шахсӣ илова кардан
+Добавить вручную	Add manually	Дастӣ илова кардан
+Добавить задание вручную	Add assignment manually	Супоришро дастӣ илова кардан
+Добавить заметку	Add note	Қайд илова кардан
+Добавить книгу	Add book	Китоб илова кардан
+Добавлено вручную	Added manually	Дастӣ илова шуд
+Добавляйте только учебники из официальных или разрешённых источников. Новые записи получают статус «Не проверен» и не показываются ученикам, пока администратор не проверит источник.	Add only textbooks from official or permitted sources. New entries are marked “Not verified” and are hidden from students until an administrator checks the source.	Танҳо китобҳои дарсиро аз манбаъҳои расмӣ ё иҷозатдодашуда илова кунед. Сабтҳои нав мақоми «Тасдиқнашуда» мегиранд ва то санҷиши манбаъ аз ҷониби маъмур ба хонандагон нишон дода намешаванд.
+Документы, презентации и таблицы от преподавателей курсов. Книги — в Цифровой библиотеке.	Documents, presentations and spreadsheets from course instructors. Books are in the Digital Library.	Ҳуҷҷатҳо, презентатсияҳо ва ҷадвалҳо аз омӯзгорони курсҳо. Китобҳо — дар Китобхонаи рақамӣ.
+Домашние задания классов	Class homework	Вазифаҳои хонагии синфҳо
+Домашние задания, расписание и посещаемость	Homework, timetable and attendance	Вазифаи хонагӣ, ҷадвал ва ҳозирӣ
+Дополнительные курсы и онлайн-уроки	Additional courses and online lessons	Курсҳои иловагӣ ва дарсҳои онлайн
+Доступно только при официальном подключении	Available only with an official connection	Танҳо ҳангоми пайвасти расмӣ дастрас аст
+Если задано — запись личная (импорт/вручную) и видна только этому ученику	If set, the record is personal (import/manual) and visible only to this student	Агар муқаррар шавад — сабт шахсӣ аст (воридот/дастӣ) ва танҳо ба ҳамин хонанда намоён аст
+Ждут проверки	Awaiting review	Мунтазири санҷиш
+Журнал безопасности	Security log	Маҷаллаи амният
+Завершили	Completed	Ба анҷом расониданд
+Загружайте только книги в общественном достоянии, под открытой лицензией, собственные материалы или с разрешения правообладателя.	Upload only public-domain or openly licensed books, your own materials, or books with the rights holder's permission.	Танҳо китобҳои моликияти ҷамъиятӣ, бо иҷозатномаи кушод, маводи худӣ ё бо иҷозати соҳиби ҳуқуқро бор кунед.
+Задание будет видно только вам и помечено как «Добавлено вручную».	The assignment will be visible only to you and marked “Added manually”.	Супориш танҳо ба шумо намоён мешавад ва бо «Дастӣ илова шуд» қайд мегардад.
+Задание добавлено в личный список.	Assignment added to your personal list.	Супориш ба рӯйхати шахсӣ илова шуд.
+Задание опубликовано для класса.	Assignment published for the class.	Супориш барои синф нашр шуд.
+Задание: %s	Assignment: %s	Супориш: %s
+Закладка	Bookmark	Хатчӯб
+Закладки	Bookmarks	Хатчӯбҳо
+Замена	Substitution	Ивазкунӣ
+Заметка к текущей странице	Note for the current page	Қайд ба саҳифаи ҷорӣ
+Заметки	Notes	Қайдҳо
+Записей нет	No records	Сабт нест
+Запись добавлена (помечена как «Добавлено вручную»).	Record added (marked “Added manually”).	Сабт илова шуд (бо «Дастӣ илова шуд» қайд шуд).
+Издательство	Publisher	Нашриёт
+Издательство, год	Publisher, year	Нашриёт, сол
+Изменений нет	No changes	Тағйирот нест
+Изменения в расписании	Timetable changes	Тағйироти ҷадвал
+Импорт	Import	Воридот
+Импорт данных	Data import	Воридоти маълумот
+Импорт из файла	Import from file	Воридот аз файл
+Импорт расписания, заданий и контрольных для всего класса или оценок и посещаемости для конкретного ученика. Записи помечаются как «Импорт файла».	Import timetable, assignments and tests for a whole class, or grades and attendance for a specific student. Records are marked “File import”.	Воридоти ҷадвал, супоришҳо ва корҳои назоратӣ барои тамоми синф ё баҳоҳо ва ҳозирӣ барои хонандаи муайян. Сабтҳо бо «Воридоти файл» қайд мешаванд.
+Импорт файла	File import	Воридоти файл
+Импорт файлов	File import	Воридоти файлҳо
+Импорт школьных данных	School data import	Воридоти маълумоти мактабӣ
+Импорт: добавлено %(c)d, обновлено %(u)d, пропущено %(s)d.	Import: %(c)d added, %(u)d updated, %(s)d skipped.	Воридот: %(c)d илова, %(u)d навсозӣ, %(s)d гузаронда шуд.
+Импортировать	Import	Ворид кардан
+Инвестируйте в себя	Invest in yourself	Ба худ сармоягузорӣ кунед
+Интеграции eDonish	eDonish integrations	Ҳамгироиҳои eDonish
+История	History	Таърих
+История оценок	Grade history	Таърихи баҳоҳо
+История синхронизации и импорта	Sync and import history	Таърихи ҳамоҳангсозӣ ва воридот
+Источник	Source	Манбаъ
+Кабинет	Room	Синфхона
+Каждый результат с новой строки	One outcome per line	Ҳар натиҷа аз сатри нав
+Каталог проверенных учебников	Verified textbook catalog	Феҳристи китобҳои дарсии тасдиқшуда
+Каталог учебников	Textbook catalog	Феҳристи китобҳои дарсӣ
+Класс	Class	Синф
+Класс (параллель)	Grade (year)	Синф (параллел)
+Класс / язык	Class / language	Синф / забон
+Класс и предмет	Class and subject	Синф ва фан
+Классный руководитель	Homeroom teacher	Роҳбари синф
+Классов	Classes	Синфҳо
+Классы	Classes	Синфҳо
+Книга	Book	Китоб
+Книга сохранена.	Book saved.	Китоб нигоҳ дошта шуд.
+Книга удалена.	Book deleted.	Китоб нест карда шуд.
+Книги библиотеки	Library books	Китобҳои китобхона
+Книги не найдены.	No books found.	Китоб ёфт нашуд.
+Книги по программированию, науке, языкам и не только — только легально доступные материалы.	Books on programming, science, languages and more — only legally available materials.	Китобҳо оид ба барномасозӣ, илм, забонҳо ва ғайра — танҳо маводи қонунан дастрас.
+Код	Code	Рамз
+Код предмета	Subject code	Рамзи фан
+Кому	To	Ба кӣ
+Конец	End	Охир
+Контрольная	Test	Кори назоратӣ
+Контрольная добавлена в расписание класса.	Test added to the class schedule.	Кори назоратӣ ба ҷадвали синф илова шуд.
+Контрольные	Tests	Корҳои назоратӣ
+Контрольные и экзамены	Tests and exams	Корҳои назоратӣ ва имтиҳонҳо
+Краткое название	Short name	Номи кӯтоҳ
+Куда отправимся сегодня?	Where shall we go today?	Имрӯз ба куҷо меравем?
+Курсы от экспертов: развивайте навыки и делайте следующий шаг.	Courses from experts: build skills and take the next step.	Курсҳо аз коршиносон: малакаҳоро рушд диҳед ва қадами навбатиро гузоред.
+Литера	Letter	Ҳарф
+Лицензия	License	Иҷозатнома
+Лицензия / основание размещения	License / basis for publishing	Иҷозатнома / асоси ҷойгиркунӣ
+Личная запись: видна только вам, помечена как «Добавлено вручную». Не меняет данные школы или eDonish.	Personal record: visible only to you, marked “Added manually”. It does not change school or eDonish data.	Сабти шахсӣ: танҳо ба шумо намоён, бо «Дастӣ илова шуд» қайд шудааст. Маълумоти мактаб ё eDonish-ро тағйир намедиҳад.
+Личные заметки	Personal notes	Қайдҳои шахсӣ
+Логотип	Logo	Логотип
+Любой предмет	Any subject	Ҳар фан
+Любой язык	Any language	Ҳар забон
+Материалы преподавателей	Instructor materials	Маводи омӯзгорон
+Месяц	Month	Моҳ
+Мои закладки	My bookmarks	Хатчӯбҳои ман
+Мои заметки	My notes	Қайдҳои ман
+Мои классы и предметы	My classes and subjects	Синфҳо ва фанҳои ман
+Мои уроки сегодня	My lessons today	Дарсҳои ман имрӯз
+Мои учебники	My textbooks	Китобҳои дарсии ман
+Моя работа	My work	Кори ман
+Моя школа	My school	Мактаби ман
+Моя школьная жизнь	My School Life	Ҳаёти мактабии ман
+Нагрузка не назначена — обратитесь к администратору.	No teaching load assigned — contact the administrator.	Сарбории таълимӣ таъин нашудааст — ба маъмур муроҷиат кунед.
+Название, автор	Title, author	Ном, муаллиф
+Название, предмет, автор	Title, subject, author	Ном, фан, муаллиф
+Найти в книге	Search in book	Ҷустуҷӯ дар китоб
+Найти видеоуроки	Find video lessons	Ёфтани видеодарсҳо
+Напр. «Министерство образования и науки РТ, maorif.tj»	E.g. “Ministry of Education and Science of Tajikistan, maorif.tj”	Мас. «Вазорати маориф ва илми ҶТ, maorif.tj»
+Напр. «список учебников школы на 2026-2027»	E.g. “school textbook list for 2026-2027”	Мас. «рӯйхати китобҳои дарсии мактаб барои 2026-2027»
+Настройки → Интеграции	Settings → Integrations	Танзимот → Ҳамгироиҳо
+Не подключено	Not connected	Пайваст нест
+Не проверен	Not verified	Тасдиқнашуда
+Не требуется	Not required	Лозим нест
+Не удалось открыть PDF	Could not open the PDF	PDF кушода нашуд
+Не удалось подключить eDonish.	Could not connect eDonish.	eDonish пайваст нашуд.
+Не хватает данных	Missing details	Маълумот намерасад
+Недавние объявления	Recent announcements	Эълонҳои охирин
+Недавняя активность	Recent activity	Фаъолияти охирин
+Неделя	Week	Ҳафта
+Неизвестный тип данных.	Unknown data type.	Навъи номаълуми маълумот.
+Нет вашей школы в списке? Попросите администратора «Горизонт» добавить её. Подключение eDonish доступно в разделе «eDonish Connect».	Your school isn't listed? Ask an Gorizont administrator to add it. eDonish connection is available in “eDonish Connect”.	Мактаби шумо дар рӯйхат нест? Аз маъмури Горизонт хоҳиш кунед, ки онро илова кунад. Пайвасти eDonish дар бахши «eDonish Connect» дастрас аст.
+Нет доступа к выбранному контексту.	No access to the selected context.	Ба контексти интихобшуда дастрасӣ нест.
+Нет обязательных колонок: %s	Missing required columns: %s	Сутунҳои ҳатмӣ нестанд: %s
+Ничего не найдено	Nothing found	Ҳеҷ чиз ёфт нашуд
+Новая запись	New record	Сабти нав
+Новая книга	New book	Китоби нав
+Новое	New	Нав
+Новое домашнее задание	New homework	Вазифаи хонагии нав
+Новое объявление	New announcement	Эълони нав
+Новые курсы	New courses	Курсҳои нав
+Нормализованное имя предмета для подбора учебников, напр. algebra	Normalized subject name for textbook matching, e.g. algebra	Номи муқарраршудаи фан барои интихоби китобҳо, мас. algebra
+Обсудить с AI Teacher	Discuss with AI Teacher	Бо AI Teacher муҳокима кардан
+Общее	General	Умумӣ
+Общественное достояние	Public domain	Моликияти ҷамъиятӣ
+Общий	Shared	Умумӣ
+Объявление отправлено классу.	Announcement sent to the class.	Эълон ба синф фиристода шуд.
+Объявлений нет	No announcements	Эълон нест
+Объявлений пока нет	No announcements yet	Ҳоло эълон нест
+Объявления школ	School announcements	Эълонҳои мактабҳо
+Объявления школы	School announcements	Эълонҳои мактаб
+Объяснить задание (AI Teacher)	Explain the assignment (AI Teacher)	Шарҳи супориш (AI Teacher)
+Оглавление	Contents	Мундариҷа
+Один аккаунт · два образовательных пространства	One account · two learning spaces	Як ҳисоб · ду фазои таълимӣ
+Ожидает оплаты	Awaiting payment	Интизори пардохт
+Окружение	Environment	Муҳит
+Онлайн-оплата пока не подключена: после заявки администратор свяжется с вами и подтвердит оплату.	Online payment is not connected yet: after you apply, an administrator will contact you and confirm payment.	Пардохти онлайн ҳоло пайваст нест: пас аз дархост маъмур бо шумо тамос гирифта, пардохтро тасдиқ мекунад.
+Оплачено	Paid	Пардохт шуд
+Опоздание	Late	Дермонӣ
+Опоздание, мин	Late, min	Дермонӣ, дақ
+Опоздания	Late arrivals	Дермониҳо
+Опубликована	Published	Нашр шуд
+Освобождён от оплаты	Payment waived	Аз пардохт озод
+Основание	Evidence	Асос
+Основной язык обучения	Main language of instruction	Забони асосии таълим
+Отклонён	Rejected	Рад шуд
+Отключено	Disconnected	Ҷудо шуд
+Отключить	Disconnect	Ҷудо кардан
+Отключить?	Disconnect?	Ҷудо кунем?
+Открывайте новые предметы, развивайте навыки и раскрывайте свой потенциал.	Explore new subjects, develop skills and unlock your potential.	Фанҳои навро кашф кунед, малакаҳоро рушд диҳед ва иқтидори худро ошкор созед.
+Открытых заданий	Open assignments	Супоришҳои кушод
+Открыть курсы	Open courses	Курсҳоро кушодан
+Открыть у источника	Open at source	Дар манбаъ кушодан
+Отметить	Mark	Қайд кардан
+Отметить посещаемость	Take attendance	Қайди ҳозирӣ
+Отправлено уведомлений: %d	Notifications sent: %d	Огоҳиномаҳо фиристода шуд: %d
+Отстают (<20%)	Behind (<20%)	Ақибмонда (<20%)
+Отсутствовал	Absent	Ғоиб
+Официальная	Official	Расмӣ
+Официальная программа	Official curriculum	Барномаи расмӣ
+Официального API eDonish нет	There is no official eDonish API	API-и расмии eDonish нест
+Официальный API	Official API	API-и расмӣ
+Официальный API eDonish недоступен. Включён режим импорта файлов — данные будут помечены как «Импорт файла».	The official eDonish API is unavailable. File import mode is enabled — data will be marked “File import”.	API-и расмии eDonish дастрас нест. Реҷаи воридоти файл фаъол шуд — маълумот бо «Воридоти файл» қайд мешавад.
+Оценка %(v)s · %(s)s	Grade %(v)s · %(s)s	Баҳо %(v)s · %(s)s
+Оценка больше максимума шкалы.	The grade exceeds the scale maximum.	Баҳо аз ҳадди шкала зиёд аст.
+Оценка выставлена: %(s)s — %(v)s	Grade recorded: %(s)s — %(v)s	Баҳо гузошта шуд: %(s)s — %(v)s
+Оценка добавлена в личный дневник (помечена как «Добавлено вручную»).	Grade added to your personal diary (marked “Added manually”).	Баҳо ба рӯзномаи шахсӣ илова шуд (бо «Дастӣ илова шуд» қайд шуд).
+Оценка должна быть числом от 0 до 5.	The grade must be a number from 0 to 5.	Баҳо бояд адад аз 0 то 5 бошад.
+Оценки выставляются по 5-балльной шкале и сразу видны ученику.	Grades use a 5-point scale and are visible to the student immediately.	Баҳоҳо бо шкалаи 5-балла гузошта мешаванд ва фавран ба хонанда намоёнанд.
+Оценки по курсам	Course grades	Баҳоҳо аз рӯи курсҳо
+Оценок пока нет	No grades yet	Ҳоло баҳо нест
+Оценок пока нет. Подключите eDonish или импортируйте файл.	No grades yet. Connect eDonish or import a file.	Ҳоло баҳо нест. eDonish-ро пайваст кунед ё файл ворид намоед.
+Ошибка синхронизации: %s	Sync error: %s	Хатои ҳамоҳангсозӣ: %s
+Пароль от eDonish «Горизонт» никогда не запрашивает и не хранит. При официальном подключении сохраняются только токены доступа в зашифрованном виде; администраторы платформы их не видят.	Gorizont never asks for or stores your eDonish password. With an official connection only access tokens are stored, encrypted; platform administrators cannot see them.	Горизонт ҳеҷ гоҳ пароли eDonish-ро намепурсад ва нигоҳ намедорад. Ҳангоми пайвасти расмӣ танҳо токенҳои дастрасӣ дар шакли рамзгузоришуда нигоҳ дошта мешаванд; маъмурони платформа онҳоро намебинанд.
+Перевести	Translate	Тарҷума кардан
+Перевод на	Translate to	Тарҷума ба
+Перейти в школу	Go to School	Ба мактаб гузаштан
+Перейти к обучению	Go to Learning	Ба омӯзиш гузаштан
+Перенос / другой кабинет	Moved / different room	Интиқол / синфхонаи дигар
+По месяцам	By month	Аз рӯи моҳҳо
+По уважительной причине	Excused	Бо сабаби узрнок
+Подключение отключено. Ранее импортированные данные сохранены; их можно удалить ниже.	Connection disabled. Previously imported data is kept; you can delete it below.	Пайваст ҷудо шуд. Маълумоти қаблан воридшуда нигоҳ дошта шуд; онро дар поён нест кардан мумкин аст.
+Подключения	Connections	Пайвастҳо
+Подключить eDonish	Connect eDonish	eDonish-ро пайваст кардан
+Подключить школу	Connect school	Мактабро пайваст кардан
+Подробно	Details	Муфассал
+Подтвердите свою школу	Confirm your school	Мактаби худро тасдиқ кунед
+Подтверждаю, что учусь в этой школе и классе	I confirm that I study at this school and class	Тасдиқ мекунам, ки дар ҳамин мактаб ва синф мехонам
+Подтверждено	Confirmed	Тасдиқ шуд
+Подтверждено школой / администратором	Confirmed by school / administrator	Аз ҷониби мактаб / маъмур тасдиқ шуд
+Подтверждён для вашего класса	Confirmed for your class	Барои синфи шумо тасдиқ шудааст
+Поиск…	Search…	Ҷустуҷӯ…
+Показать	Show	Нишон додан
+Полный каталог	Full catalog	Феҳристи пурра
+Полугодовая	Semester	Нимсола
+Помощь с заданием	Help with assignment	Кӯмак бо супориш
+Популярно сейчас	Popular now	Ҳоло маъмул
+Посещаемость (60 дн.)	Attendance (60 days)	Ҳозирӣ (60 рӯз)
+Посещаемость сохранена: %d учеников.	Attendance saved: %d students.	Ҳозирӣ нигоҳ дошта шуд: %d хонанда.
+Последние	Latest	Охирин
+Последние выставленные оценки	Recently recorded grades	Баҳоҳои охирин гузошташуда
+Последние импорты	Recent imports	Воридоти охирин
+Последняя синхронизация	Last sync	Ҳамоҳангсозии охирин
+Последняя синхронизация / импорт	Last sync / import	Ҳамоҳангсозӣ / воридоти охирин
+Похожие книги	Similar books	Китобҳои монанд
+Предмет	Subject	Фан
+Предметы	Subjects	Фанҳо
+Предметы появятся после загрузки расписания класса.	Subjects will appear after the class timetable is loaded.	Фанҳо пас аз боркунии ҷадвали синф пайдо мешаванд.
+Предстоящие контрольные	Upcoming tests	Корҳои назоратии дарпеш
+Предыдущая страница	Previous page	Саҳифаи қаблӣ
+Преподаватель «Горизонт»	Gorizont instructor	Омӯзгори Горизонт
+Привязка подтверждена школой	Link confirmed by the school	Пайвастро мактаб тасдиқ кард
+Привязки учеников ждут подтверждения	Student links awaiting confirmation	Пайвастҳои хонандагон интизори тасдиқанд
+Прикрепить файл	Attach file	Замима кардани файл
+Прикрепить файл (изображение, PDF, текст)	Attach a file (image, PDF, text)	Замима кардани файл (тасвир, PDF, матн)
+Присутствовал	Present	Ҳозир
+Проверен	Verified	Тасдиқшуда
+Проверенный учебник для этого предмета пока не найден.	No verified textbook found for this subject yet.	Китоби дарсии тасдиқшуда барои ин фан ҳоло ёфт нашуд.
+Проверенный учебник не найден	No verified textbook found	Китоби дарсии тасдиқшуда ёфт нашуд
+Проверенный учебник пока не найден. Мы не показываем учебники без подтверждённого источника.	No verified textbook found yet. We don't show textbooks without a confirmed source.	Китоби дарсии тасдиқшуда ҳоло ёфт нашуд. Мо китобҳоро бе манбаи тасдиқшуда нишон намедиҳем.
+Проверенных учебников пока нет. Администратор добавляет их только из официальных или разрешённых источников.	No verified textbooks yet. Administrators add them only from official or permitted sources.	Ҳоло китобҳои дарсии тасдиқшуда нестанд. Маъмур онҳоро танҳо аз манбаъҳои расмӣ ё иҷозатдодашуда илова мекунад.
+Проверка учебников	Textbook verification	Санҷиши китобҳои дарсӣ
+Проверьте форму импорта.	Check the import form.	Шакли воридотро санҷед.
+Программа	Curriculum	Барнома
+Продолжить	Continue	Идома додан
+Продолжить чтение	Continue reading	Идомаи хондан
+Пропуски	Absences	Ғоибҳо
+Профиль преподавателя	Instructor profile	Профили омӯзгор
+Раздел «Школа» предназначен для учеников и школьных учителей. Если вы преподаёте в школе, попросите администратора связать ваш аккаунт с записью учителя.	The School section is for students and school teachers. If you teach at a school, ask an administrator to link your account to a teacher record.	Бахши «Мактаб» барои хонандагон ва муаллимони мактаб аст. Агар шумо дар мактаб дарс диҳед, аз маъмур хоҳиш кунед, ки ҳисоби шуморо бо сабти муаллим пайваст кунад.
+Расписание уроков	Lesson timetable	Ҷадвали дарсҳо
+Рассылка	Broadcast	Паҳнкунӣ
+Рассылка уведомлений	Notification broadcast	Паҳнкунии огоҳиномаҳо
+Режим	Mode	Реҷа
+Рекомендуем вам	Recommended for you	Ба шумо тавсия медиҳем
+Ручной ввод	Manual entry	Вуруди дастӣ
+С разрешения правообладателя	With the rights holder's permission	Бо иҷозати соҳиби ҳуқуқ
+Сегодня	Today	Имрӯз
+Сегодня уроков нет	No lessons today	Имрӯз дарс нест
+Сегодня уроков нет — или расписание ещё не загружено.	No lessons today — or the timetable hasn't been loaded yet.	Имрӯз дарс нест — ё ҷадвал ҳанӯз бор нашудааст.
+Синхронизация завершена: %d записей.	Sync complete: %d records.	Ҳамоҳангсозӣ анҷом ёфт: %d сабт.
+Синхронизация невозможна: официальный API eDonish не подключён. Используйте импорт файла.	Sync is impossible: the official eDonish API is not connected. Use file import.	Ҳамоҳангсозӣ ғайриимкон аст: API-и расмии eDonish пайваст нест. Воридоти файлро истифода баред.
+Синхронизировать	Sync now	Ҳамоҳанг кардан
+Скрыта	Hidden	Пинҳон
+Следующая страница	Next page	Саҳифаи навбатӣ
+Слишком много неудачных попыток входа. Попробуйте через 15 минут.	Too many failed sign-in attempts. Try again in 15 minutes.	Кӯшишҳои ноком барои ворид шудан хеле зиёданд. Пас аз 15 дақиқа кӯшиш кунед.
+Слишком много строк (максимум %d).	Too many rows (maximum %d).	Сатрҳо хеле зиёданд (ҳадди аксар %d).
+Сначала укажите свою школу и класс.	First specify your school and class.	Аввал мактаб ва синфи худро нишон диҳед.
+Сначала укажите школу и класс.	First specify the school and class.	Аввал мактаб ва синфро нишон диҳед.
+Собственный материал «Горизонт»	Gorizont original material	Маводи худии Горизонт
+Совпадает с кодом предмета школы, напр. algebra	Matches the school subject code, e.g. algebra	Бо рамзи фани мактаб мувофиқ аст, мас. algebra
+Соответствует вашему классу, языку обучения и программе (не означает, что школа выдаёт именно этот учебник)	Matches your grade, language of instruction and curriculum (does not mean your school issues this exact textbook)	Ба синф, забони таълим ва барномаи шумо мувофиқ аст (маънои онро надорад, ки мактаб маҳз ҳамин китобро медиҳад)
+Состояние подключения	Connection status	Ҳолати пайваст
+Сохранено. Отметка хранится только на платформе «Горизонт» и не отправляется в eDonish.	Saved. The status is stored only in Gorizont and is not sent to eDonish.	Нигоҳ дошта шуд. Қайд танҳо дар Горизонт нигоҳ дошта мешавад ва ба eDonish фиристода намешавад.
+Спросить AI по предмету	Ask AI about the subject	Аз AI дар бораи фан пурсидан
+Ср.	Avg.	Миёна
+Ср. балл	Avg. grade	Баҳои миёна
+Ср. прогресс	Avg. progress	Пешрафти миёна
+Сравнение предметов	Subject comparison	Муқоисаи фанҳо
+Средние баллы	Average grades	Баҳоҳои миёна
+Срок раньше даты выдачи.	The due date is before the issue date.	Мӯҳлат пеш аз санаи додан аст.
+Ссылка на источник	Source link	Пайванд ба манбаъ
+Статус и файл хранятся на платформе «Горизонт» для вашего удобства. Сдача в eDonish не выполняется — официальной интеграции нет.	Status and file are stored in Gorizont for your convenience. Nothing is submitted to eDonish — there is no official integration.	Мақом ва файл барои роҳатии шумо дар Горизонт нигоҳ дошта мешаванд. Ба eDonish супорида намешавад — ҳамгироии расмӣ нест.
+Статус учебника обновлён.	Textbook status updated.	Мақоми китоби дарсӣ навсозӣ шуд.
+Страниц	Pages	Саҳифаҳо
+Страница	Page	Саҳифа
+Структура школ, учебники и импорт. Личные данные и учётные данные учеников администраторам не показываются.	School structure, textbooks and import. Students' personal data and credentials are not shown to administrators.	Сохтори мактабҳо, китобҳои дарсӣ ва воридот. Маълумоти шахсӣ ва маълумоти ҳисоби хонандагон ба маъмурон нишон дода намешавад.
+Таджикский	Tajik	Тоҷикӣ
+Текущая	Current	Ҷорӣ
+Тип	Type	Навъ
+Тип данных	Data type	Навъи маълумот
+Только избранное	Favorites only	Танҳо интихобшудаҳо
+Только статусы подключений. Токены доступа зашифрованы и никогда не отображаются.	Connection statuses only. Access tokens are encrypted and never displayed.	Танҳо ҳолати пайвастҳо. Токенҳои дастрасӣ рамзгузорӣ шудаанд ва ҳеҷ гоҳ нишон дода намешаванд.
+Требования	Requirements	Талабот
+Требования к ученику	Student requirements	Талабот ба хонанда
+У eDonish нет публичного API для сторонних платформ. «Горизонт» не обходит авторизацию и не собирает данные с сайта eDonish. Пока доступ не выдан официально, используйте импорт файла (CSV) или ручной ввод — такие данные всегда помечены как «Импорт файла» / «Добавлено вручную». Модуль готов к подключению официального API.	eDonish has no public API for third-party platforms. Gorizont does not bypass authorization or scrape the eDonish website. Until access is officially granted, use file import (CSV) or manual entry — such data is always marked “File import” / “Added manually”. The module is ready for an official API.	eDonish барои платформаҳои беруна API-и оммавӣ надорад. Горизонт иҷозатро давр намезанад ва аз сомонаи eDonish маълумот ҷамъ намекунад. То дастрасии расмӣ, воридоти файл (CSV) ё вуруди дастиро истифода баред — чунин маълумот ҳамеша бо «Воридоти файл» / «Дастӣ илова шуд» қайд мешавад. Модул барои пайвасти API-и расмӣ омода аст.
+Уважительная причина	Excused	Сабаби узрнок
+Уведомление придёт в колокольчик и в реальном времени.	The notification will appear in the bell and in real time.	Огоҳинома дар зангӯла ва дар вақти воқеӣ меояд.
+Удалено импортированных записей: %d	Imported records deleted: %d	Сабтҳои воридшуда нест карда шуд: %d
+Удалить	Delete	Нест кардан
+Удалить все импортированные вами записи?	Delete all records you imported?	Ҳамаи сабтҳои воридкардаи худро нест кунем?
+Удалить все мои импортированные данные	Delete all my imported data	Ҳамаи маълумоти воридкардаи маро нест кардан
+Удалить задание?	Delete assignment?	Супоришро нест кунем?
+Удалить запись?	Delete record?	Сабтро нест кунем?
+Удалить личное задание	Delete personal assignment	Супориши шахсиро нест кардан
+Узбекский	Uzbek	Ӯзбекӣ
+Укажите заголовок.	Enter a title.	Сарлавҳаро нишон диҳед.
+Укажите школу в разделе «Школа»	Specify your school in the School section	Мактабро дар бахши «Мактаб» нишон диҳед
+Указать	Specify	Нишон додан
+Умная школьная библиотека	Smart School Library	Китобхонаи зеҳнии мактабӣ
+Управление школами	School management	Идоракунии мактабҳо
+Урок добавлен в личное расписание.	Lesson added to your personal timetable.	Дарс ба ҷадвали шахсӣ илова шуд.
+Урок №	Lesson #	Дарси №
+Уроков сегодня	Lessons today	Дарсҳо имрӯз
+Успеваемость по предметам	Performance by subject	Пешрафт аз рӯи фанҳо
+Успешно	Success	Бомуваффақият
+Учебная нагрузка	Teaching load	Сарбории таълимӣ
+Учебник	Textbook	Китоби дарсӣ
+Учебники именно вашей программы	Textbooks for your exact curriculum	Китобҳои дарсии маҳз барномаи шумо
+Учебники классов	Class textbooks	Китобҳои дарсии синфҳо
+Учебники, подобранные под вашу школу, класс, язык обучения и программу. Цифровая библиотека курсов — в разделе «Обучение».	Textbooks matched to your school, grade, language of instruction and curriculum. The course Digital Library is in the Learning section.	Китобҳои дарсӣ мувофиқи мактаб, синф, забони таълим ва барномаи шумо. Китобхонаи рақамии курсҳо — дар бахши «Омӯзиш».
+Учебников проверено	Textbooks verified	Китобҳои тасдиқшуда
+Учебные программы	Curricula	Барномаҳои таълимӣ
+Учебный год	Academic year	Соли таҳсил
+Ученик (для оценок и посещаемости)	Student (for grades and attendance)	Хонанда (барои баҳоҳо ва ҳозирӣ)
+Ученикам показываются только проверенные учебники с подтверждённым источником.	Students see only verified textbooks with a confirmed source.	Ба хонандагон танҳо китобҳои тасдиқшуда бо манбаи тасдиқшуда нишон дода мешаванд.
+Ученики школ	School students	Хонандагони мактабҳо
+Учителя	Teachers	Муаллимон
+Учитесь без границ	Learn Beyond Limits	Бе ҳудуд омӯзед
+ФИО	Full name	Ному насаб
+Файл больше 2 МБ.	The file is larger than 2 MB.	Файл аз 2 МБ калонтар аст.
+Файл получен из авторизованного источника (школа / официальный экспорт)	The file comes from an authorized source (school / official export)	Файл аз манбаи иҷозатдодашуда гирифта шудааст (мактаб / содироти расмӣ)
+Файл пустой.	The file is empty.	Файл холӣ аст.
+Целый мир возможностей. Одна платформа.	A whole world of opportunities. One platform.	Ҷаҳони имкониятҳо. Як платформа.
+Цена	Price	Нарх
+Цифровая библиотека	Digital Library	Китобхонаи рақамӣ
+Цифровая библиотека и сертификаты	Digital Library and certificates	Китобхонаи рақамӣ ва сертификатҳо
+Часов	Hours	Соатҳо
+Частично	Partial	Қисман
+Чему вы научитесь	What you'll learn	Шумо чиро меомӯзед
+Чему научатся ученики	What students will learn	Хонандагон чиро меомӯзанд
+Четвертная	Quarterly	Чоряки
+Читать	Read	Хондан
+Что импортировать	What to import	Чиро ворид кардан
+Чтобы изменить её, обратитесь к администратору школы.	To change it, contact your school administrator.	Барои тағйир додан ба маъмури мактаб муроҷиат кунед.
+Шаблоны	Templates	Қолабҳо
+Шаблоны CSV (UTF-8, разделитель «,» или «;»):	CSV templates (UTF-8, “,” or “;” separator):	Қолабҳои CSV (UTF-8, ҷудокунанда «,» ё «;»):
+Шкала (макс.)	Scale (max)	Шкала (ҳадди аксар)
+Школ	Schools	Мактабҳо
+Школа	School	Мактаб
+Школа («Горизонт»)	School (Gorizont)	Мактаб (Горизонт)
+Школа и класс	School and class	Мактаб ва синф
+Школа и класс сохранены. Администратор школы может подтвердить привязку.	School and class saved. The school administrator can confirm the link.	Мактаб ва синф нигоҳ дошта шуданд. Маъмури мактаб метавонад пайвастро тасдиқ кунад.
+Школа, класс и учебный год нужны, чтобы показать ваше расписание, задания и подобрать учебники именно вашей программы. Данные видны только вам, вашим учителям и администрации школы.	School, class and academic year are needed to show your timetable and assignments and to match textbooks for your curriculum. The data is visible only to you, your teachers and the school administration.	Мактаб, синф ва соли таҳсил барои нишон додани ҷадвал, супоришҳо ва интихоби китобҳои барномаи шумо лозиманд. Маълумот танҳо ба шумо, муаллимон ва маъмурияти мактаб намоён аст.
+Школа: %s	School: %s	Мактаб: %s
+Школа: новая оценка по предмету «%s»	School: new grade in “%s”	Мактаб: баҳои нав аз фани «%s»
+Школа: новое задание по предмету «%s»	School: new assignment in “%s”	Мактаб: супориши нав аз фани «%s»
+Школы	Schools	Мактабҳо
+Школьная библиотека	School Library	Китобхонаи мактабӣ
+Школьное пространство недоступно	School space unavailable	Фазои мактабӣ дастрас нест
+Школьные задания. Задания курсов «Горизонт» — в разделе «Обучение».	School assignments. Gorizont course assignments are in the Learning section.	Супоришҳои мактабӣ. Супоришҳои курсҳои Горизонт — дар бахши «Омӯзиш».
+Школьные оценки и оценки по дополнительным курсам хранятся раздельно.	School grades and grades from additional courses are stored separately.	Баҳоҳои мактабӣ ва баҳоҳои курсҳои иловагӣ алоҳида нигоҳ дошта мешаванд.
+Школьные предметы	School Subjects	Фанҳои мактабӣ
+Школьные учителя	School teachers	Муаллимони мактаб
+Школьный учитель	School teacher	Муаллими мактаб
+Школьный электронный дневник. Оценки по дополнительным курсам «Горизонт» хранятся отдельно.	School e-diary. Grades from additional Gorizont courses are stored separately.	Рӯзномаи электронии мактабӣ. Баҳоҳои курсҳои иловагии Горизонт алоҳида нигоҳ дошта мешаванд.
+Электронный дневник и оценки	E-diary and grades	Рӯзномаи электронӣ ва баҳоҳо
+Электронный журнал школ Таджикистана (Smart City Dushanbe).	Electronic school journal of Tajikistan (Smart City Dushanbe).	Маҷаллаи электронии мактабҳои Тоҷикистон (Smart City Dushanbe).
+Эта неделя	This week	Ин ҳафта
+Это мои данные из авторизованного источника (официальный экспорт, документ школы)	This is my data from an authorized source (official export, school document)	Ин маълумоти ман аз манбаи иҷозатдодашуда аст (содироти расмӣ, ҳуҷҷати мактаб)
+Язык	Language	Забон
+Язык ответа	Answer language	Забони ҷавоб
+день недели 1–6 или Пн–Сб	weekday 1–6 or Mon–Sat	рӯзи ҳафта 1–6 ё Дш–Шн
+заданий	assignments	супоришҳо
+каб.	rm.	синфх.
+кл.	gr.	синф
+кл. руководитель	homeroom	роҳбари синф
+класс	class	синф
+классов	classes	синфҳо
+личное	personal	шахсӣ
+нагрузка	load	сарборӣ
+не указан предмет	subject is missing	фан нишон дода нашудааст
+неверная дата «%s»	invalid date “%s”	санаи нодуруст «%s»
+неверное время «%s»	invalid time “%s”	вақти нодуруст «%s»
+неизвестный статус «%s»	unknown status “%s”	мақоми номаълум «%s»
+неизвестный тип оценки «%s»	unknown grade type “%s”	навъи номаълуми баҳо «%s»
+онлайн-уроков	online lessons	дарсҳои онлайн
+оценка вне шкалы	grade out of scale	баҳо берун аз шкала
+оценки и посещаемость импортируются только для конкретного ученика	grades and attendance can be imported only for a specific student	баҳоҳо ва ҳозирӣ танҳо барои хонандаи муайян ворид карда мешаванд
+оценок	grades	баҳоҳо
+по 5-балльной шкале	on a 5-point scale	бо шкалаи 5-балла
+по программе	by curriculum	аз рӯи барнома
+подтверждён для вашего класса	confirmed for your class	барои синфи шумо тасдиқ шудааст
+подтверждён школой	confirmed by school	аз ҷониби мактаб тасдиқ шудааст
+соответствует вашей программе	matches your curriculum	ба барномаи шумо мувофиқ аст
+ср. балл	avg. grade	баҳои миёна
+средний балл	average grade	баҳои миёна
+стр.	p.	саҳ.
+урок	lesson	дарс
+уроков сегодня	lessons today	дарсҳо имрӯз
+уточнить	to be specified	дақиқ кардан
+учебная программа класса (уточняет школа)	class curriculum (specified by the school)	барномаи таълимии синф (мактаб дақиқ мекунад)
+учебников	textbooks	китобҳои дарсӣ
+школ	schools	мактабҳо
+школа	school	мактаб
+язык обучения	language of instruction	забони таълим
+Информационная программа сферы образования города Душанбе: электронный журнал, дневник и расписание.	Information system of Dushanbe city education: e-journal, diary and timetable.	Барномаи иттилоотии соҳаи маорифи шаҳри Душанбе: маҷаллаи электронӣ, рӯзнома ва ҷадвали дарсӣ.
+Об eDonish	About eDonish	Дар бораи eDonish
+Охват	Coverage	Фарогирӣ
+школы города Душанбе	schools of Dushanbe	мактабҳои шаҳри Душанбе
+Владелец	Owner	Соҳиб
+Главное управление образования г. Душанбе, ГУП «Шаҳри ҳушманд»	Dushanbe City Education Department, SUE “Shahri hushmand”	Сарраёсати маорифи шаҳри Душанбе, КВД «Шаҳри ҳушманд»
+Разработчик	Developer	Таҳиягар
+Вход	Sign-in	Даромад
+логин и пароль в личном кабинете на сайте	username and password in the personal account on the website	логин ва рамз дар утоқи шахсии сомона
+Публичный API	Public API	API-и оммавӣ
+не опубликован	not published	нашр нашудааст
+Поддержка	Support	Дастгирӣ
+Чтобы оценки и расписание приходили автоматически, школа или «Горизонт» должны получить официальный доступ к API у владельца системы. До этого используйте импорт CSV или ручной ввод.	For grades and timetable to arrive automatically, the school or Gorizont must obtain official API access from the system owner. Until then, use CSV import or manual entry.	Барои он ки баҳоҳо ва ҷадвал худкор оянд, мактаб ё Горизонт бояд аз соҳиби система дастрасии расмӣ ба API гиранд. То он вақт воридоти CSV ё вуруди дастиро истифода баред.
+Учись без границ	Learn without limits	Бе ҳудуд омӯз
+Вид работы	Type of work	Навъи кор
+Видны только вам	Visible only to you	Танҳо ба шумо намоён
+Домашние	Homework	Хонагӣ
+Домашняя и классная работа от учителей. Откройте задание, выполните и нажмите «Сдать работу».	Homework and classwork from your teachers. Open an assignment, do it and press “Submit work”.	Вазифаи хонагӣ ва кори синфӣ аз муаллимон. Супоришро кушоед, иҷро кунед ва «Супоридани кор»-ро пахш кунед.
+Домашняя и классная работа. Откройте задание, чтобы увидеть сданные работы и поставить оценку.	Homework and classwork. Open an assignment to see submitted work and grade it.	Вазифаи хонагӣ ва кори синфӣ. Супоришро кушоед, то корҳои супоридашударо бинед ва баҳо гузоред.
+Домашняя работа	Homework	Вазифаи хонагӣ
+Ещё	More	Боз
+Заданий пока нет — создайте первое.	No assignments yet — create the first one.	Ҳоло супориш нест — аввалинро созед.
+Задания классам	Class assignments	Супоришҳо ба синфҳо
+Классная работа	Classwork	Кори синфӣ
+Классные	Classwork	Синфӣ
+Книги	Books	Китобҳо
+Личное задание — видно только вам.	Personal assignment — visible only to you.	Супориши шахсӣ — танҳо ба шумо намоён.
+Ответ учителю	Answer to the teacher	Ҷавоб ба муаллим
+Оценка %(v)s	Grade %(v)s	Баҳо %(v)s
+Проверено учителем	Checked by the teacher	Муаллим санҷид
+Проверено: %s	Checked: %s	Санҷида шуд: %s
+Работа сдана учителю.	Work submitted to the teacher.	Кор ба муаллим супорида шуд.
+Работа сдана: %(t)s	Work submitted: %(t)s	Кор супорида шуд: %(t)s
+Сдали	Submitted	Супориданд
+Сданные работы	Submitted work	Корҳои супоридашуда
+Учебники	Textbooks	Китобҳои дарсӣ
+Учитель проверил работу: %(t)s	The teacher checked your work: %(t)s	Муаллим кори шуморо санҷид: %(t)s
+Учитель увидит ответ и файл на платформе «Горизонт». В eDonish работа не отправляется.	The teacher will see your answer and file on Gorizont. The work is not sent to eDonish.	Муаллим ҷавоб ва файлро дар платформаи «Горизонт» мебинад. Кор ба eDonish фиристода намешавад.
+Учитель увидит ответ и файл после сдачи	The teacher will see the answer and file after you submit	Муаллим ҷавоб ва файлро пас аз супоридан мебинад
+Файл с работой	Work file	Файли кор
+файл	file	файл
+AI Teacher появится, когда администратор подключит ключ OPENAI_API_KEY.	AI Teacher will appear once the administrator adds the OPENAI_API_KEY.	AI Teacher пас аз он пайдо мешавад, ки маъмур калиди OPENAI_API_KEY-ро пайваст кунад.
+AI не подключён (OPENAI_API_KEY).	AI is not connected (OPENAI_API_KEY).	AI пайваст нест (OPENAI_API_KEY).
+AI не подключён: администратор должен указать OPENAI_API_KEY в .env.	AI is not connected: the administrator must set OPENAI_API_KEY in .env.	AI пайваст нест: маъмур бояд OPENAI_API_KEY-ро дар .env нишон диҳад.
+CSV / вручную	CSV / manual	CSV / дастӣ
+«Ключ указан» означает, что ключ есть в .env; работоспособность ключа проверяется при первом запросе. Ключи хранятся только в .env на сервере, не показываются в браузере и не редактируются через веб-интерфейс.	“Key set” means the key is present in .env; whether it works is checked on the first request. Keys are stored only in .env on the server, are never shown in the browser and cannot be edited in the web interface.	«Калид нишон дода шудааст» маънои онро дорад, ки калид дар .env ҳаст; кории калид ҳангоми дархости аввал санҷида мешавад. Калидҳо танҳо дар .env-и сервер нигоҳ дошта мешаванд, дар браузер нишон дода намешаванд ва тавассути веб тағйир дода намешаванд.
+Администратор должен создать ключ на platform.openai.com и указать его в .env: OPENAI_API_KEY=… , затем перезапустить сайт. Подробнее — README.md, раздел «ChatGPT».	The administrator must create a key at platform.openai.com and set it in .env: OPENAI_API_KEY=… , then restart the site. See README.md, “ChatGPT” section.	Маъмур бояд дар platform.openai.com калид созад ва онро дар .env нишон диҳад: OPENAI_API_KEY=… , сипас сомонаро аз нав оғоз кунад. Муфассал — README.md, бахши «ChatGPT».
+Включено	Enabled	Фаъол
+Выключено	Disabled	Хомӯш
+Выключено. Чтобы включить: STT_ENABLED=True и OPENAI_API_KEY в .env.	Disabled. To enable: STT_ENABLED=True and OPENAI_API_KEY in .env.	Хомӯш. Барои фаъол кардан: STT_ENABLED=True ва OPENAI_API_KEY дар .env.
+Интеграции	Integrations	Ҳамгироиҳо
+Ключ указан	Key set	Калид нишон дода шудааст
+Необязательно (выключено по умолчанию)	Optional (disabled by default)	Ихтиёрӣ (бо пешфарз хомӯш)
+Почта (восстановление пароля)	Email (password reset)	Почта (барқарорсозии парол)
+официального API нет — работают импорт CSV и ручной ввод	no official API — CSV import and manual entry work	API-и расмӣ нест — воридоти CSV ва вуруди дастӣ кор мекунанд
+официальный клиент подключён	official client connected	мизоҷи расмӣ пайваст аст
+поиск видео, метаданные	video search, metadata	ҷустуҷӯи видео, метамаълумот
+тесты, перевод субтитров	quizzes, subtitle translation	тестҳо, тарҷумаи субтитрҳо
+Выберите класс и предмет	Choose a class and subject	Синф ва фанро интихоб кунед
+Выберите…	Choose…	Интихоб кунед…
+Нагрузка не назначена	No teaching load assigned	Сарборӣ таъин нашудааст
+Откроется список учеников класса.	The list of students in the class will open.	Рӯйхати хонандагони синф кушода мешавад.
+Поставить оценку	Give a grade	Баҳо гузоштан
+Меню	Menu	Меню
+Загруженные файлы (аватары, работы, PDF) хранятся временно и удаляются при перезапуске сервера.	Uploaded files (avatars, work, PDFs) are stored temporarily and are deleted when the server restarts.	Файлҳои боргузоришуда (аватарҳо, корҳо, PDF) муваққатан нигоҳ дошта мешаванд ва ҳангоми бозоғози сервер нест мешаванд.
+Тестовый режим: файлы на этом сервере временные и удалятся при перезапуске. Не загружайте единственную копию.	Test mode: files on this server are temporary and will be deleted on restart. Do not upload your only copy.	Реҷаи санҷишӣ: файлҳо дар ин сервер муваққатӣ мебошанд ва ҳангоми бозоғоз нест мешаванд. Нусхаи ягонаро бор накунед.

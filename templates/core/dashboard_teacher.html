@@ -1,0 +1,36 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Панель учителя" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{% trans "Пространство учителя" %}</span><h1>{% trans "Вдохновляйте на новые открытия." %}</h1><p>{% trans "Ваши курсы, ученики и ближайшие занятия." %}</p></div>
+<div class="d-flex gap-2 flex-wrap"><a href="{% url 'courses:my' %}" class="btn btn-ghost"><i class="bi bi-journal-plus"></i> {% trans "Урок" %}</a><a href="{% url 'live:create' %}" class="btn btn-ghost"><i class="bi bi-camera-video"></i> {% trans "Онлайн-урок" %}</a><a href="{% url 'assessments:assignment_create' %}" class="btn btn-ghost"><i class="bi bi-clipboard-plus"></i> {% trans "Задание" %}</a><a href="{% url 'courses:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Курс" %}</a></div></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">{% trans "Мои курсы" as l %}{% include "partials/stat.html" with label=l value=stats.courses icon="bi-easel" tone="violet" url="/courses/my/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Мои ученики" as l %}{% include "partials/stat.html" with label=l value=stats.students icon="bi-people" tone="sky" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Работ на проверке" as l %}{% include "partials/stat.html" with label=l value=stats.to_review icon="bi-inbox" tone="amber" url="/assessments/assignments/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Уроков на неделе" as l %}{% include "partials/stat.html" with label=l value=stats.classes_week icon="bi-camera-video" tone="rose" url="/live/" %}</div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-8">
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Мои курсы" %}</h3><a href="{% url 'courses:my' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+      <ul class="ev-list">{% for c in courses %}<li><span class="ev-stat-icon tone-indigo" style="width:38px;height:38px"><i class="bi {{ c.category.icon }}"></i></span><div class="flex-fill min-w-0"><a class="ev-list-title" href="{{ c.get_absolute_url }}">{{ c.title }}</a><div class="small text-muted">{{ c.n_students }} {% trans "учеников" %} · {{ c.get_status_display }}</div></div><a href="{% url 'courses:edit' c.slug %}" class="btn btn-soft btn-sm">{% trans "Управление" %}</a></li>{% empty %}<li class="ev-empty d-block">{% trans "Создайте свой первый курс." %}</li>{% endfor %}</ul></div>
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Успеваемость по курсам (средний балл)" %}</h3></div><div class="ev-card-body">
+      {% if perf_chart.labels %}<div style="height:240px"><canvas id="ch-perf"></canvas></div><details class="mt-2"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch-perf"></div></details>{% else %}<div class="ev-empty">—</div>{% endif %}</div></div>
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Аналитика курсов" %}</h3></div><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Курс" %}</th><th>{% trans "Учеников" %}</th><th>{% trans "Ср. прогресс" %}</th><th>{% trans "Ср. балл" %}</th><th>{% trans "Завершили" %}</th><th>{% trans "Отстают (<20%)" %}</th></tr></thead><tbody>
+      {% for r in analytics %}<tr><td><a href="{% url 'courses:manage_students' r.course.slug %}">{{ r.course.title }}</a></td><td>{{ r.students }}</td><td style="min-width:120px"><div class="ev-progress"><span style="width:{{ r.avg_progress }}%"></span></div><span class="small text-muted">{{ r.avg_progress }}%</span></td><td>{% if r.avg_grade is not None %}{{ r.avg_grade }}%{% else %}—{% endif %}</td><td>{{ r.completed }}</td><td>{% if r.at_risk %}<span class="ev-status st-pending">{{ r.at_risk }}</span>{% else %}—{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="6" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Новые домашние задания на проверку" %}</h3></div>
+      <ul class="ev-list">{% for s in submissions %}<li>{% avatar s.student "sm" %}<div class="flex-fill min-w-0"><a href="{% url 'assessments:submission_grade' s.pk %}" class="ev-list-title">{{ s.assignment.title }}</a><div class="small text-muted">{{ s.student.display_name }} · {{ s.assignment.course.title }}{% if s.is_late %} · <span class="text-danger">{% trans "с опозданием" %}</span>{% endif %}</div></div><span class="small text-muted">{{ s.submitted_at|timesince }}</span></li>{% empty %}<li class="ev-empty d-block"><i class="bi bi-check2-all"></i>{% trans "Всё проверено!" %}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="col-xl-4">
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Ближайшие уроки" %}</h3></div>
+      <ul class="ev-list">{% for lc in upcoming_classes %}<li class="d-block"><div class="d-flex gap-2 align-items-center">{% status_badge lc.status lc.get_status_display %}<span class="small text-muted ms-auto">{{ lc.scheduled_start|date:"d.m H:i" }}</span></div><a href="{{ lc.get_absolute_url }}" class="ev-list-title d-block mt-1">{{ lc.title }}</a><div class="small text-muted">{{ lc.course.title }}</div></li>{% empty %}<li class="ev-empty d-block">{% trans "Нет запланированных уроков" %}</li>{% endfor %}</ul></div>
+    {% if pending_enrollments %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Заявки на запись" %}</h3><a href="{% url 'core:admin_enrollments' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+      <ul class="ev-list">{% for e in pending_enrollments %}<li>{% avatar e.student "sm" %}<div class="flex-fill small"><strong>{{ e.student.display_name }}</strong><div class="text-muted">{{ e.course.title }}</div></div></li>{% endfor %}</ul></div>{% endif %}
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Календарь" %}</h3><a href="{% url 'schedule:calendar' %}" class="ms-auto small">{% trans "Открыть" %}</a></div><div class="ev-card-body"><div id="mini-cal"></div></div></div>
+  </div>
+</div>
+{{ perf_chart|json_script:"perf-data" }}
+{% endblock %}
+{% block extra_js %}{% include "partials/chart_js.html" %}{% include "schedule/_mini_calendar.html" %}
+<script>const p = JSON.parse(document.getElementById('perf-data').textContent);
+if (p.labels.length) evChart('ch-perf', { type: 'bar', labels: p.labels, series: [{ label: '{% trans "Средний балл" %}', data: p.values }], suffix: '%', max: 100 });</script>{% endblock %}

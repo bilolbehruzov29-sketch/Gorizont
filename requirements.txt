@@ -1,0 +1,28 @@
+# Core
+Django==5.2.19
+djangorestframework==3.18.3
+django-environ==0.14.0
+psycopg[binary]==3.3.9
+Pillow>=12.0
+
+# Realtime (WebSocket signaling, notifications)
+channels==4.3.2
+channels-redis==4.3.0
+daphne==4.2.3
+
+# Background jobs
+celery==5.7.0
+redis==8.2.0
+
+# Integrations
+openai==3.58.0
+requests==2.34.2
+
+# i18n tooling (compiles .po/.mo without system gettext)
+polib==1.2.0
+whitenoise==6.12.0
+
+# Documents: PDF text extraction (AI context), demo PDF generation, token encryption
+pypdf==6.17.0
+reportlab==5.0.1
+cryptography==50.0.1

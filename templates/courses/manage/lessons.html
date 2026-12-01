@@ -1,0 +1,11 @@
+{% extends "courses/manage/_layout.html" %}{% load i18n %}
+{% block manage %}
+<div class="d-flex mb-3"><a href="{% url 'courses:lesson_create' course.slug %}" class="btn btn-primary ms-auto"><i class="bi bi-plus-lg"></i> {% trans "Добавить урок" %}</a></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>#</th><th>{% trans "Урок" %}</th><th>{% trans "Видео" %}</th><th>{% trans "Материалы" %}</th><th>{% trans "Статус" %}</th><th></th></tr></thead><tbody>
+{% for l in lessons %}<tr><td>{{ l.order }}</td><td><a href="{% url 'courses:lesson_edit' course.slug l.pk %}" class="fw-semibold">{{ l.title }}</a><div class="small text-muted">{{ l.summary|truncatechars:80 }}</div></td>
+<td>{% if l.video_url %}<i class="bi bi-youtube text-danger"></i>{% else %}—{% endif %}</td><td>{{ l.n_materials }}</td>
+<td>{% if l.is_published %}<span class="ev-status st-approved">{% trans "Опубликован" %}</span>{% else %}<span class="ev-status st-completed">{% trans "Черновик" %}</span>{% endif %}</td>
+<td class="text-end text-nowrap"><a class="btn btn-ghost btn-sm" href="{{ l.get_absolute_url }}"><i class="bi bi-eye"></i></a>
+<form method="post" action="{% url 'courses:lesson_delete' course.slug l.pk %}" class="d-inline" onsubmit="return confirm('{% trans "Удалить урок?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm text-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+{% empty %}<tr><td colspan="6" class="ev-empty">{% trans "Добавьте первый урок." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

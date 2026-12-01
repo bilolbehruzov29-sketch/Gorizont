@@ -1,0 +1,18 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% if is_new %}{% trans "Новый курс" %}{% else %}{{ course.title }}{% endif %}{% endblock %}
+{% block content %}
+{% if is_new %}<div class="ev-page-header"><div><h1>{% trans "Новый курс" %}</h1></div></div>{% else %}
+{% include "courses/manage/_tabs_inline.html" %}{% endif %}
+<form method="post" enctype="multipart/form-data" class="ev-card"><div class="ev-card-body">{% csrf_token %}
+  <div class="row">{% for field in form.visible_fields %}
+    <div class="{% if field.name == 'description' or field.name == 'short_description' or field.name == 'title' or field.name == 'learning_outcomes' or field.name == 'requirements' %}col-12{% else %}col-md-6 col-xl-4{% endif %} mb-3 {% if field.field.widget.input_type == 'checkbox' %}form-check ps-5 pt-4{% endif %}">
+      {% if field.field.widget.input_type == 'checkbox' %}{{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+      {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{{ field.errors }}
+    </div>{% endfor %}</div>
+  {{ form.non_field_errors }}
+  <div class="d-flex gap-2"><button class="btn btn-primary">{% trans "Сохранить" %}</button>
+  {% if course and user.is_platform_admin %}<button form="del-form" class="btn btn-outline-danger ms-auto">{% trans "Удалить курс" %}</button>{% endif %}</div>
+</div></form>
+{% if course and user.is_platform_admin %}<form id="del-form" method="post" action="{% url 'courses:delete' course.slug %}" onsubmit="return confirm('{% trans "Удалить курс со всеми данными?" %}')">{% csrf_token %}</form>{% endif %}
+{% endblock %}

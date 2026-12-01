@@ -1,0 +1,65 @@
+{% extends "layouts/app.html" %}{% load i18n static %}
+{% block title %}AI Teacher{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-3 d-none d-lg-block">
+    <a href="{% url 'ai_tutor:teacher' %}" class="btn btn-gradient w-100 mb-3"><i class="bi bi-plus-lg"></i> {% trans "Новый диалог" %}</a>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "История диалогов" %}</h3></div>
+      <ul class="ev-list" style="max-height:65vh;overflow:auto">{% for c in conversations %}
+        <li class="{% if conv and c.pk == conv.pk %}bg-body-tertiary{% endif %}" style="padding:10px 16px"><a href="{{ c.get_absolute_url }}" class="flex-fill min-w-0 text-reset"><div class="small fw-semibold text-truncate">{{ c.title }}</div><div class="small text-muted text-truncate">{{ c.get_mode_display }}{% if c.course %} · {{ c.course.title }}{% endif %}</div></a>
+        <form method="post" action="{% url 'ai_tutor:conversation_delete' c.pk %}" onsubmit="return confirm('{% trans "Удалить диалог?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm border-0 text-muted"><i class="bi bi-x"></i></button></form></li>
+      {% empty %}<li class="small text-muted">{% trans "Пока пусто" %}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="col-lg-9">
+    <div class="ev-card d-flex flex-column ev-ai-card" style="height:calc(100vh - 150px);min-height:560px">
+      <div class="ev-card-header flex-wrap gap-2">
+        <span class="ev-stat-icon tone-violet" style="width:42px;height:42px;font-size:1.2rem"><i class="bi bi-stars"></i></span><div><div class="fw-semibold">{% trans "Ваш AI Teacher" %}</div><div class="small text-muted">{% if integrations.ai %}<span class="text-success">●</span> online{% else %}<span class="text-warning">●</span> {% trans "не настроен" %}{% endif %}</div></div>
+        <div class="ms-auto d-flex gap-2 flex-wrap align-items-center">
+          <div class="ev-env-switch m-0" style="width:220px" id="ctx-switch">
+            <a href="#" data-ctx="school" class="{% if context == 'school' %}on-school{% endif %} {% if not school %}disabled opacity-50{% endif %}" {% if not school %}title="{% trans 'Укажите школу в разделе «Школа»' %}"{% endif %}><i class="bi bi-buildings"></i>{% trans "Школа" %}</a>
+            <a href="#" data-ctx="learning" class="{% if context != 'school' %}on-learning{% endif %}"><i class="bi bi-stars"></i>{% trans "Обучение" %}</a></div>
+          <select id="ctx-lang" class="form-select form-select-sm" style="width:auto" aria-label="{% trans 'Язык ответа' %}"><option value="ru" {% if conv.language == 'ru' or not conv and LANGUAGE_CODE == 'ru' %}selected{% endif %}>RU</option><option value="en" {% if conv.language == 'en' or not conv and LANGUAGE_CODE == 'en' %}selected{% endif %}>EN</option><option value="tg" {% if conv.language == 'tg' or not conv and LANGUAGE_CODE == 'tg' %}selected{% endif %}>TG</option></select>
+        </div>
+        <div class="w-100 d-flex flex-wrap gap-2 {% if context == 'school' %}d-none{% endif %}" id="ctx-learning">
+          <select id="ctx-course" class="form-select form-select-sm" style="width:200px" {% if conv %}disabled{% endif %}><option value="">{% trans "Без курса" %}</option>{% for c in courses %}<option value="{{ c.pk }}" {% if course and course.pk == c.pk %}selected{% endif %}>{{ c.title }}</option>{% endfor %}</select>
+          <select id="ctx-lesson" class="form-select form-select-sm" style="width:200px" {% if conv %}disabled{% endif %}><option value="">{% trans "Без урока" %}</option>{% if lesson %}<option value="{{ lesson.pk }}" selected>{{ lesson.title }}</option>{% endif %}</select>
+          <select id="ctx-book" class="form-select form-select-sm" style="width:200px" {% if conv %}disabled{% endif %}><option value="">{% trans "Без книги" %}</option>{% for b in books %}<option value="{{ b.pk }}" {% if initial.book == b.pk|stringformat:"s" or conv.book_id == b.pk %}selected{% endif %}>{{ b.title }}</option>{% endfor %}</select>
+        </div>
+        {% if school %}<div class="w-100 d-flex flex-wrap gap-2 {% if context != 'school' %}d-none{% endif %}" id="ctx-school">
+          <select id="ctx-subject" class="form-select form-select-sm" style="width:180px" {% if conv %}disabled{% endif %}><option value="">{% trans "Любой предмет" %}</option>{% for s in school.subjects %}<option value="{{ s.pk }}" {% if initial.subject == s.pk|stringformat:"s" or conv.school_subject_id == s.pk %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+          <select id="ctx-homework" class="form-select form-select-sm" style="width:220px" {% if conv %}disabled{% endif %}><option value="">{% trans "Без задания" %}</option>{% for h in school.homework %}<option value="{{ h.pk }}" {% if initial.homework == h.pk|stringformat:"s" or conv.school_homework_id == h.pk %}selected{% endif %}>{{ h.subject.name }}: {{ h.title|truncatechars:40 }}</option>{% endfor %}</select>
+          <select id="ctx-textbook" class="form-select form-select-sm" style="width:220px" {% if conv %}disabled{% endif %}><option value="">{% trans "Без учебника" %}</option>{% for t in school.textbooks %}<option value="{{ t.pk }}" {% if initial.textbook == t.pk|stringformat:"s" or conv.school_textbook_id == t.pk %}selected{% endif %}>{{ t.title|truncatechars:40 }}</option>{% endfor %}</select>
+        </div>{% endif %}
+      </div>
+      <div class="ev-card-body flex-fill overflow-auto ev-chat" id="ai-thread">
+        {% if not integrations.ai %}<div class="ev-integration-off"><strong><i class="bi bi-plug"></i> {% trans "AI Teacher не подключён" %}</strong><div class="small mt-1">{% trans "Администратор должен создать ключ на platform.openai.com и указать его в .env: OPENAI_API_KEY=… , затем перезапустить сайт. Подробнее — README.md, раздел «ChatGPT»." %}</div></div>{% endif %}
+        <div id="ai-welcome" class="text-center py-4 mx-auto {% if history %}d-none{% endif %}" style="max-width:680px">
+          <i class="bi bi-stars text-primary" style="font-size:3rem"></i>
+          <h2 class="h1 mt-3">{% trans "Большие вопросы. Ясные ответы." %}</h2>
+          <p class="text-muted">{% trans "Терпеливый наставник для каждого «почему» и «что если»." %}<br>{% trans "Что вы хотите понять сегодня?" %}</p>
+          <div class="row g-3 mt-3 text-start" id="ai-suggestions">
+            <div class="col-md-6"><button class="ev-card ev-suggest" data-mode="explain" data-q="{% trans 'Объясни законы Ньютона простыми словами' %}">{% trans "Объясни законы Ньютона простыми словами" %}<i class="bi bi-arrow-right float-end text-primary"></i></button></div>
+            <div class="col-md-6"><button class="ev-card ev-suggest" data-mode="steps" data-q="{% trans 'Реши пошагово: 2x² − 8x + 6 = 0' %}">{% trans "Реши пошагово: 2x² − 8x + 6 = 0" %}<i class="bi bi-arrow-right float-end text-primary"></i></button></div>
+            <div class="col-md-6"><button class="ev-card ev-suggest" data-mode="quiz" data-q="{% trans 'Тест по основам Python: переменные, списки, циклы' %}">{% trans "Тест по основам Python: переменные, списки, циклы" %}<i class="bi bi-arrow-right float-end text-primary"></i></button></div>
+            <div class="col-md-6"><button class="ev-card ev-suggest" data-mode="videos" data-q="{% trans 'Хочу видео про Django REST Framework' %}">{% trans "Хочу видео про Django REST Framework" %}<i class="bi bi-arrow-right float-end text-primary"></i></button></div>
+          </div>
+        </div>
+      </div>
+      <div class="border-top p-3">
+        <div class="d-flex gap-1 flex-wrap mb-2" id="ai-modes">{% for v, l in modes %}<button type="button" class="ev-chip border-0 {% if v == 'chat' %}ev-chip-primary{% endif %}" data-mode="{{ v }}">{{ l }}</button>{% endfor %}</div>
+        <div id="ai-files" class="d-flex flex-wrap gap-2 mb-2"></div>
+        <form id="ai-form" class="ev-composer">
+          <label class="ev-icon-btn mb-0" title="{% trans 'Прикрепить файл (изображение, PDF, текст)' %}" aria-label="{% trans 'Прикрепить файл' %}"><i class="bi bi-paperclip"></i><input type="file" id="ai-file" class="d-none" multiple accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.txt,.md,.csv,.py,.json" {% if not integrations.ai %}disabled{% endif %}></label>
+          <button type="button" class="ev-icon-btn" id="ai-mic" title="{% trans 'Голосовой ввод' %}" aria-label="{% trans 'Голосовой ввод' %}" {% if not integrations.ai %}disabled{% endif %}><i class="bi bi-mic"></i></button>
+          <textarea id="ai-input" class="form-control" rows="2" maxlength="8000" placeholder="{% trans 'Спросите что угодно… (Enter — отправить, Shift+Enter — новая строка)' %}" {% if not integrations.ai %}disabled{% endif %}>{{ prefill }}</textarea>
+          <button class="btn btn-primary px-3" id="ai-send" aria-label="{% trans 'Отправить' %}" {% if not integrations.ai %}disabled{% endif %}><i class="bi bi-send-fill"></i></button></form>
+      </div>
+    </div>
+  </div>
+</div>
+<template id="tpl-to-exam"><form method="post" class="d-flex gap-2 mt-3 flex-wrap align-items-center">{% csrf_token %}<select name="course" class="form-select form-select-sm" style="width:auto">{% for c in manageable_courses %}<option value="{{ c.pk }}">{{ c.title }}</option>{% endfor %}</select><button class="btn btn-soft btn-sm"><i class="bi bi-save"></i> {% trans "Сохранить как черновик теста" %}</button></form></template>
+{{ history|json_script:"ai-history" }}{{ lessons_map|json_script:"lessons-map" }}
+<script>window.EV_AI = { sendUrl: "{% url 'ai_tutor:teacher_send' %}", conversation: {{ conv.pk|default:"null" }}, canSaveExam: {{ manageable_courses|yesno:"true,false" }}, context: "{{ context }}",
+  i18n: { check: "{% trans 'Проверить ответы' %}", score: "{% trans 'Результат' %}", watch: "{% trans 'Открыть в Video Tutor' %}", noVideos: "{% trans 'Видео не найдены' %}", answer: "{% trans 'Ответ' %}", yourAnswer: "{% trans 'Ваш ответ' %}", copy: "{% trans 'Копировать' %}", listen: "{% trans 'Слушать' %}", noMic: "{% trans 'Голосовой ввод не поддерживается этим браузером (используйте Chrome или Edge).' %}", listening: "{% trans 'Говорите…' %}", schoolCtx: "SCHOOL", learningCtx: "LEARNING" } };</script>
+{% endblock %}
+{% block extra_js %}{% include "partials/markdown_js.html" %}<script src="{% static 'js/ai-teacher.js' %}"></script>{% endblock %}

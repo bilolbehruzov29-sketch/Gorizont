@@ -1,0 +1,14 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Проверка учебников" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL · ADMIN</span><h1>{% trans "Проверка учебников" %}</h1><p>{% trans "Ученикам показываются только проверенные учебники с подтверждённым источником." %}</p></div><a href="{% url 'school:admin_create' 'textbooks' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Учебник" %}</a></div>
+<div class="ev-tabs">{% for v, l in statuses %}<a href="?status={{ v }}" class="{% if status == v %}active{% endif %}">{{ l }}</a>{% endfor %}<a href="?status=" class="{% if not status %}active{% endif %}">{% trans "Все" %}</a></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Учебник" %}</th><th>{% trans "Класс / язык" %}</th><th>{% trans "Источник" %}</th><th>{% trans "Файл" %}</th><th>{% trans "Статус" %}</th><th></th></tr></thead><tbody>
+{% for t in items %}<tr><td><a href="{% url 'school:admin_edit' 'textbooks' t.pk %}" class="fw-medium">{{ t.title }}</a><div class="small text-muted">{{ t.subject_name }} · {{ t.authors }}</div></td><td class="small">{{ t.grade }} · {{ t.get_language_display }}</td>
+<td class="small">{% if t.source_url %}<a href="{{ t.source_url }}" target="_blank" rel="noopener">{{ t.source_name }}</a>{% else %}{{ t.source_name }}{% endif %}<div class="text-muted">{{ t.license }}</div></td>
+<td>{% if t.pdf %}<a href="{% url 'reader:read' 'textbook' t.pk %}" class="small">PDF</a>{% else %}—{% endif %}</td><td><span class="ev-verify {{ t.verification }}">{{ t.get_verification_display }}</span></td>
+<td class="text-nowrap"><form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="textbook" value="{{ t.pk }}">
+{% if t.verification != 'verified' %}<button name="decision" value="verified" class="btn btn-success btn-sm">{% trans "Подтвердить" %}</button>{% endif %}
+{% if t.verification != 'rejected' %}<button name="decision" value="rejected" class="btn btn-outline-danger btn-sm">{% trans "Отклонить" %}</button>{% endif %}</form></td></tr>
+{% empty %}<tr><td colspan="6" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

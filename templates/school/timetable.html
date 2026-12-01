@@ -1,0 +1,20 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Расписание" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Расписание уроков" %}</h1><p>{{ days.0|date:"j E" }} — {{ days.5|date:"j E Y" }}</p></div>
+  <div class="d-flex gap-2"><a href="?week={{ week|add:'-1' }}" class="btn btn-ghost"><i class="bi bi-chevron-left"></i></a><a href="?" class="btn btn-ghost">{% trans "Эта неделя" %}</a><a href="?week={{ week|add:'1' }}" class="btn btn-ghost"><i class="bi bi-chevron-right"></i></a>
+  {% if form %}<button class="btn btn-ghost" data-bs-toggle="collapse" data-bs-target="#add-tt"><i class="bi bi-plus-lg"></i></button>{% endif %}</div></div>
+{% if form %}<div class="collapse mb-3" id="add-tt"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<div class="row">{% for f in form.visible_fields %}<div class="col-md-4 col-xl-2 mb-2"><label class="form-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</div><button class="btn btn-primary">{% trans "Добавить в личное расписание" %}</button></form></div>{% endif %}
+{% if today_lessons is not None %}<div class="ev-card mb-4 d-lg-none"><div class="ev-card-header"><h3>{% trans "Сегодня" %}</h3></div>{% for e, ch in today_lessons %}<div class="ev-today-row"><span class="time">{{ e.start_time|time:"H:i" }}</span><div class="flex-fill">{{ e.subject }} <span class="small text-muted">{{ e.room }}</span></div></div>{% empty %}<div class="ev-empty small">—</div>{% endfor %}</div>{% endif %}
+<div class="ev-scroll-x mb-4"><div class="ev-tt">
+  <div class="h">#</div>{% for d in days %}<div class="h {% if d == today %}today{% endif %}">{{ d|date:"D, d.m" }}</div>{% endfor %}
+  {% for n, row in grid %}<div class="n">{{ n }}</div>{% for cell in row %}<div>{% for e, ch in cell %}
+    <div class="ev-lesson {% if ch.kind == 'cancelled' %}cancelled{% endif %} mb-1"><div class="fw-medium">{% if ch.new_subject %}{{ ch.new_subject }}{% else %}{{ e.subject }}{% endif %}</div>
+      <div class="small text-muted">{{ e.start_time|time:"H:i" }}–{{ e.end_time|time:"H:i" }}{% if e.room or ch.new_room %} · {{ ch.new_room|default:e.room }}{% endif %}{% if e.school_class %}{% if not user.is_student %} · {{ e.school_class }}{% endif %}{% endif %}</div>
+      {% if ch %}<span class="ev-status st-pending mt-1">{{ ch.get_kind_display }}</span>{% endif %}{% if e.owner_id %}<span class="ev-source src-manual mt-1">{% trans "личное" %}</span>{% endif %}</div>{% endfor %}</div>{% endfor %}{% endfor %}
+</div></div>
+<div class="row g-4">
+  <div class="col-md-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Изменения в расписании" %}</h3></div><ul class="ev-list">{% for c in changes %}<li><span class="ev-status st-pending">{{ c.get_kind_display }}</span><div class="small flex-fill">{{ c.date|date:"d.m" }} · {{ c.entry.lesson_number }} {% trans "урок" %}: {{ c.entry.subject }}{% if c.new_subject %} → {{ c.new_subject }}{% endif %}{% if c.note %} — {{ c.note }}{% endif %}</div></li>{% empty %}<li class="ev-empty d-block small">{% trans "Изменений нет" %}</li>{% endfor %}</ul></div></div>
+  <div class="col-md-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Предстоящие контрольные" %}</h3><a href="{% url 'school:exams' %}" class="ms-auto small">{% trans "Все" %}</a></div><ul class="ev-list">{% for x in exams %}<li><i class="bi bi-clipboard-data text-primary"></i><div class="flex-fill small">{{ x.title }} <span class="text-muted">· {{ x.subject }}</span></div><span class="small">{{ x.date|date:"d.m" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}

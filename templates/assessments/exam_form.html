@@ -1,0 +1,6 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Тест" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% if exam %}{{ exam.title }}{% else %}{% trans "Новый тест" %}{% endif %}</h1></div>{% if exam %}<a href="{% url 'assessments:exam_questions' exam.pk %}" class="btn btn-ghost">{% trans "Вопросы" %} →</a>{% endif %}</div>
+<form method="post" class="ev-card ev-card-body" style="max-width:860px">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Сохранить" %}</button></form>
+{% endblock %}

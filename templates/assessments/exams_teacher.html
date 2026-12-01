@@ -1,0 +1,10 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Тесты" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Тесты и экзамены" %}</h1></div><a href="{% url 'assessments:exam_create' %}{% if request.GET.course %}?course={{ request.GET.course }}{% endif %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Новый тест" %}</a></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Тест" %}</th><th>{% trans "Вопросов" %}</th><th>{% trans "Попыток" %}</th><th>{% trans "На проверке" %}</th><th>{% trans "Статус" %}</th><th></th></tr></thead><tbody>
+{% for e in exams %}<tr><td><a href="{{ e.get_absolute_url }}" class="fw-semibold">{{ e.title }}</a><div class="small text-muted">{{ e.course.title }} · {{ e.available_from|date:"d.m.Y" }}</div></td><td>{{ e.n_q }}</td><td>{{ e.n_att }}</td>
+<td>{% if e.n_review %}<span class="ev-status st-pending">{{ e.n_review }}</span>{% else %}—{% endif %}</td><td>{% if e.is_published %}<span class="ev-status st-approved">{% trans "Опубликован" %}</span>{% else %}<span class="ev-status st-completed">{% trans "Черновик" %}</span>{% endif %}</td>
+<td class="text-end text-nowrap"><a href="{% url 'assessments:exam_questions' e.pk %}" class="btn btn-ghost btn-sm">{% trans "Вопросы" %}</a> <a href="{% url 'assessments:exam_edit' e.pk %}" class="btn btn-ghost btn-sm"><i class="bi bi-pencil"></i></a></td></tr>
+{% empty %}<tr><td colspan="6" class="ev-empty">{% trans "Тестов нет. Создайте вручную или сгенерируйте в AI Teacher." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

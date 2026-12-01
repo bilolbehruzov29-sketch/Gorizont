@@ -1,0 +1,20 @@
+{% extends "courses/manage/_layout.html" %}{% load i18n %}
+{% block manage %}
+<div class="row g-4">
+  <div class="col-lg-8"><form method="post" class="ev-card"><div class="ev-card-header"><h3>{% if lesson %}{% trans "Редактирование урока" %}{% else %}{% trans "Новый урок" %}{% endif %}</h3></div><div class="ev-card-body">{% csrf_token %}
+    {% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Сохранить" %}</button>
+    {% if lesson %}<a href="{{ lesson.get_absolute_url }}" class="btn btn-ghost">{% trans "Просмотр" %}</a>{% endif %}</div></form></div>
+  <div class="col-lg-4">
+    {% if lesson %}
+    <div class="ev-card mb-3"><div class="ev-card-header"><h3>{% trans "Материалы" %}</h3></div>
+      <ul class="ev-list">{% for m in lesson.materials.all %}<li><i class="bi bi-paperclip"></i><span class="flex-fill small">{{ m.title }}</span>
+        <form method="post" action="{% url 'courses:material_delete' course.slug m.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm text-danger"><i class="bi bi-x-lg"></i></button></form></li>
+        {% empty %}<li class="small text-muted">{% trans "Нет материалов" %}</li>{% endfor %}</ul>
+      <form method="post" enctype="multipart/form-data" action="{% url 'courses:material_add' course.slug lesson.pk %}" class="ev-card-body border-top">{% csrf_token %}
+        {% include "partials/form_fields.html" with form=material_form %}
+        <div class="form-text mb-2">PDF, PPT(X), DOC(X), XLS(X), {% trans "изображения, архивы" %}. {% trans "Макс." %} {{ settings_max_mb|default:25 }} MB.</div>
+        <button class="btn btn-soft w-100"><i class="bi bi-upload"></i> {% trans "Загрузить" %}</button></form></div>
+    {% else %}<div class="ev-card ev-card-body text-muted small">{% trans "Материалы можно добавить после сохранения урока." %}</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

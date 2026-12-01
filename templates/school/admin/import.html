@@ -1,0 +1,9 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Импорт школьных данных" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL · ADMIN</span><h1>{% trans "Импорт школьных данных" %}</h1><p>{% trans "Импорт расписания, заданий и контрольных для всего класса или оценок и посещаемости для конкретного ученика. Записи помечаются как «Импорт файла»." %}</p></div></div>
+<div class="row g-4"><div class="col-lg-6"><form method="post" enctype="multipart/form-data" class="ev-card ev-card-body">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Импортировать" %}</button>
+  <div class="small text-muted mt-3">{% trans "Шаблоны" %}: {% for key, spec in datasets.items %}<a href="{% url 'school:import_template' key %}" class="me-2">{{ spec.label }}</a>{% endfor %}</div></form>
+  {% if result %}<div class="ev-card ev-card-body mt-3"><strong>{{ result.get_status_display }}</strong>: +{{ result.created }} / ↻{{ result.updated }} / ✕{{ result.skipped }}{% for e in result.errors %}<div class="small text-danger">{{ e }}</div>{% endfor %}</div>{% endif %}</div>
+<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "История" %}</h3></div><ul class="ev-list">{% for h in history %}<li><span class="ev-status {% if h.status == 'success' %}st-approved{% elif h.status == 'partial' %}st-pending{% else %}st-rejected{% endif %}">{{ h.get_status_display }}</span><span class="flex-fill small">{{ h.dataset }} · {{ h.file_name }} · {{ h.user.display_name|default:"—" }}</span><span class="small text-muted">{{ h.started_at|date:"d.m H:i" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

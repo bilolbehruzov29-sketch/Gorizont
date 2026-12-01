@@ -1,0 +1,22 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ partner.display_name }}{% endblock %}
+{% block content %}
+<div class="ev-card d-flex flex-column" style="height:calc(100vh - 160px);min-height:480px">
+  <div class="ev-card-header"><a href="{% url 'notifications:inbox' %}" class="btn btn-ghost btn-sm"><i class="bi bi-arrow-left"></i></a>{% avatar partner %}<div><div class="fw-semibold">{{ partner.display_name }}</div><div class="small text-muted">{{ partner.get_role_display }}</div></div></div>
+  <div class="ev-card-body ev-chat flex-fill overflow-auto" id="thread">
+    {% for m in history %}<div class="ev-bubble {% if m.sender == user %}ev-bubble-user{% else %}ev-bubble-ai{% endif %}">{{ m.body|linebreaksbr }}<div class="small opacity-75 mt-1 text-end">{{ m.created_at|date:"d.m H:i" }}</div></div>
+    {% empty %}<div class="ev-empty" id="empty">{% trans "Начните диалог" %}</div>{% endfor %}
+  </div>
+  {% if can_reply %}<form method="post" class="border-top p-3 d-flex gap-2" id="msg-form">{% csrf_token %}<textarea name="body" class="form-control" rows="1" required placeholder="{% trans 'Сообщение…' %}" maxlength="5000"></textarea><button class="btn btn-primary"><i class="bi bi-send"></i></button></form>
+  {% else %}<div class="border-top p-3 small text-muted">{% trans "Отправка сообщений этому пользователю недоступна." %}</div>{% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}<script>
+const thread = document.getElementById('thread'); thread.scrollTop = thread.scrollHeight;
+const partnerId = {{ partner.pk }};
+function bubble(text, mine, time) { document.getElementById('empty')?.remove(); const d = document.createElement('div'); d.className = 'ev-bubble ' + (mine ? 'ev-bubble-user' : 'ev-bubble-ai'); d.innerHTML = ev.escape(text).replace(/\n/g, '<br>') + `<div class="small opacity-75 mt-1 text-end">${time}</div>`; thread.appendChild(d); thread.scrollTop = thread.scrollHeight; }
+const form = document.getElementById('msg-form');
+form?.addEventListener('submit', async (e) => { e.preventDefault(); const fd = new FormData(form); try { const r = await ev.fetchJSON(location.pathname, { method: 'POST', body: fd }); bubble(r.body, true, r.created); form.reset(); } catch (err) { ev.toast('Error', err.message, null, 'error'); } });
+form?.body.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+document.addEventListener('ev:realtime', (e) => { const d = e.detail; if (d.event === 'message' && d.from === partnerId) { bubble(d.body, false, d.created); fetch(location.pathname); } });
+</script>{% endblock %}

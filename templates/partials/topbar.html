@@ -1,0 +1,45 @@
+{% load i18n eduverse %}
+<header class="ev-topbar">
+  <button class="ev-icon-btn ev-sidebar-toggle" id="ev-sidebar-toggle" aria-label="{% trans 'Меню' %}"><i class="bi bi-list"></i></button>
+  <div class="ev-crumbs"><span>{% trans "Пространство" %}</span><span class="sep">/</span><span class="cur" id="ev-crumb-current"></span></div>
+  <form class="ev-search" action="{% url 'core:search' %}" method="get" role="search">
+    <i class="bi bi-search"></i>
+    <input type="search" name="q" id="ev-global-search" value="{{ request.GET.q|default:'' }}" placeholder="{% trans 'Поиск по платформе…' %}" aria-label="{% trans 'Поиск' %}">
+    <kbd>Ctrl K</kbd>
+  </form>
+  <form action="{% url 'set_language' %}" method="post" class="dropdown">{% csrf_token %}
+    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+    {% get_current_language as LANG %}
+    <button type="button" class="ev-icon-btn" data-bs-toggle="dropdown" aria-label="Language" style="font-size:.78rem;font-weight:600">{{ LANG|upper }}</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      {% get_available_languages as LANGUAGES %}{% for code, name in LANGUAGES %}
+      <li><button class="dropdown-item {% if code == LANG %}active{% endif %}" name="language" value="{{ code }}">{{ name }}</button></li>
+      {% endfor %}
+    </ul>
+  </form>
+  <button class="ev-icon-btn" id="ev-theme-toggle" aria-label="{% trans 'Тема' %}"><i class="bi bi-sun"></i></button>
+  <div class="dropdown">
+    <button class="ev-icon-btn" data-bs-toggle="dropdown" id="ev-notif-btn" aria-label="{% trans 'Уведомления' %}" data-url="{% url 'notifications:dropdown' %}">
+      <i class="bi bi-bell"></i><span class="ev-dot {% if not unread_notifications %}d-none{% endif %}" id="ev-notif-count">{{ unread_notifications }}</span>
+    </button>
+    <div class="dropdown-menu dropdown-menu-end p-0" style="width:360px">
+      <div class="d-flex align-items-center px-3 py-2 border-bottom"><strong>{% trans "Уведомления" %}</strong>
+        <a class="ms-auto small" href="{% url 'notifications:list' %}">{% trans "Все" %}</a></div>
+      <div id="ev-notif-list" style="max-height:380px;overflow-y:auto"><div class="ev-empty small">…</div></div>
+    </div>
+  </div>
+  <span class="ev-divider-v d-none d-md-block"></span>
+  <div class="dropdown">
+    <button class="btn p-0 border-0 d-flex align-items-center gap-2 text-reset" style="min-height:44px" data-bs-toggle="dropdown" aria-label="{% trans 'Профиль' %}">{% avatar user "sm" %}<span class="d-none d-md-inline small">{{ user.first_name|default:user.username }}</span></button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li class="px-3 py-2"><div class="fw-semibold">{{ user.display_name }}</div><div class="small text-muted">{{ user.email }}</div></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2"></i>{% trans "Профиль" %}</a></li>
+      <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}"><i class="bi bi-key me-2"></i>{% trans "Сменить пароль" %}</a></li>
+      {% if user.is_student %}<li><a class="dropdown-item" href="{% url 'courses:favorites' %}"><i class="bi bi-heart me-2"></i>{% trans "Избранное" %}</a></li>
+      <li><a class="dropdown-item" href="{% url 'gamification:certificates' %}"><i class="bi bi-award me-2"></i>{% trans "Сертификаты" %}</a></li>{% endif %}
+      <li><hr class="dropdown-divider"></li>
+      <li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>{% trans "Выйти" %}</button></form></li>
+    </ul>
+  </div>
+</header>

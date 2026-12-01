@@ -1,0 +1,20 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Управление школами" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL · ADMIN</span><h1>{% trans "Управление школами" %}</h1><p>{% trans "Структура школ, учебники и импорт. Личные данные и учётные данные учеников администраторам не показываются." %}</p></div>
+  <div class="d-flex gap-2"><a href="{% url 'school:admin_create' 'schools' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Школа" %}</a><a href="{% url 'school:admin_import' %}" class="btn btn-ghost"><i class="bi bi-upload"></i> {% trans "Импорт" %}</a></div></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-2">{% trans "Школ" as l %}{% include "partials/stat.html" with label=l value=stats.schools icon="bi-buildings" tone="sky" url="/school/manage/schools/" %}</div>
+  <div class="col-6 col-xl-2">{% trans "Классов" as l %}{% include "partials/stat.html" with label=l value=stats.classes icon="bi-people" tone="indigo" url="/school/manage/classes/" %}</div>
+  <div class="col-6 col-xl-2">{% trans "Учеников" as l %}{% include "partials/stat.html" with label=l value=stats.students icon="bi-mortarboard" tone="teal" url="/school/manage/students/" %}</div>
+  <div class="col-6 col-xl-2">{% trans "Учителей" as l %}{% include "partials/stat.html" with label=l value=stats.teachers icon="bi-person-video3" tone="violet" url="/school/manage/teachers/" %}</div>
+  <div class="col-6 col-xl-2">{% trans "Учебников проверено" as l %}{% include "partials/stat.html" with label=l value=stats.textbooks_verified icon="bi-patch-check" tone="teal" url="/school/manage/textbooks/" %}</div>
+  <div class="col-6 col-xl-2">{% trans "Ждут проверки" as l %}{% include "partials/stat.html" with label=l value=stats.textbooks_pending icon="bi-hourglass" tone="amber" url="/school/manage/textbooks-review/" %}</div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Привязки учеников ждут подтверждения" %}</h3><a href="{% url 'school:admin_list' 'students' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+    <ul class="ev-list">{% for p in unconfirmed %}<li>{% avatar p.user "sm" %}<span class="flex-fill small">{{ p.user.display_name }} — {{ p.school }}, {{ p.school_class }}</span><a href="{% url 'school:admin_edit' 'students' p.pk %}" class="btn btn-soft btn-sm">{% trans "Проверить" %}</a></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Интеграции eDonish" %}</h3><a href="{% url 'school:admin_integrations' %}" class="ms-auto small">{% trans "Подробно" %}</a></div><ul class="ev-list">{% for status, n in integrations.items %}<li><span class="flex-fill">{{ status_labels|get_item:status }}</span><strong>{{ n }}</strong></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div>
+  <div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Последние импорты" %}</h3></div><ul class="ev-list">{% for h in imports %}<li><span class="ev-status {% if h.status == 'success' %}st-approved{% elif h.status == 'partial' %}st-pending{% else %}st-rejected{% endif %}">{{ h.get_status_display }}</span><span class="flex-fill small">{{ h.dataset }} · {{ h.user.display_name|default:"—" }} · +{{ h.created }}/↻{{ h.updated }}/✕{{ h.skipped }}</span><span class="small text-muted">{{ h.started_at|date:"d.m H:i" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}

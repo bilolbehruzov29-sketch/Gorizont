@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Сертификат" %}{% endblock %}
+{% block body %}
+<div class="container py-5">
+<div class="text-center mb-3 no-print"><button onclick="window.print()" class="btn btn-primary"><i class="bi bi-printer"></i> {% trans "Печать / сохранить в PDF" %}</button> <a href="/" class="btn btn-ghost">Горизонт</a></div>
+<div class="ev-certificate text-center">
+  <div class="d-flex align-items-center justify-content-center gap-2 mb-4"><span class="ev-logo">Г</span><span class="ev-brand-name">Горизонт</span></div>
+  <div class="text-uppercase" style="letter-spacing:.3em;color:#6b7090">{% trans "Сертификат об окончании курса" %}</div>
+  <p class="mt-4 mb-1" style="color:#6b7090">{% trans "Настоящим подтверждается, что" %}</p>
+  <h1 class="display-5 fw-bold mb-3" style="color:#161a33">{{ cert.student.display_name }}</h1>
+  <p style="color:#6b7090">{% trans "успешно завершил(а) курс" %}</p>
+  <h2 class="h3 mb-4" style="color:#4845e4">«{{ cert.course.title }}»</h2>
+  <div class="ev-seal mb-4"><i class="bi bi-award"></i></div>
+  <div class="row mt-4 small" style="color:#161a33">
+    <div class="col-4"><div class="fw-semibold">{{ cert.issued_at|date:"d.m.Y" }}</div><div style="color:#6b7090">{% trans "Дата выдачи" %}</div></div>
+    <div class="col-4"><div class="fw-semibold">{{ cert.course.teacher.display_name }}</div><div style="color:#6b7090">{% trans "Преподаватель" %}</div></div>
+    <div class="col-4"><div class="fw-semibold">{% if cert.final_percent %}{{ cert.final_percent }}%{% else %}—{% endif %}</div><div style="color:#6b7090">{% trans "Итоговый балл" %}</div></div>
+  </div>
+  <div class="mt-4 small" style="color:#9097bd">№ {{ cert.serial }} · {% trans "проверка" %}: {{ request.scheme }}://{{ request.get_host }}{{ cert.get_absolute_url }}</div>
+</div></div>
+{% endblock %}

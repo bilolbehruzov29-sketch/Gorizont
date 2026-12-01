@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="ev-env-switch" role="tablist" aria-label="{% trans 'Окружение' %}" data-active="{% if env == 'school' %}school{% else %}learning{% endif %}">
+  <span class="polzunok" aria-hidden="true"></span>
+  <a href="{% url 'school:overview' %}" data-env-target="school" class="{% if env == 'school' %}on-school{% endif %}" role="tab" aria-selected="{% if env == 'school' %}true{% else %}false{% endif %}"><i class="bi bi-buildings"></i>{% trans "Школа" %}</a>
+  <a href="{% url 'core:dashboard' %}" data-env-target="learning" class="{% if env != 'school' %}on-learning{% endif %}" role="tab" aria-selected="{% if env != 'school' %}true{% else %}false{% endif %}"><i class="bi bi-stars"></i>{% trans "Обучение" %}</a>
+</div>

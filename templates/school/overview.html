@@ -1,0 +1,50 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Школа" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header">
+  <div class="d-flex align-items-center gap-3">
+    {% if profile.school.logo %}<img src="{{ profile.school.logo.url }}" alt="" width="56" height="56" class="rounded-3" style="object-fit:cover">{% else %}<span class="ev-env-icon" style="width:56px;height:56px;border-radius:14px;background:rgba(56,189,248,.14);color:#7dd3fc;display:grid;place-items:center;font-size:1.5rem"><i class="bi bi-buildings"></i></span>{% endif %}
+    <div><span class="ev-env-badge">SCHOOL · {{ profile.school_class.academic_year }}</span>
+      <h1 class="mt-1">{{ profile.school.name }}</h1>
+      <p>{{ profile.school_class.grade }}{{ profile.school_class.letter }} {% trans "класс" %} · {{ profile.school_class.get_language_display }} {% trans "язык обучения" %}{% if profile.school_class.homeroom_teacher %} · {% trans "кл. руководитель" %} {{ profile.school_class.homeroom_teacher }}{% endif %}</p></div>
+  </div>
+  <a href="{% url 'school:edonish' %}" class="btn btn-ghost"><i class="bi bi-link-45deg"></i> eDonish: {{ integration.get_status_display }}</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">{% trans "Средний балл" as l %}{% if overall %}{% with v=overall|stringformat:"s" %}{% include "partials/stat.html" with label=l value=v icon="bi-bar-chart-line" tone="sky" url="/school/grades/" %}{% endwith %}{% else %}{% include "partials/stat.html" with label=l value="—" icon="bi-bar-chart-line" tone="sky" url="/school/grades/" %}{% endif %}</div>
+  <div class="col-6 col-xl-3">{% trans "Уроков сегодня" as l %}{% include "partials/stat.html" with label=l value=lessons|length icon="bi-table" tone="indigo" url="/school/timetable/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Открытых заданий" as l %}{% include "partials/stat.html" with label=l value=homework|length icon="bi-house-check" tone="amber" url="/school/homework/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Посещаемость (60 дн.)" as l %}{% if attendance.rate is not None %}{% with v=attendance.rate|stringformat:"s"|add:"%" %}{% include "partials/stat.html" with label=l value=v icon="bi-person-check" tone="teal" url="/school/attendance/" %}{% endwith %}{% else %}{% include "partials/stat.html" with label=l value="—" icon="bi-person-check" tone="teal" url="/school/attendance/" %}{% endif %}</div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-8 min-w-0">
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3><i class="bi bi-calendar-day text-primary"></i> {% trans "Сегодня" %}, {{ today|date:"l, j E" }}</h3><a href="{% url 'school:timetable' %}" class="ms-auto small">{% trans "Неделя" %} →</a></div>
+      {% for e, change in lessons %}<div class="ev-today-row"><span class="time">{{ e.lesson_number }}. {{ e.start_time|time:"H:i" }}–{{ e.end_time|time:"H:i" }}</span>
+        <div class="flex-fill min-w-0 {% if change.kind == 'cancelled' %}ev-lesson cancelled{% endif %}"><div class="fw-medium">{% if change.new_subject %}{{ change.new_subject }}{% else %}{{ e.subject }}{% endif %}</div>
+          <div class="small text-muted">{{ change.new_teacher|default:e.teacher|default:"" }}{% if e.room or change.new_room %} · {% trans "каб." %} {{ change.new_room|default:e.room }}{% endif %}</div></div>
+        {% if change %}<span class="ev-status st-pending">{{ change.get_kind_display }}</span>{% endif %}{% source_badge e %}</div>
+      {% empty %}<div class="ev-empty"><i class="bi bi-cup-hot"></i>{% trans "Сегодня уроков нет — или расписание ещё не загружено." %}</div>{% endfor %}
+    </div>
+    <div class="row g-4 mb-4">
+      <div class="col-md-6"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% trans "Последние оценки" %}</h3><a href="{% url 'school:grades' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+        <ul class="ev-list">{% for g in recent_grades %}<li>{% grade_badge g.value g.scale_max %}<div class="flex-fill min-w-0"><div class="ev-list-title text-truncate">{{ g.subject }}</div><div class="small text-muted">{{ g.get_kind_display }} · {{ g.date|date:"d.m" }}</div></div>{% source_badge g %}</li>
+        {% empty %}<li class="ev-empty d-block">{% trans "Оценок пока нет" %}</li>{% endfor %}</ul></div></div>
+      <div class="col-md-6"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% trans "Домашние задания" %}</h3><a href="{% url 'school:homework' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+        <ul class="ev-list">{% for h, st in homework %}<li><span class="ev-dot-item m-0" style="background:{% if st == 'overdue' %}#fb7185{% elif st == 'in_progress' %}#38bdf8{% else %}#fbbf24{% endif %}"></span><div class="flex-fill min-w-0"><a href="{{ h.get_absolute_url }}" class="ev-list-title d-block text-truncate">{{ h.title }}</a><div class="small text-muted">{{ h.subject }} · {% trans "до" %} {{ h.due_date|date:"d.m" }}</div></div></li>
+        {% empty %}<li class="ev-empty d-block"><i class="bi bi-check2-all"></i>{% trans "Все задания выполнены" %}</li>{% endfor %}</ul></div></div>
+    </div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Успеваемость по предметам" %}</h3><span class="ms-auto small text-muted">{% trans "по 5-балльной шкале" %}</span></div><div class="ev-card-body">
+      {% if chart.labels %}<div style="height:240px"><canvas id="ch-subj"></canvas></div><details class="mt-2"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch-subj"></div></details>{% else %}<div class="ev-empty">—</div>{% endif %}</div></div>
+  </div>
+  <div class="col-xl-4">
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3><i class="bi bi-megaphone text-primary"></i> {% trans "Объявления школы" %}</h3></div>
+      <ul class="ev-list">{% for a in announcements %}<li class="d-block"><div class="ev-list-title">{{ a.title }}</div><div class="small text-muted">{{ a.body|truncatechars:120 }}</div><div class="small text-muted mt-1">{{ a.created_at|date:"d.m.Y" }}{% if a.school_class %} · {{ a.school_class }}{% endif %}</div></li>{% empty %}<li class="ev-empty d-block small">{% trans "Объявлений нет" %}</li>{% endfor %}</ul></div>
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Ближайшие контрольные" %}</h3></div>
+      <ul class="ev-list">{% for x in exams %}<li><i class="bi bi-clipboard-data text-primary"></i><div class="flex-fill small"><div class="fw-medium">{{ x.title }}</div><div class="text-muted">{{ x.subject }}</div></div><span class="small text-muted">{{ x.date|date:"d.m" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Недавняя активность" %}</h3></div>
+      <ul class="ev-list">{% for when, icon, text, src in activity %}<li><i class="bi {{ icon }} text-primary"></i><div class="flex-fill small min-w-0"><div class="text-truncate">{{ text }}</div><div class="text-muted">{{ src }} · {{ when|timesince }}</div></div></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div>
+  </div>
+</div>
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block extra_js %}{% include "partials/chart_js.html" %}<script>const d = JSON.parse(document.getElementById('chart-data').textContent); if (d.labels.length) evChart('ch-subj', { type: 'bar', labels: d.labels, series: [{ label: '{% trans "Средний балл" %}', data: d.values }], max: 5 });</script>{% endblock %}

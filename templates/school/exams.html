@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Контрольные и экзамены" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Контрольные и экзамены" %}</h1></div><button class="btn btn-ghost" data-bs-toggle="collapse" data-bs-target="#add-ex"><i class="bi bi-plus-lg"></i> {% trans "Добавить" %}</button></div>
+<div class="collapse mb-3" id="add-ex"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<div class="row">
+{% if pairs %}<div class="col-md-4 mb-2"><label class="form-label">{% trans "Класс и предмет" %}</label><select name="pair" class="form-select" required>{% for p in pairs %}<option value="{{ p.school_class_id }}:{{ p.subject_id }}">{{ p.school_class }} — {{ p.subject }}</option>{% endfor %}</select></div>{% endif %}
+{% for f in form.visible_fields %}{% if not pairs or f.name != 'subject' %}<div class="col-md-4 mb-2"><label class="form-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endif %}{% endfor %}</div>
+{% if pairs %}<input type="hidden" name="subject" value="{{ pairs.0.subject_id }}">{% endif %}<button class="btn btn-primary">{% trans "Сохранить" %}</button></form></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Дата" %}</th><th>{% trans "Предмет" %}</th><th>{% trans "Название" %}</th><th>{% trans "Время / кабинет" %}</th><th>{% trans "Источник" %}</th></tr></thead><tbody>
+{% for x in items %}<tr class="{% if x.date < today %}text-muted{% endif %}"><td class="text-nowrap">{{ x.date|date:"d.m.Y" }}</td><td>{{ x.subject }}{% if x.school_class and not user.is_student %} · {{ x.school_class }}{% endif %}</td><td>{{ x.title }}</td><td class="small">{{ x.start_time|time:"H:i"|default:"" }} {{ x.room }}</td><td>{% source_badge x %}</td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

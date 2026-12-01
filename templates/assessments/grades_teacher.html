@@ -1,0 +1,7 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Журнал оценок" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Журнал оценок" %}</h1><p>{% trans "Выберите курс." %}</p></div></div>
+<div class="row g-3">{% for c in courses %}<div class="col-md-6 col-xl-4"><a href="{% url 'assessments:gradebook' c.slug %}" class="ev-card ev-card-hover ev-card-body d-flex align-items-center gap-3 text-reset"><i class="bi bi-table fs-3 text-primary"></i><div><div class="fw-semibold">{{ c.title }}</div><div class="small text-muted">{{ c.get_status_display }}</div></div></a></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty">—</div></div>{% endfor %}</div>
+{% endblock %}

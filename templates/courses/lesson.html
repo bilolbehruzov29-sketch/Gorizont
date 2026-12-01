@@ -1,0 +1,36 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{{ course.get_absolute_url }}">{{ course.title }}</a> / {% trans "Урок" %} {{ lesson.order }}</nav>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="ev-page-header mb-3"><div><h1>{{ lesson.title }}</h1><p>{{ lesson.summary }}</p></div>
+      {% if can_manage %}<a href="{% url 'courses:lesson_edit' course.slug lesson.pk %}" class="btn btn-ghost btn-sm"><i class="bi bi-pencil"></i> {% trans "Редактировать" %}</a>{% endif %}</div>
+    {% if lesson.youtube_id %}
+    <div class="ev-player-wrap mb-2"><iframe src="https://www.youtube-nocookie.com/embed/{{ lesson.youtube_id }}?rel=0" title="video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="mb-4"><a href="{% url 'ai_tutor:video' lesson.youtube_id %}?lesson={{ lesson.pk }}" class="btn btn-soft btn-sm"><i class="bi bi-translate"></i> {% trans "Открыть в AI Video Tutor (субтитры на русском, озвучка)" %}</a></div>
+    {% endif %}
+    <div class="ev-card mb-4"><div class="ev-card-body ev-prose">{{ lesson.content|linebreaks|default:"—" }}</div></div>
+    {% if lesson.materials.exists %}
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Материалы урока" %}</h3></div><ul class="ev-list">
+      {% for m in lesson.materials.all %}<li><i class="bi {% if m.kind == 'pdf' %}bi-file-earmark-pdf text-danger{% elif m.kind == 'presentation' %}bi-file-earmark-slides text-warning{% elif m.kind == 'link' %}bi-link-45deg{% else %}bi-file-earmark-text text-primary{% endif %} fs-5"></i>
+        <div class="flex-fill">{{ m.title }}<div class="small text-muted">{{ m.get_kind_display }}</div></div>
+        {% if m.file %}<a href="{% url 'courses:material_download' m.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-download"></i></a>{% endif %}
+        {% if m.url %}<a href="{{ m.url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="bi bi-box-arrow-up-right"></i></a>{% endif %}</li>{% endfor %}
+    </ul></div>{% endif %}
+    {% if assignments %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Задания к уроку" %}</h3></div><ul class="ev-list">{% for a in assignments %}<li><i class="bi bi-clipboard-check text-primary"></i><a class="flex-fill" href="{{ a.get_absolute_url }}">{{ a.title }}</a><span class="small text-muted">{% trans "до" %} {{ a.due_date|date:"d.m H:i" }}</span></li>{% endfor %}</ul></div>{% endif %}
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      {% if prev %}<a href="{{ prev.get_absolute_url }}" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> {% trans "Назад" %}</a>{% endif %}
+      {% if user.is_student %}
+        {% if lesson.pk in completed_ids %}<span class="ev-status st-approved">{% trans "Урок пройден" %}</span>
+        {% else %}<form method="post" action="{% url 'courses:lesson_complete' course.slug lesson.pk %}">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next.get_absolute_url }}">{% endif %}<button class="btn btn-gradient"><i class="bi bi-check2-circle"></i> {% trans "Отметить как пройденный" %}</button></form>{% endif %}
+      {% endif %}
+      <a href="{% url 'ai_tutor:teacher' %}?course={{ course.pk }}&lesson={{ lesson.pk }}" class="btn btn-ghost"><i class="bi bi-stars"></i> {% trans "Вопрос AI по уроку" %}</a>
+      {% if next %}<a href="{{ next.get_absolute_url }}" class="btn btn-primary ms-auto">{% trans "Следующий урок" %} <i class="bi bi-arrow-right"></i></a>{% endif %}
+    </div>
+  </div>
+  <div class="col-lg-4"><div class="ev-card" style="position:sticky;top:84px"><div class="ev-card-header"><h3>{% trans "Уроки курса" %}</h3></div>
+    <ul class="ev-list" style="max-height:70vh;overflow:auto">{% for l in lessons %}<li class="{% if l.pk == lesson.pk %}bg-body-tertiary{% endif %}">
+      <i class="bi {% if l.pk in completed_ids %}bi-check-circle-fill text-success{% else %}bi-circle text-muted{% endif %}"></i>
+      <a class="flex-fill small {% if l.pk == lesson.pk %}fw-semibold{% else %}text-reset{% endif %}" href="{{ l.get_absolute_url }}">{{ l.title }}</a></li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}

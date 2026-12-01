@@ -1,0 +1,30 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Профиль" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{{ user.get_role_display }}</span><h1>{% trans "Мой профиль" %}</h1></div></div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="ev-card ev-card-body text-center">
+      <div class="mb-3">{% avatar user "lg" %}</div>
+      <h4 class="mb-0">{{ user.display_name }}</h4><div class="text-muted small">@{{ user.username }}</div>
+      {% if user.is_student %}
+      <div class="d-flex justify-content-center gap-4 mt-3">
+        <div><div class="ev-stat-value">{{ user.student_profile.xp }}</div><div class="ev-stat-label">XP</div></div>
+        <div><div class="ev-stat-value">{{ user.student_profile.streak_days }}🔥</div><div class="ev-stat-label">{% trans "дней подряд" %}</div></div>
+        <div><div class="ev-stat-value">{{ user.achievements.count }}</div><div class="ev-stat-label">{% trans "наград" %}</div></div>
+      </div>
+      {% endif %}
+      <a href="{% url 'accounts:password_change' %}" class="btn btn-ghost btn-sm mt-3"><i class="bi bi-key"></i> {% trans "Сменить пароль" %}</a>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <form method="post" enctype="multipart/form-data" class="ev-card"><div class="ev-card-body">{% csrf_token %}
+      <h5 class="mb-3">{% trans "Основная информация" %}</h5>
+      {% include "partials/form_fields.html" %}
+      {% if extra %}<hr><h5 class="mb-3">{% if user.is_student %}{% trans "Профиль ученика" %}{% else %}{% trans "Профиль учителя" %}{% endif %}</h5>
+      {% include "partials/form_fields.html" with form=extra %}{% endif %}
+      <button class="btn btn-primary">{% trans "Сохранить" %}</button>
+    </div></form>
+  </div>
+</div>
+{% endblock %}

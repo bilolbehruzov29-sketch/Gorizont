@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block body %}
+<div class="ev-public">{% include "partials/public_nav.html" %}</div>
+<main class="ev-public py-4 fade-up">{% include "partials/messages.html" %}{% block content %}{% endblock %}</main>
+{% endblock %}

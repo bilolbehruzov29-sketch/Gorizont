@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+media/
+staticfiles/
+*.sqlite3
+.venv/
+venv/
+node_modules/
+celerybeat-schedule*
+.coverage
+htmlcov/
+*.zip
+data/
+dump.rdb
+backups/
+storage/

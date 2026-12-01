@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Поиск" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Поиск по платформе" %}</h1>{% if q %}<p>«{{ q }}» — {% blocktrans count counter=total %}{{ counter }} результат{% plural %}{{ counter }} результатов{% endblocktrans %}</p>{% endif %}</div></div>
+<form class="mb-4" method="get"><div class="input-group input-group-lg"><input class="form-control" name="q" value="{{ q }}" minlength="2" autofocus placeholder="{% trans 'Введите минимум 2 символа' %}"><button class="btn btn-primary"><i class="bi bi-search"></i></button></div></form>
+{% if q %}
+<div class="row g-4">
+  {% if results.courses %}<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-easel"></i> {% trans "Курсы" %}</h3></div><ul class="ev-list">{% for c in results.courses %}<li><a class="flex-fill" href="{{ c.get_absolute_url }}">{{ c.title }}</a>{% status_badge c.status c.get_status_display %}</li>{% endfor %}</ul></div></div>{% endif %}
+  {% if results.lessons %}<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-journal-text"></i> {% trans "Уроки" %}</h3></div><ul class="ev-list">{% for l in results.lessons %}<li class="d-block"><a href="{{ l.get_absolute_url }}">{{ l.title }}</a><div class="small text-muted">{{ l.course.title }}</div></li>{% endfor %}</ul></div></div>{% endif %}
+  {% if results.library %}<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-collection"></i> {% trans "Библиотека" %}</h3></div><ul class="ev-list">{% for i in results.library %}<li><i class="bi bi-file-earmark"></i><a class="flex-fill" href="{% url 'library:download' i.pk %}">{{ i.title }}</a><span class="ev-chip">{{ i.extension }}</span></li>{% endfor %}</ul></div></div>{% endif %}
+  {% if results.videos %}<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-play-btn"></i> {% trans "Видео" %}</h3></div><ul class="ev-list">{% for v in results.videos %}<li><img src="{{ v.thumbnail_url }}" alt="" width="64" class="rounded"><a class="flex-fill" href="{{ v.get_absolute_url }}">{{ v.title }}</a></li>{% endfor %}</ul></div></div>{% endif %}
+  {% if results.people %}<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-people"></i> {% trans "Люди" %}</h3></div><ul class="ev-list">{% for p in results.people %}<li>{% avatar p "sm" %}<a class="flex-fill" href="{% if user.is_platform_admin %}{% url 'core:admin_user_edit' p.pk %}{% else %}{% url 'accounts:public_profile' p.username %}{% endif %}">{{ p.display_name }}</a><span class="small text-muted">{{ p.get_role_display }}</span></li>{% endfor %}</ul></div></div>{% endif %}
+  {% if not total %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-search"></i>{% trans "Ничего не найдено." %} <a href="{% url 'ai_tutor:teacher' %}?q={{ q|urlencode }}">{% trans "Спросить AI Teacher" %}</a> · <a href="{% url 'ai_tutor:videos' %}?q={{ q|urlencode }}">{% trans "Найти видео" %}</a></div></div>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Панель администратора" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{% trans "Пространство администратора" %}</span><h1>{% trans "Обзор платформы" %}</h1><p>{% trans "Ключевые показатели «Горизонт» в реальном времени." %}</p></div>
+<div class="d-flex gap-2"><a href="{% url 'core:admin_user_create' %}?role=student" class="btn btn-ghost"><i class="bi bi-person-plus"></i> {% trans "Ученик" %}</a><a href="{% url 'core:admin_user_create' %}?role=teacher" class="btn btn-ghost"><i class="bi bi-person-badge"></i> {% trans "Учитель" %}</a><a href="{% url 'courses:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Курс" %}</a></div></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">{% trans "Учеников" as l %}{% blocktrans asvar n with c=stats.new_users_30 %}+{{ c }} регистраций за 30 дней{% endblocktrans %}{% include "partials/stat.html" with label=l value=stats.students icon="bi-mortarboard" tone="violet" note=n up=stats.new_users_30 url="/manage/users/?role=student" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Учителей" as l %}{% include "partials/stat.html" with label=l value=stats.teachers icon="bi-person-video3" tone="sky" url="/manage/users/?role=teacher" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Курсов" as l %}{% blocktrans asvar n with c=stats.enrollments %}{{ c }} активных записей{% endblocktrans %}{% include "partials/stat.html" with label=l value=stats.courses icon="bi-easel" tone="teal" note=n url="/manage/courses/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Занятий идёт сейчас" as l %}{% blocktrans asvar n with c=stats.active_7 %}{{ c }} активны за 7 дней{% endblocktrans %}{% include "partials/stat.html" with label=l value=stats.live_now icon="bi-broadcast" tone="rose" note=n url="/live/" %}</div>
+  {% if stats.pending %}<div class="col-12"><a href="{% url 'core:admin_enrollments' %}" class="ev-card ev-card-hover ev-card-body d-flex align-items-center gap-3 text-reset"><span class="ev-stat-icon tone-amber"><i class="bi bi-hourglass-split"></i></span><span><strong>{{ stats.pending }}</strong> {% trans "Заявок на запись ожидают решения" %}</span><i class="bi bi-chevron-right ms-auto text-muted"></i></a></div>{% endif %}
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-xl-8"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% trans "Рост платформы — всего пользователей" %}</h3></div><div class="ev-card-body"><div style="height:260px"><canvas id="ch-growth" aria-label="growth chart"></canvas></div>
+    <details class="mt-2"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch-growth"></div></details></div></div></div>
+  <div class="col-xl-4"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% trans "Активность (действия в журнале), 14 дней" %}</h3></div><div class="ev-card-body"><div style="height:260px"><canvas id="ch-activity"></canvas></div>
+    <details class="mt-2"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch-activity"></div></details></div></div></div>
+  <div class="col-12"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Регистрации и записи на курсы по месяцам" %}</h3></div><div class="ev-card-body"><div style="height:240px"><canvas id="ch-reg"></canvas></div>
+    <details class="mt-2"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch-reg"></div></details></div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-7"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Последние действия пользователей" %}</h3><a href="{% url 'core:admin_audit' %}" class="ms-auto small">{% trans "Журнал" %}</a></div>
+    <ul class="ev-list">{% for log in recent_logs %}<li><span class="ev-chip">{{ log.action }}</span><div class="flex-fill min-w-0 small text-truncate">{{ log.description }}</div><span class="small text-muted text-nowrap">{{ log.actor.display_name|default:"system" }} · {{ log.created_at|timesince }}</span></li>{% empty %}<li class="ev-empty d-block">—</li>{% endfor %}</ul></div></div>
+  <div class="col-xl-5">
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Новые пользователи" %}</h3><a href="{% url 'core:admin_users' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+      <ul class="ev-list">{% for u in new_users %}<li>{% avatar u "sm" %}<div class="flex-fill"><a href="{% url 'core:admin_user_edit' u.pk %}" class="ev-list-title">{{ u.display_name }}</a><div class="small text-muted">{{ u.get_role_display }}</div></div><span class="small text-muted">{{ u.date_joined|date:"d.m.Y" }}</span></li>{% endfor %}</ul></div>
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Популярные курсы" %}</h3></div>
+      <ul class="ev-list">{% for c in top_courses %}<li><a class="flex-fill text-truncate" href="{{ c.get_absolute_url }}">{{ c.title }}</a><span class="ev-chip">{{ c.n }} {% trans "уч." %}</span></li>{% endfor %}</ul></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Ближайшие занятия" %}</h3><a href="{% url 'live:list' %}" class="ms-auto small">{% trans "Все" %}</a></div>
+      <ul class="ev-list">{% for lc in upcoming_classes %}<li>{% status_badge lc.status lc.get_status_display %}<a class="flex-fill text-truncate" href="{{ lc.get_absolute_url }}">{{ lc.title }}</a><span class="small text-muted">{{ lc.scheduled_start|date:"d.m H:i" }}</span></li>{% empty %}<li class="ev-empty d-block">—</li>{% endfor %}</ul></div>
+  </div>
+</div>
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block extra_js %}{% include "partials/chart_js.html" %}
+<script>
+const d = JSON.parse(document.getElementById('chart-data').textContent);
+evChart('ch-growth', { type: 'line', labels: d.labels, series: [{ label: '{% trans "Пользователей" %}', data: d.users_cumulative }] });
+evChart('ch-activity', { type: 'bar', labels: d.activity_labels, series: [{ label: '{% trans "Действий" %}', data: d.activity }] });
+evChart('ch-reg', { type: 'bar', labels: d.labels, series: [{ label: '{% trans "Регистрации" %}', data: d.registrations }, { label: '{% trans "Записи на курсы" %}', data: d.enrollments }] });
+</script>{% endblock %}

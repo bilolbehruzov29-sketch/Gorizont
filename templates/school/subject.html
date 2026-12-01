@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ subject.name }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'school:subjects' %}">{% trans "Предметы" %}</a></nav>
+<div class="ev-page-header"><div class="d-flex gap-3 align-items-center"><span class="ev-stat-icon" style="width:52px;height:52px;font-size:1.4rem;background:{{ subject.color }}22;color:{{ subject.color }}"><i class="bi {{ subject.icon }}"></i></span>
+  <div><h1>{{ subject.name }}</h1><p>{% if teacher %}{% trans "Учитель" %}: {{ teacher }}{% endif %}{% if avg %} · {% trans "средний балл" %} {{ avg.avg }}{% endif %}</p></div></div>
+  {% if not teacher_view %}<div class="d-flex gap-2"><a href="{% url 'ai_tutor:teacher' %}?context=school&subject={{ subject.pk }}" class="btn btn-soft"><i class="bi bi-stars"></i> {% trans "Спросить AI по предмету" %}</a></div>{% endif %}</div>
+{% if subject.description %}<div class="ev-card ev-card-body mb-4">{{ subject.description|linebreaks }}</div>{% endif %}
+{% if not teacher_view %}
+<div class="row g-4">
+  <div class="col-lg-6"><div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Оценки" %}</h3></div><div class="ev-card-body d-flex flex-wrap gap-2">{% for g in grades %}<span class="ev-grade {{ g.cls }}" title="{{ g.date|date:'d.m.Y' }} · {{ g.get_kind_display }} · {{ g.get_source_display }}">{{ g.value.normalize }}</span>{% empty %}<span class="text-muted small">—</span>{% endfor %}</div></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Домашние задания" %}</h3></div><ul class="ev-list">{% for h in homework %}<li><a class="flex-fill" href="{{ h.get_absolute_url }}">{{ h.title }}</a><span class="small text-muted">{{ h.due_date|date:"d.m" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div>
+  <div class="col-lg-6"><div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Учебник" %}</h3></div><ul class="ev-list">{% for t, reason, evidence in textbooks %}<li><i class="bi bi-book-half text-primary"></i><a class="flex-fill" href="{{ t.get_absolute_url }}">{{ t.title }}</a>{% if reason == 'class' %}<span class="ev-verify verified" title="{{ evidence }}">{% trans "подтверждён школой" %}</span>{% else %}<span class="ev-verify unverified" title="{{ evidence }}">{% trans "по программе" %}</span>{% endif %}</li>{% empty %}<li class="ev-empty d-block small">{% trans "Проверенный учебник не найден" %}</li>{% endfor %}</ul></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Контрольные" %}</h3></div><ul class="ev-list">{% for x in exams %}<li><span class="flex-fill">{{ x.title }}</span><span class="small">{{ x.date|date:"d.m.Y" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div>
+</div>{% endif %}
+{% endblock %}

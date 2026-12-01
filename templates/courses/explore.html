@@ -1,0 +1,13 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Открыть курсы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{% trans "Инвестируйте в себя" %}</span><h1>{% trans "Целый мир возможностей. Одна платформа." %}</h1><p>{% trans "Курсы от экспертов: развивайте навыки и делайте следующий шаг." %}</p></div><a href="{% url 'courses:catalog' %}" class="btn btn-ghost">{% trans "Полный каталог" %} <i class="bi bi-arrow-right"></i></a></div>
+<div class="row g-3 mb-5">{% for c in categories %}<div class="col-6 col-md-4 col-xl-2"><a href="{% url 'courses:catalog' %}?category={{ c.slug }}" class="ev-card ev-card-hover ev-card-body d-block text-reset h-100 text-center">
+  <span class="ev-stat-icon mx-auto mb-2" style="width:46px;height:46px;background:{{ c.color }}22;color:{{ c.color }}"><i class="bi {{ c.icon }}"></i></span><div class="fw-medium small">{{ c.name }}</div><div class="small text-muted">{{ c.n }} {% trans "курсов" %}</div></a></div>{% endfor %}</div>
+{% if recommended %}<div class="ev-section-title"><h2>{% if personal %}{% trans "Рекомендуем вам" %}{% else %}{% trans "Популярно сейчас" %}{% endif %}</h2></div>
+<div class="row g-4 mb-5">{% for course in recommended %}<div class="col-md-6 col-xl-4">{% include "courses/_course_card.html" %}</div>{% endfor %}</div>{% endif %}
+<div class="ev-section-title"><h2>{% trans "Новые курсы" %}</h2><a href="{% url 'courses:catalog' %}?sort=new">{% trans "Все" %} <i class="bi bi-arrow-right"></i></a></div>
+<div class="row g-4 mb-5">{% for course in newest %}<div class="col-md-6 col-xl-4">{% include "courses/_course_card.html" %}</div>{% empty %}<div class="col-12"><div class="ev-card ev-empty">—</div></div>{% endfor %}</div>
+<div class="ev-section-title"><h2>{% trans "Популярные" %}</h2><a href="{% url 'courses:catalog' %}?sort=popular">{% trans "Все" %} <i class="bi bi-arrow-right"></i></a></div>
+<div class="row g-4">{% for course in popular %}<div class="col-md-6 col-xl-4">{% include "courses/_course_card.html" %}</div>{% endfor %}</div>
+{% endblock %}

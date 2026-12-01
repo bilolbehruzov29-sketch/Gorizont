@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "История обучения" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "История обучения" %}</h1><p>{% trans "Уроки, задания, тесты и видео — в хронологическом порядке." %}</p></div></div>
+<div class="ev-card"><ul class="ev-list">{% for e in events %}
+<li><span class="ev-stat-icon tone-indigo" style="width:38px;height:38px"><i class="bi {{ e.icon }}"></i></span><div class="flex-fill min-w-0"><a href="{{ e.url }}" class="ev-list-title">{{ e.title }}</a><div class="small text-muted">{{ e.kind }} · {{ e.sub }}</div></div><span class="small text-muted text-nowrap">{{ e.when|date:"d.m.Y H:i" }}</span></li>
+{% empty %}<li class="ev-empty d-block"><i class="bi bi-clock-history"></i>{% trans "История пока пуста." %}</li>{% endfor %}</ul></div>
+{% endblock %}

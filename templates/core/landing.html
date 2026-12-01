@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Учись без границ" %}{% endblock %}
+{% block body %}
+<div class="ev-public">
+  {% include "partials/public_nav.html" %}
+  <section class="ev-hero">
+    <span class="ev-kicker">{% trans "Новая глава обучения уже здесь" %}</span>
+    <h1>{{ platform.site_name }}. <span class="ev-gradient-text">{% trans "Учись без границ" %}</span></h1>
+    <p class="lead">{% trans "Одна интеллектуальная платформа, чтобы учиться, расти и достигать большего. Курсы, онлайн-уроки, AI-учитель и видеоуроки с русскими субтитрами." %}</p>
+    <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
+      <a href="{% if platform.allow_self_registration %}{% url 'accounts:register' %}{% else %}{% url 'accounts:login' %}{% endif %}" class="btn btn-primary btn-lg">{% trans "Начать обучение" %} <i class="bi bi-arrow-right"></i></a>
+      <a href="{% url 'courses:catalog' %}" class="btn btn-ghost btn-lg">{% trans "Смотреть курсы" %}</a>
+    </div>
+    <div class="ev-card ev-preview">
+      <div class="d-flex justify-content-between align-items-center mb-4"><span class="ev-brand">{% include "partials/brand.html" %}</span><span class="small text-success">● {% trans "Ваш потенциал — без ограничений" %}</span></div>
+      <div class="row g-3">
+        <div class="col-md-8"><div class="ev-preview-main"><span class="small" style="color:#c4b5fd">{% trans "НЕМНОГО ПРОГРЕССА КАЖДЫЙ ДЕНЬ" %}</span>
+          <h3>{% trans "Великое начинается" %}<br>{% trans "с любопытства." %}</h3>
+          <span class="pill">↗ {{ stats.lessons }} {% trans "уроков" %}</span><span class="pill">◎ {{ stats.courses }} {% trans "курсов" %}</span></div></div>
+        <div class="col-md-4"><div class="h-100 rounded p-4" style="border:1px solid var(--ev-border)"><i class="bi bi-stars text-primary fs-2"></i>
+          <h3 class="h6 mt-3">{% trans "Познакомьтесь с AI Teacher" %}</h3><p class="small text-muted">{% trans "Подсказка, новый взгляд, следующий прорыв." %}</p>
+          <a href="{% url 'ai_tutor:teacher' %}" class="small">{% trans "Поговорить" %} <i class="bi bi-arrow-right"></i></a></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="ev-stats-strip">
+    <div><div class="n">{{ stats.students }}</div><div class="l">{% trans "учеников" %}</div></div>
+    <div><div class="n">{{ stats.courses }}</div><div class="l">{% trans "курсов от экспертов" %}</div></div>
+    <div><div class="n">{{ stats.teachers }}</div><div class="l">{% trans "учителей" %}</div></div>
+    <div><div class="n">{{ stats.categories }}</div><div class="l">{% trans "направлений" %}</div></div>
+  </div>
+  {% if featured %}
+  <div class="ev-section-title"><h2>{% trans "Популярные курсы" %}</h2><a href="{% url 'courses:catalog' %}">{% trans "Все курсы" %} <i class="bi bi-arrow-right"></i></a></div>
+  <div class="row g-4">{% for course in featured %}<div class="col-md-4">{% include "courses/_course_card.html" %}</div>{% endfor %}</div>
+  {% endif %}
+  <section id="how-it-works" class="py-5 mt-4">
+    <h2 class="text-center h1 mb-5">{% trans "Ваши амбиции. Более умный путь вперёд." %}</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="ev-card ev-feature"><i class="bi bi-compass"></i><h3>{% trans "Найдите направление" %}</h3><p>{% trans "Курсы от экспертов, онлайн-уроки с доской и чатом, расписание и напоминания." %}</p></div></div>
+      <div class="col-md-4"><div class="ev-card ev-feature"><i class="bi bi-stars"></i><h3>{% trans "Учитесь по-своему" %}</h3><p>{% trans "AI Teacher объясняет и проверяет, Video Tutor переводит видео YouTube и озвучивает их на русском." %}</p></div></div>
+      <div class="col-md-4"><div class="ev-card ev-feature"><i class="bi bi-award"></i><h3>{% trans "Получайте результат" %}</h3><p>{% trans "Задания, тесты с автопроверкой, достижения и сертификаты об окончании курса." %}</p></div></div>
+    </div>
+  </section>
+  <section class="ev-cta">
+    <h2 class="h1">{% trans "Ваша следующая глава ждёт." %}</h2>
+    <p class="text-muted mt-3">{% trans "Принесите любопытство — возможности мы обеспечим." %}</p>
+    <a href="{% if platform.allow_self_registration %}{% url 'accounts:register' %}{% else %}{% url 'accounts:login' %}{% endif %}" class="btn btn-primary mt-3">{% trans "Начать путь" %} <i class="bi bi-arrow-right"></i></a>
+  </section>
+  <footer class="ev-public-footer"><span class="ev-brand">{% include "partials/brand.html" %}</span><span>© {% now "Y" %} {{ platform.site_name }} — {{ platform.tagline }}</span><a href="{% url 'accounts:login' %}">{% trans "Войти в своё пространство" %} →</a></footer>
+</div>
+{% endblock %}

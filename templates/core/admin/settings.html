@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Настройки платформы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Настройки платформы" %}</h1></div></div>
+<div class="row g-4"><div class="col-lg-7"><form method="post" class="ev-card ev-card-body">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Сохранить" %}</button></form></div>
+<div class="col-lg-5"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Интеграции" %}</h3></div><ul class="ev-list">
+<li><i class="bi bi-stars"></i><div class="flex-fill">ChatGPT (OpenAI API)<div class="small text-muted">AI Teacher, {% trans "тесты, перевод субтитров" %} · OPENAI_API_KEY</div></div>{% if status.ai %}<span class="ev-status st-ready">{% trans "Ключ указан" %}</span>{% else %}<span class="ev-status st-pending">{% trans "Не настроено" %}</span>{% endif %}</li>
+<li><i class="bi bi-youtube"></i><div class="flex-fill">YouTube Data API v3<div class="small text-muted">{% trans "поиск видео, метаданные" %} · YOUTUBE_API_KEY</div></div>{% if status.youtube %}<span class="ev-status st-ready">{% trans "Ключ указан" %}</span>{% else %}<span class="ev-status st-pending">{% trans "Не настроено" %}</span>{% endif %}</li>
+<li><i class="bi bi-journal-check"></i><div class="flex-fill">eDonish<div class="small text-muted">{% if status.edonish %}{% trans "официальный клиент подключён" %}{% else %}{% trans "официального API нет — работают импорт CSV и ручной ввод" %}{% endif %} · EDONISH_OFFICIAL_CLIENT</div></div>{% if status.edonish %}<span class="ev-status st-ready">{% trans "Подключено" %}</span>{% else %}<span class="ev-status st-completed">{% trans "CSV / вручную" %}</span>{% endif %}</li>
+</ul>
+<div class="ev-card-header border-top"><h3 class="small text-muted text-uppercase">{% trans "Необязательно (выключено по умолчанию)" %}</h3></div><ul class="ev-list">
+<li><i class="bi bi-mic"></i><div class="flex-fill">{% trans "Распознавание речи" %}<div class="small text-muted">STT_ENABLED=True + OPENAI_API_KEY</div></div>{% if status.stt %}<span class="ev-status st-ready">{% trans "Включено" %}</span>{% else %}<span class="ev-status st-completed">{% trans "Выключено" %}</span>{% endif %}</li>
+<li><i class="bi bi-cc-circle"></i><div class="flex-fill">YouTube OAuth (captions.download)<div class="small text-muted">YOUTUBE_OAUTH_*</div></div>{% if status.youtube_oauth %}<span class="ev-status st-ready">{% trans "Включено" %}</span>{% else %}<span class="ev-status st-completed">{% trans "Выключено" %}</span>{% endif %}</li>
+<li><i class="bi bi-envelope"></i><div class="flex-fill">{% trans "Почта (восстановление пароля)" %}<div class="small text-muted">EMAIL_*</div></div>{% if status.email %}<span class="ev-status st-ready">{% trans "Включено" %}</span>{% else %}<span class="ev-status st-completed">{% trans "Выключено" %}</span>{% endif %}</li>
+</ul><div class="ev-card-body border-top small text-muted">{% trans "«Ключ указан» означает, что ключ есть в .env; работоспособность ключа проверяется при первом запросе. Ключи хранятся только в .env на сервере, не показываются в браузере и не редактируются через веб-интерфейс." %}</div></div></div></div>
+{% endblock %}

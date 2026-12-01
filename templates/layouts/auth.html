@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body %}
+<div class="ev-public ev-auth-page">
+  {% include "partials/public_nav.html" %}
+  <div class="ev-card ev-auth-card fade-up">
+    <span class="ev-brand">{% include "partials/brand.html" %}</span>
+    {% include "partials/messages.html" %}
+    {% block auth_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

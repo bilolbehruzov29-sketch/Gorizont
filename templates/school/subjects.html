@@ -1,0 +1,9 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Предметы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Школьные предметы" %}</h1></div></div>
+<div class="row g-3">{% for s, avg, teacher in rows %}<div class="col-md-6 col-xl-4"><a href="{{ s.get_absolute_url }}" class="ev-card ev-card-hover ev-card-body d-flex gap-3 text-reset h-100">
+  <span class="ev-stat-icon" style="width:46px;height:46px;background:{{ s.color }}22;color:{{ s.color }}"><i class="bi {{ s.icon }}"></i></span>
+  <div class="flex-fill min-w-0"><div class="fw-semibold">{{ s.name }}</div><div class="small text-muted">{{ teacher|default:"" }}</div>{% if avg %}<div class="small mt-1">{% trans "Средний" %}: <span class="ev-grade {{ avg.cls }}">{{ avg.avg }}</span> · {{ avg.count }} {% trans "оценок" %}</div>{% endif %}</div></a></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty">{% trans "Предметы появятся после загрузки расписания класса." %}</div></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Библиотека" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Материалы преподавателей" %}</h1><p>{% trans "Документы, презентации и таблицы от преподавателей курсов. Книги — в Цифровой библиотеке." %}</p></div>
+{% if user.is_teacher or user.is_platform_admin %}<a href="{% url 'library:upload' %}" class="btn btn-primary"><i class="bi bi-upload"></i> {% trans "Загрузить" %}</a>{% endif %}</div>
+<form class="ev-card ev-card-body mb-4" method="get"><div class="row g-2"><div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'Поиск' %}"></div>
+<div class="col-md-3"><select name="category" class="form-select"><option value="">{% trans "Все категории" %}</option>{% for c in categories %}<option value="{{ c.slug }}" {% if cat == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><select name="type" class="form-select"><option value="">{% trans "Любой тип" %}</option><option value="pdf" {% if ext == 'pdf' %}selected{% endif %}>PDF</option><option value="pptx" {% if ext == 'pptx' %}selected{% endif %}>PPTX</option><option value="docx" {% if ext == 'docx' %}selected{% endif %}>DOCX</option><option value="xlsx" {% if ext == 'xlsx' %}selected{% endif %}>XLSX</option></select></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">{% trans "Найти" %}</button></div></div></form>
+<div class="row g-3">{% for i in page %}<div class="col-md-6 col-xl-4"><div class="ev-card ev-card-hover h-100"><div class="ev-card-body d-flex gap-3">
+<div class="ev-stat-icon {% if i.extension == 'pdf' %}tone-rose{% elif i.extension == 'pptx' or i.extension == 'ppt' %}tone-amber{% elif i.extension == 'xlsx' %}tone-teal{% else %}tone-indigo{% endif %}"><i class="bi bi-file-earmark-{% if i.extension == 'pdf' %}pdf{% elif i.extension == 'pptx' or i.extension == 'ppt' %}slides{% elif i.extension == 'xlsx' %}spreadsheet{% else %}text{% endif %}"></i></div>
+<div class="min-w-0 flex-fill"><div class="fw-semibold">{{ i.title }}</div><div class="small text-muted">{{ i.description|truncatechars:90 }}</div>
+<div class="d-flex gap-2 mt-2 flex-wrap"><span class="ev-chip">{{ i.extension|upper }}</span>{% if i.category %}<span class="ev-chip">{{ i.category.name }}</span>{% endif %}{% if i.course %}<span class="ev-chip ev-chip-primary">{{ i.course.title|truncatechars:24 }}</span>{% endif %}</div>
+<div class="d-flex gap-2 mt-3"><a href="{% url 'library:download' i.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-download"></i> {% trans "Скачать" %}</a>{% if i.extension == 'pdf' %}<a href="{% url 'library:download' i.pk %}?view=1" target="_blank" class="btn btn-ghost btn-sm"><i class="bi bi-eye"></i></a>{% endif %}
+{% if user.is_platform_admin or i.uploaded_by == user %}<form method="post" action="{% url 'library:delete' i.pk %}" class="ms-auto" onsubmit="return confirm('{% trans "Удалить?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm text-danger"><i class="bi bi-trash"></i></button></form>{% endif %}</div>
+<div class="small text-muted mt-2">{{ i.uploaded_by.display_name }} · {{ i.downloads }} {% trans "загрузок" %}</div></div></div></div></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-collection"></i>{% trans "Материалов нет." %}</div></div>{% endfor %}</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

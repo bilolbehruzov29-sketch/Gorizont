@@ -1,0 +1,6 @@
+{% extends "layouts/app.html" %}{% load i18n %}{% block title %}{% trans "Избранное" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Избранные курсы" %}</h1></div></div>
+<div class="row g-4">{% for f in favorites %}{% with course=f.course %}<div class="col-sm-6 col-xl-4">{% include "courses/_course_card.html" %}</div>{% endwith %}
+{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-heart"></i>{% trans "Добавляйте курсы в избранное из каталога." %}</div></div>{% endfor %}</div>
+{% endblock %}

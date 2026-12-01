@@ -1,0 +1,24 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}AI Video Tutor{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">AI Video Tutor</span><h1>{% trans "Учитесь по лучшим видео мира — на русском" %}</h1><p>{% trans "Поиск образовательных видео YouTube, русские субтитры с AI-переводом и озвучка." %}</p></div></div>
+<form class="ev-card ev-card-body mb-4" method="get"><div class="row g-2">
+  <div class="col-md-7"><div class="input-group input-group-lg"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" name="q" value="{{ q }}" placeholder="Photosynthesis, Python Django, Newton's Laws…" required></div></div>
+  <div class="col-md-3"><select class="form-select form-select-lg" name="lang"><option value="ru" {% if lang == 'ru' %}selected{% endif %}>{% trans "Видео на русском" %}</option><option value="en" {% if lang == 'en' %}selected{% endif %}>{% trans "Видео на английском" %}</option><option value="tg" {% if lang == 'tg' %}selected{% endif %}>{% trans "Видео на таджикском" %}</option></select></div>
+  <div class="col-md-2"><button class="btn btn-gradient btn-lg w-100">{% trans "Найти" %}</button></div></div>
+  {% if recent_searches %}<div class="d-flex gap-2 flex-wrap mt-3 small"><span class="text-muted">{% trans "Недавние" %}:</span>{% for s in recent_searches %}<a href="?q={{ s|urlencode }}" class="ev-chip">{{ s }}</a>{% endfor %}</div>{% endif %}
+</form>
+{% if error == 'not_configured' or not integrations.youtube %}<div class="ev-integration-off mb-4"><strong><i class="bi bi-plug"></i> {% trans "Поиск YouTube не подключён" %}</strong>
+<div class="small mt-1">{% trans "Администратор должен создать ключ YouTube Data API v3 в Google Cloud Console и указать YOUTUBE_API_KEY в .env. Пока можно открыть видео по ссылке:" %}</div>
+<form class="d-flex gap-2 mt-2" onsubmit="event.preventDefault();const m=this.u.value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||this.u.value.match(/^([\w-]{11})$/);if(m)location.href='/ai/video/'+m[1]+'/';"><input name="u" class="form-control form-control-sm" placeholder="https://www.youtube.com/watch?v=…"><button class="btn btn-sm btn-primary">{% trans "Открыть" %}</button></form></div>
+{% elif error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if q and results %}<h5 class="mb-3">{% trans "Результаты" %}: «{{ q }}»</h5>
+<div class="row g-4 mb-5">{% for v in results %}<div class="col-sm-6 col-lg-4 col-xxl-3"><a href="{{ v.get_absolute_url }}" class="ev-card ev-card-hover ev-video-card d-block text-reset h-100">
+  <div class="position-relative"><img src="{{ v.thumbnail_url }}" alt="" loading="lazy"><span class="ev-duration">{{ v.duration_display }}</span></div>
+  <div class="ev-card-body"><div class="fw-semibold mb-1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ v.title }}</div><div class="small text-muted">{{ v.channel_title }}</div><div class="small text-muted mt-1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ v.description }}</div></div></a></div>{% endfor %}</div>
+{% elif q and not error %}<div class="ev-card ev-empty mb-4"><i class="bi bi-camera-video-off"></i>{% trans "Ничего не найдено." %}</div>{% endif %}
+<h5 class="mb-3"><i class="bi bi-clock-history"></i> {% trans "История просмотров" %}</h5>
+<div class="row g-3">{% for h in history %}<div class="col-sm-6 col-lg-4 col-xxl-3"><a href="{{ h.video.get_absolute_url }}" class="ev-card ev-card-hover d-flex gap-2 p-2 text-reset">{% if h.video.thumbnail_url %}<img src="{{ h.video.thumbnail_url }}" width="110" class="rounded" style="aspect-ratio:16/9;object-fit:cover" alt="">{% endif %}
+<div class="min-w-0 small"><div class="fw-semibold text-truncate">{{ h.video.title }}</div><div class="text-muted">{{ h.last_watched_at|timesince }}</div>{% if h.video.duration_seconds %}<div class="ev-progress mt-1" style="height:4px"><span style="width:{% widthratio h.last_position h.video.duration_seconds 100 %}%"></span></div>{% endif %}</div></a></div>
+{% empty %}<div class="col-12 text-muted small">{% trans "Вы ещё не смотрели видео." %}</div>{% endfor %}</div>
+{% endblock %}

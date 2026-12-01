@@ -1,0 +1,25 @@
+{% load i18n eduverse %}
+<article class="ev-card ev-card-hover ev-course-card position-relative">
+  <a href="{{ course.get_absolute_url }}" class="ev-course-cover">
+    {% if course.cover %}<img src="{{ course.cover.url }}" alt="">{% else %}<i class="bi {{ course.category.icon }} ev-cover-icon"></i>{% endif %}
+    <span class="ev-cover-cat">{{ course.category.name }}</span>
+    <span class="ev-cover-meta"><i class="bi bi-play-fill"></i>{% if course.n_lessons is not None %}{{ course.n_lessons }}{% else %}{{ course.lessons_count }}{% endif %} {% trans "уроков" %} · {{ course.duration_weeks }} {% trans "нед." %}</span>
+  </a>
+  {% if fav_ids is not None and user.is_authenticated %}
+  <form method="post" action="{% url 'courses:favorite' course.slug %}" class="position-absolute" style="top:8px;right:8px;z-index:2">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="ev-icon-btn" style="width:34px;height:34px;background:rgba(0,0,0,.45);color:#fff" aria-label="{% trans 'В избранное' %}"><i class="bi {% if course.pk in fav_ids %}bi-heart-fill text-danger{% else %}bi-heart{% endif %}"></i></button>
+  </form>{% endif %}
+  <div class="ev-card-body">
+    <div class="d-flex align-items-center justify-content-between small mb-2 gap-2"><span class="text-primary">{{ course.get_level_display }}</span>{% status_badge course.status course.get_status_display %}</div>
+    <a href="{{ course.get_absolute_url }}" class="text-reset"><h3 class="text-truncate" title="{{ course.title }}">{{ course.title }}</h3></a>
+    <p class="text-muted small mt-2 mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ course.short_description|default:course.description }}</p>
+    <div class="mt-auto d-flex align-items-center gap-2 small text-muted">{% avatar course.teacher "sm" %}<span class="text-truncate">{{ course.teacher.display_name }}</span>
+      {% if course.n_students is not None %}<span class="ms-auto text-nowrap"><i class="bi bi-people"></i> {{ course.n_students }}/{{ course.max_students }}</span>{% endif %}</div>
+    {% if progress is not None %}
+    <div class="d-flex justify-content-between small text-muted mt-3 mb-1"><span>{% trans "Прогресс" %}</span><span class="text-primary fw-medium">{{ progress }}%</span></div>
+    <div class="ev-progress"><span style="width:{{ progress }}%"></span></div>
+    <a href="{{ cta_url|default:course.get_absolute_url }}" class="btn btn-ghost w-100 mt-3">{% trans "Продолжить обучение" %} <i class="bi bi-arrow-right"></i></a>
+    {% endif %}
+  </div>
+</article>

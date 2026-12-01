@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Объявления" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Объявления школы" %}</h1></div></div>
+<div class="row g-4">{% if form %}<div class="col-lg-5 order-lg-2"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<h5>{% trans "Новое объявление" %}</h5>{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Отправить" %}</button></form></div>{% endif %}
+<div class="{% if form %}col-lg-7{% else %}col-12{% endif %}"><div class="ev-card"><ul class="ev-list">{% for a in items %}<li class="d-block"><div class="d-flex gap-2"><span class="ev-list-title">{{ a.title }}</span>{% if a.school_class %}<span class="ev-chip">{{ a.school_class }}</span>{% endif %}<span class="ms-auto small text-muted">{{ a.created_at|date:"d.m.Y H:i" }}</span></div><div class="small mt-1">{{ a.body|linebreaksbr }}</div></li>
+{% empty %}<li class="ev-empty d-block"><i class="bi bi-megaphone"></i>{% trans "Объявлений пока нет" %}</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

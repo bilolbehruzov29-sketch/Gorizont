@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Сертификаты" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Сертификаты" %}</h1><p>{% trans "Выдаются после завершения курса. У каждого — уникальный номер для проверки." %}</p></div></div>
+<div class="row g-3">{% for c in certificates %}<div class="col-md-6 col-xl-4"><a href="{{ c.get_absolute_url }}" class="ev-card ev-card-hover ev-card-body d-flex gap-3 text-reset"><div class="ev-badge-icon" style="background:var(--ev-gradient);margin:0"><i class="bi bi-award"></i></div>
+<div class="min-w-0"><div class="fw-semibold">{{ c.course.title }}</div><div class="small text-muted">{{ c.student.display_name }} · {{ c.issued_at|date:"d.m.Y" }}</div><div class="small text-muted text-truncate">№ {{ c.serial }}</div></div></a></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-award"></i>{% trans "Сертификатов пока нет. Завершите курс, чтобы получить первый!" %}</div></div>{% endfor %}</div>
+{% endblock %}

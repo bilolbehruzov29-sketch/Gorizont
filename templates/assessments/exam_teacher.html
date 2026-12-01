@@ -1,0 +1,11 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{{ exam.course.title }}</span><h1>{{ exam.title }}</h1><p>{{ exam.questions.count }} {% trans "вопросов" %} · {{ attempts|length }} {% trans "попыток" %}</p></div>
+<div class="d-flex gap-2"><a href="{% url 'assessments:exam_questions' exam.pk %}" class="btn btn-ghost">{% trans "Вопросы" %}</a><a href="{% url 'assessments:exam_edit' exam.pk %}" class="btn btn-ghost">{% trans "Настройки" %}</a></div></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Ученик" %}</th><th>{% trans "Начало" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Результат" %}</th><th></th></tr></thead><tbody>
+{% for a in attempts %}<tr><td>{{ a.student.display_name }}</td><td class="small">{{ a.started_at|date:"d.m.Y H:i" }}</td><td>{% status_badge a.status a.get_status_display %}</td>
+<td>{% if a.status == 'graded' %}{{ a.percent }}% {% if a.passed %}<i class="bi bi-check-circle text-success"></i>{% endif %}{% else %}—{% endif %}</td>
+<td class="text-end">{% if a.status == 'submitted' %}<a href="{% url 'assessments:attempt_review' a.pk %}" class="btn btn-primary btn-sm">{% trans "Проверить" %}</a>{% elif a.status == 'graded' %}<a href="{% url 'assessments:attempt_result' a.pk %}" class="btn btn-ghost btn-sm">{% trans "Разбор" %}</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">{% trans "Попыток пока нет." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

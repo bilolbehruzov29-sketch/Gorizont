@@ -1,0 +1,2 @@
+DejaVu fonts — free license (Bitstream Vera derivative). https://dejavu-fonts.github.io/License.html
+Used only to render Cyrillic text in generated demo PDFs.

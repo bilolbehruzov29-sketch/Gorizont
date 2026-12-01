@@ -1,0 +1,129 @@
+# Горизонт — production на одном VPS (рассчитано на OVH VPS-1: 2 vCore, 4 ГБ RAM, 40 ГБ NVMe).
+# Установка: sudo bash deploy/install.sh   ·   Обновление: sudo bash deploy/update.sh
+#
+# Бюджет памяти (лимиты, а не постоянное потребление):
+#   db 1 ГБ · web 768 МБ · worker 640 МБ · redis 256 МБ · caddy 160 МБ · turn 256 МБ  ≈ 3.1 ГБ
+#   ~0.9 ГБ остаётся системе и кэшу диска; install.sh добавляет 2 ГБ swap как запас.
+name: gorizont
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+x-app: &app
+  build: .
+  image: gorizont-app:latest
+  restart: unless-stopped
+  logging: *logging
+  env_file: .env
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    DATABASE_URL: postgres://gorizont:${POSTGRES_PASSWORD}@db:5432/gorizont
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/1
+    CELERY_RESULT_BACKEND: redis://redis:6379/2
+  volumes: [media:/app/media]
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_DB: gorizont
+      POSTGRES_USER: gorizont
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    command: >-
+      postgres -c shared_buffers=256MB -c effective_cache_size=768MB -c work_mem=8MB
+      -c maintenance_work_mem=64MB -c max_connections=40 -c wal_buffers=8MB
+    shm_size: 256mb
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U gorizont -d gorizont"], interval: 10s, retries: 30}
+    deploy: {resources: {limits: {memory: 1g}}}
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    logging: *logging
+    # Брокер задач и WebSocket-каналы: данные не вытесняются (noeviction), снимок раз в 5 минут
+    command: redis-server --maxmemory 192mb --maxmemory-policy noeviction --save 300 10 --appendonly no
+    volumes: [redisdata:/data]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 10s, retries: 30}
+    deploy: {resources: {limits: {memory: 256m}}}
+
+  web:
+    <<: *app
+    # Одна асинхронная ASGI-копия (HTTP + WebSocket). Миграции применяются при каждом старте.
+    command: sh -c "python manage.py migrate --noinput && exec daphne --proxy-headers -b 0.0.0.0 -p 8000 config.asgi:application"
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+    deploy: {resources: {limits: {memory: 768m, cpus: "1.5"}}}
+
+  worker:
+    <<: *app
+    # 2 процесса для фоновых задач (перевод субтитров, напоминания) + планировщик
+    command: celery -A config worker -B -l info --concurrency=2 --max-tasks-per-child=50 --max-memory-per-child=250000
+    deploy: {resources: {limits: {memory: 640m, cpus: "1.0"}}}
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    logging: *logging
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    deploy: {resources: {limits: {memory: 160m}}}
+
+  turn:
+    image: coturn/coturn:4.6.3
+    restart: unless-stopped
+    logging: *logging
+    network_mode: host
+    # Временные пароли (use-auth-secret): постоянный секрет не попадает в браузер.
+    command:
+      - -n
+      - --listening-port=3478
+      - --fingerprint
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET}
+      - --realm=${DOMAIN}
+      - --min-port=49160
+      - --max-port=49200
+      - --external-ip=${PUBLIC_IP}
+      - --total-quota=60
+      - --user-quota=8
+      - --max-bps=1500000
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      - --log-file=stdout
+      - --simple-log
+      - --denied-peer-ip=0.0.0.0-0.255.255.255
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=127.0.0.0-127.255.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+    deploy: {resources: {limits: {memory: 256m}}}
+
+volumes:
+  pgdata:
+  redisdata:
+  media:
+  caddy_data:
+  caddy_config:

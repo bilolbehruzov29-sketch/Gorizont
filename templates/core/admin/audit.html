@@ -1,0 +1,11 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Журнал действий" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Журнал действий" %}</h1><p>{% trans "Важные действия пользователей и администраторов." %}</p></div></div>
+<form class="ev-card ev-card-body mb-3" method="get"><div class="row g-2"><div class="col-md-5"><input class="form-control" list="actions" name="action" value="{{ action }}" placeholder="{% trans 'Действие, например user.block' %}"><datalist id="actions">{% for a in actions %}<option value="{{ a }}">{% endfor %}</datalist></div>
+<div class="col-md-5"><input class="form-control" name="actor" value="{{ actor }}" placeholder="{% trans 'Пользователь' %}"></div><div class="col-md-2"><button class="btn btn-primary w-100">{% trans "Фильтр" %}</button></div></div></form>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Время" %}</th><th>{% trans "Пользователь" %}</th><th>{% trans "Действие" %}</th><th>{% trans "Описание" %}</th><th>IP</th></tr></thead><tbody>
+{% for l in page %}<tr><td class="small text-nowrap">{{ l.created_at|date:"d.m.Y H:i:s" }}</td><td class="small">{{ l.actor.display_name|default:"—" }}</td><td><span class="ev-chip">{{ l.action }}</span></td><td class="small">{{ l.description }}</td><td class="small text-muted">{{ l.ip_address|default:"" }}</td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% include "partials/pagination.html" %}
+{% endblock %}

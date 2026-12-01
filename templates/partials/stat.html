@@ -1,0 +1,5 @@
+{% if url %}<a href="{{ url }}" class="ev-card ev-card-hover ev-stat text-reset h-100">{% else %}<div class="ev-card ev-stat h-100">{% endif %}
+  <div class="ev-stat-top"><span class="ev-stat-label">{{ label }}</span><span class="ev-stat-icon tone-{{ tone|default:'violet' }}"><i class="bi {{ icon }}"></i></span></div>
+  <div class="ev-stat-value">{{ value }}</div>
+  {% if note %}<div class="ev-stat-note">{% if up %}<span class="up">↗</span>{% endif %}{{ note }}</div>{% endif %}
+{% if url %}</a>{% else %}</div>{% endif %}

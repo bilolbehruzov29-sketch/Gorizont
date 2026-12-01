@@ -1,0 +1,8 @@
+{% extends "courses/manage/_layout.html" %}{% load i18n %}
+{% block manage %}
+<div class="row g-4"><div class="col-lg-7"><div class="ev-card"><ul class="ev-list">
+{% for s in slots %}<li><i class="bi bi-calendar-week text-primary"></i><div class="flex-fill">{{ s.get_weekday_display }} · {{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }} <span class="small text-muted">{{ s.location }}</span>{% if s.group %} <span class="ev-chip">{{ s.group.name }}</span>{% endif %}</div>
+<form method="post">{% csrf_token %}<button name="delete" value="{{ s.pk }}" class="btn btn-ghost btn-sm text-danger"><i class="bi bi-trash"></i></button></form></li>
+{% empty %}<li class="ev-empty d-block">{% trans "Регулярное расписание не задано." %}</li>{% endfor %}</ul></div></div>
+<div class="col-lg-5"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<h5>{% trans "Добавить занятие в неделю" %}</h5>{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Добавить" %}</button></form></div></div>
+{% endblock %}

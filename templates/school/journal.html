@@ -1,0 +1,17 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Журнал оценок" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Журнал оценок" %}</h1><p>{% trans "Оценки выставляются по 5-балльной шкале и сразу видны ученику." %}</p></div></div>
+{% include "school/_pair_picker.html" %}
+{% if pair %}
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Ученик" %}</th><th>{% trans "Последние оценки" %}</th><th>{% trans "Ср." %}</th><th>{% trans "Новая оценка" %}</th></tr></thead><tbody>
+{% for st, gs, avg in rows %}<tr><td class="text-nowrap">{% avatar st "sm" %} {{ st.display_name }}</td><td class="text-nowrap">{% for g in gs %}<span class="ev-grade {{ g.cls }}" title="{{ g.date|date:'d.m' }} {{ g.get_kind_display }}">{{ g.value.normalize }}</span> {% empty %}<span class="text-muted">—</span>{% endfor %}</td>
+<td>{% if avg %}<strong>{{ avg }}</strong>{% else %}—{% endif %}</td>
+<td><form method="post" class="d-flex gap-1">{% csrf_token %}<input type="hidden" name="pair" value="{{ pair.school_class_id }}:{{ pair.subject_id }}"><input type="hidden" name="student" value="{{ st.pk }}">
+<select name="value" class="form-select form-select-sm" style="width:70px">{% for v in "54321" %}<option>{{ v }}</option>{% endfor %}</select>
+<select name="kind" class="form-select form-select-sm" style="width:130px">{% for k, l in kinds %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select>
+<input type="date" name="date" value="{{ today|date:'Y-m-d' }}" class="form-control form-control-sm" style="width:140px"><input name="comment" class="form-control form-control-sm" placeholder="{% trans 'Комментарий' %}" style="width:160px">
+<button class="btn btn-primary btn-sm" aria-label="{% trans 'Поставить оценку' %}"><i class="bi bi-check-lg"></i></button></form></td></tr>
+{% empty %}<tr><td colspan="4" class="ev-empty">{% trans "В классе нет учеников с подтверждённым профилем." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Цифровая библиотека" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">LEARNING</span><h1>{% trans "Цифровая библиотека" %}</h1><p>{% trans "Книги по программированию, науке, языкам и не только — только легально доступные материалы." %}</p></div>
+  {% if can_manage %}<a href="{% url 'library:book_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Добавить книгу" %}</a>{% endif %}</div>
+{% if reading %}<div class="ev-section-title"><h2>{% trans "Продолжить чтение" %}</h2></div>
+<div class="row g-3 mb-4">{% for p in reading %}<div class="col-md-6 col-xl-3"><a href="{% url 'reader:read' 'book' p.book_id %}" class="ev-card ev-card-hover ev-card-body d-flex gap-3 text-reset"><i class="bi bi-book text-primary fs-3"></i><div class="flex-fill min-w-0"><div class="fw-medium text-truncate">{{ p.book.title }}</div><div class="small text-muted">{% trans "стр." %} {{ p.last_page }} / {{ p.total_pages }}</div><div class="ev-progress mt-1"><span style="width:{{ p.percent }}%"></span></div></div></a></div>{% endfor %}</div>{% endif %}
+<form class="ev-card ev-card-body mb-3 d-flex flex-wrap gap-2" method="get"><input class="form-control" style="max-width:320px" name="q" value="{{ q }}" placeholder="{% trans 'Название, автор' %}">
+  <select name="lang" class="form-select" style="max-width:160px"><option value="">{% trans "Любой язык" %}</option><option value="ru" {% if lang == 'ru' %}selected{% endif %}>Русский</option><option value="en" {% if lang == 'en' %}selected{% endif %}>English</option><option value="tg" {% if lang == 'tg' %}selected{% endif %}>Тоҷикӣ</option></select>
+  <label class="d-flex align-items-center gap-2 small"><input type="checkbox" class="form-check-input" name="fav" value="1" {% if fav %}checked{% endif %}>{% trans "Только избранное" %}</label>
+  {% if cat %}<input type="hidden" name="category" value="{{ cat }}">{% endif %}<button class="btn btn-primary">{% trans "Найти" %}</button></form>
+<div class="d-flex gap-2 flex-wrap mb-4"><a href="?" class="ev-chip {% if not cat %}ev-chip-primary{% endif %}">{% trans "Все" %}</a>{% for c in categories %}<a href="?category={{ c.slug }}" class="ev-chip {% if cat == c.slug %}ev-chip-primary{% endif %}"><i class="bi {{ c.icon }}"></i>{{ c.name }} <span class="opacity-75">{{ c.n }}</span></a>{% endfor %}</div>
+<div class="row g-4">{% for b in page %}<div class="col-6 col-md-4 col-xl-3 col-xxl-2"><a href="{{ b.get_absolute_url }}" class="d-block text-reset">
+  <div class="ev-book-cover">{% if b.cover %}<img src="{{ b.cover.url }}" alt="">{% else %}<i class="bi {{ b.category.icon }}"></i><span class="t">{{ b.title }}</span>{% endif %}</div>
+  <div class="small fw-medium mt-2 text-truncate">{{ b.title }}{% if b.pk in favs %} <i class="bi bi-heart-fill text-danger"></i>{% endif %}</div><div class="small text-muted text-truncate">{{ b.author }}</div>
+  {% with p=progress|get_item:b.pk %}{% if p %}<div class="ev-progress mt-1" style="height:4px"><span style="width:{{ p.percent }}%"></span></div>{% endif %}{% endwith %}</a></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-book"></i>{% trans "Книги не найдены." %}</div></div>{% endfor %}</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

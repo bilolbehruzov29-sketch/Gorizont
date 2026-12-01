@@ -1,0 +1,28 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Расписание" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Расписание и календарь" %}</h1><p>{% trans "Онлайн-уроки, регулярные занятия, сроки заданий и экзамены." %}</p></div>
+{% if user.is_teacher or user.is_platform_admin %}<a href="{% url 'live:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Запланировать урок" %}</a>{% endif %}</div>
+<div class="ev-card ev-card-body mb-3 d-flex flex-wrap gap-3 align-items-center">
+  <select id="f-course" class="form-select" style="max-width:280px"><option value="">{% trans "Все курсы" %}</option>{% for c in courses %}<option value="{{ c.pk }}">{{ c.title }}</option>{% endfor %}</select>
+  {% if teachers %}<select id="f-teacher" class="form-select" style="max-width:240px"><option value="">{% trans "Все учителя" %}</option>{% for t in teachers %}<option value="{{ t.pk }}">{{ t.display_name }}</option>{% endfor %}</select>{% endif %}
+  <div class="d-flex gap-3 small ms-auto flex-wrap">
+    <span><i class="bi bi-square-fill" style="color:{{ colors.live }}"></i> {% trans "Онлайн-урок" %}</span><span><i class="bi bi-square-fill" style="color:{{ colors.slot }}"></i> {% trans "Регулярное занятие" %}</span>
+    <span><i class="bi bi-square-fill" style="color:{{ colors.assignment }}"></i> {% trans "Срок задания" %}</span><span><i class="bi bi-square-fill" style="color:{{ colors.exam }}"></i> {% trans "Экзамен" %}</span></div>
+</div>
+<div class="ev-card ev-card-body"><div id="calendar"></div></div>
+{% endblock %}
+{% block extra_js %}{% include "schedule/_fullcalendar.html" %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = () => { const p = new URLSearchParams(); const c = document.getElementById('f-course').value, t = document.getElementById('f-teacher')?.value; if (c) p.set('course', c); if (t) p.set('teacher', t); return p.toString(); };
+  const cal = new FullCalendar.Calendar(document.getElementById('calendar'), {
+    initialView: window.innerWidth < 768 ? 'listWeek' : 'timeGridWeek', locale: document.documentElement.lang, firstDay: 1, nowIndicator: true, height: 'auto',
+    slotMinTime: '07:00:00', slotMaxTime: '23:00:00',
+    headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,listWeek' },
+    events: (info, ok, fail) => fetch(`{% url 'schedule:events' %}?start=${encodeURIComponent(info.startStr)}&end=${encodeURIComponent(info.endStr)}&${params()}`).then((r) => r.json()).then(ok).catch(fail),
+  });
+  cal.render();
+  document.querySelectorAll('#f-course,#f-teacher').forEach((s) => s.addEventListener('change', () => cal.refetchEvents()));
+});
+</script>{% endblock %}

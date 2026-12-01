@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Мои оценки" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Мои оценки" %}</h1></div></div>
+{% for course, items, pct in summary %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{{ course.title }}</h3><span class="ms-auto ev-status {% if pct >= 80 %}st-approved{% elif pct >= 50 %}st-pending{% else %}st-rejected{% endif %}">{% trans "Итого" %} {{ pct }}%</span></div>
+<ul class="ev-list">{% for g in items %}<li><span class="ev-chip">{{ g.get_source_display }}</span><div class="flex-fill min-w-0"><div class="ev-list-title">{{ g.title }}</div>{% if g.comment %}<div class="small text-muted">{{ g.comment|truncatechars:140 }}</div>{% endif %}</div><span class="small text-muted">{{ g.created_at|date:"d.m.Y" }}</span><strong>{{ g.score|floatformat:"-1" }}/{{ g.max_score|floatformat:"-1" }}</strong></li>{% endfor %}</ul></div>
+{% empty %}<div class="ev-card ev-empty"><i class="bi bi-bar-chart"></i>{% trans "Оценок пока нет." %}</div>{% endfor %}
+{% endblock %}

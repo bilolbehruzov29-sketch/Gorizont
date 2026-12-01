@@ -1,0 +1,15 @@
+{% extends "layouts/auth.html" %}{% load i18n %}
+{% block title %}{% trans "Вход" %}{% endblock %}
+{% block auth_content %}
+<h1>{% trans "С возвращением." %}</h1>
+<p class="text-muted mb-4 small">{% trans "Ваш путь в обучении начинается с любопытства." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% include "partials/form_fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn btn-gradient w-100">{% trans "Войти" %} <i class="bi bi-arrow-right"></i></button>
+</form>
+<div class="d-flex justify-content-between mt-3 small">
+  <a href="{% url 'accounts:password_reset' %}">{% trans "Забыли пароль?" %}</a>
+  {% if platform.allow_self_registration %}<a href="{% url 'accounts:register' %}">{% trans "Создать аккаунт" %}</a>{% endif %}
+</div>
+{% endblock %}

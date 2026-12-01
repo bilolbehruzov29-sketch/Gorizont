@@ -1,0 +1,17 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="ev-card ev-card-body mb-4 text-center p-5"><span class="ev-eyebrow">{{ exam.course.title }}</span><h1 class="h2">{{ exam.title }}</h1>
+{% if exam.description %}<p class="text-muted">{{ exam.description|linebreaksbr }}</p>{% endif %}
+<div class="d-flex justify-content-center gap-4 my-4"><div><div class="ev-stat-value">{{ exam.questions.count }}</div><div class="ev-stat-label">{% trans "вопросов" %}</div></div><div><div class="ev-stat-value">{% if exam.time_limit_minutes %}{{ exam.time_limit_minutes }}{% else %}∞{% endif %}</div><div class="ev-stat-label">{% trans "минут" %}</div></div><div><div class="ev-stat-value">{{ exam.pass_percent }}%</div><div class="ev-stat-label">{% trans "проходной" %}</div></div><div><div class="ev-stat-value">{{ left }}</div><div class="ev-stat-label">{% trans "попыток осталось" %}</div></div></div>
+{% if active %}<a href="{% url 'assessments:attempt_take' active.pk %}" class="btn btn-gradient btn-lg">{% trans "Продолжить попытку" %}</a>
+{% elif not exam.is_open %}<div class="alert alert-secondary">{% trans "Тест сейчас недоступен." %}{% if exam.available_from > now %} {% trans "Откроется" %} {{ exam.available_from|date:"d.m.Y H:i" }}{% endif %}</div>
+{% elif left > 0 %}<form method="post" action="{% url 'assessments:exam_start' exam.pk %}">{% csrf_token %}<button class="btn btn-gradient btn-lg" onclick="return confirm('{% trans "Начать тест? Таймер запустится сразу." %}')"><i class="bi bi-play-fill"></i> {% trans "Начать тест" %}</button></form>
+{% else %}<div class="alert alert-secondary mb-0">{% trans "Попытки закончились." %}</div>{% endif %}</div>
+{% if attempts %}<div class="ev-card"><div class="ev-card-header"><h3>{% trans "История попыток" %}</h3></div><ul class="ev-list">{% for a in attempts %}
+<li><span class="small text-muted">#{{ forloop.revcounter }}</span><div class="flex-fill small">{{ a.started_at|date:"d.m.Y H:i" }}{% if a.auto_submitted %} · {% trans "авто-отправка" %}{% endif %}</div>
+{% if a.status == 'graded' %}<strong>{{ a.score|floatformat:"-1" }}/{{ a.max_score|floatformat:"-1" }} ({{ a.percent }}%)</strong>{% else %}{% status_badge a.status a.get_status_display %}{% endif %}
+{% if a.status != 'in_progress' %}<a href="{% url 'assessments:attempt_result' a.pk %}" class="btn btn-ghost btn-sm">{% trans "Разбор" %}</a>{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+</div></div>
+{% endblock %}

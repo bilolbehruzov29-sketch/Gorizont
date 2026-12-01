@@ -1,0 +1,6 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Книга" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% if book %}{{ book.title }}{% else %}{% trans "Новая книга" %}{% endif %}</h1><p>{% trans "Загружайте только книги в общественном достоянии, под открытой лицензией, собственные материалы или с разрешения правообладателя." %}</p></div></div>
+<form method="post" enctype="multipart/form-data" class="ev-card ev-card-body" style="max-width:860px">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Сохранить" %}</button></form>
+{% endblock %}

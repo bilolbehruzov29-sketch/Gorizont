@@ -1,0 +1,45 @@
+"""Declarative configuration of the SCHOOL administration screens (generic CRUD)."""
+from django.utils.translation import gettext_lazy as _
+
+from . import models as m
+
+CRUD = {
+    "schools": {"model": m.School, "title": _("Школы"), "icon": "bi-buildings",
+                "fields": ["name", "short_name", "city", "address", "language", "edonish_school_id", "website", "logo", "is_active"],
+                "columns": [("name", _("Название")), ("city", _("Город")), ("get_language_display", _("Язык")), ("is_active", _("Активна"))],
+                "search": ["name", "short_name", "city"]},
+    "classes": {"model": m.SchoolClass, "title": _("Классы"), "icon": "bi-people",
+                "fields": ["school", "grade", "letter", "academic_year", "language", "curriculum", "homeroom_teacher"],
+                "columns": [("school", _("Школа")), ("__str__", _("Класс")), ("get_language_display", _("Язык")), ("curriculum", _("Программа"))],
+                "search": ["school__name", "letter", "academic_year"]},
+    "subjects": {"model": m.SchoolSubject, "title": _("Предметы"), "icon": "bi-journals",
+                 "fields": ["school", "name", "code", "description", "icon", "color"],
+                 "columns": [("school", _("Школа")), ("name", _("Предмет")), ("code", _("Код"))], "search": ["name", "code", "school__name"]},
+    "teachers": {"model": m.SchoolTeacher, "title": _("Школьные учителя"), "icon": "bi-person-video3",
+                 "fields": ["school", "full_name", "user", "subjects", "email", "phone", "external_id"],
+                 "columns": [("full_name", _("ФИО")), ("school", _("Школа")), ("user", _("Аккаунт"))], "search": ["full_name", "email"]},
+    "load": {"model": m.ClassSubject, "title": _("Учебная нагрузка"), "icon": "bi-diagram-3",
+             "fields": ["school_class", "subject", "teacher", "hours_per_week"],
+             "columns": [("school_class", _("Класс")), ("subject", _("Предмет")), ("teacher", _("Учитель")), ("hours_per_week", _("Часов"))],
+             "search": ["subject__name", "teacher__full_name"]},
+    "students": {"model": m.SchoolStudentProfile, "title": _("Ученики школ"), "icon": "bi-mortarboard",
+                 "fields": ["user", "school", "school_class", "external_id", "confirmed_by_school"],
+                 "columns": [("user", _("Ученик")), ("school", _("Школа")), ("school_class", _("Класс")), ("confirmed_by_school", _("Подтверждено"))],
+                 "search": ["user__first_name", "user__last_name", "user__username", "school__name"]},
+    "curricula": {"model": m.Curriculum, "title": _("Учебные программы"), "icon": "bi-diagram-2",
+                  "fields": ["name", "language", "grade_from", "grade_to", "is_official", "source_url", "description"],
+                  "columns": [("name", _("Название")), ("get_language_display", _("Язык")), ("is_official", _("Официальная"))], "search": ["name"]},
+    "textbooks": {"model": m.SchoolTextbook, "title": _("Каталог учебников"), "icon": "bi-book-half",
+                  "fields": ["title", "subject_name", "subject_code", "grade", "language", "curriculum", "authors", "publisher", "year",
+                             "academic_year", "cover", "pdf", "source_name", "source_url", "license", "notes"],
+                  "columns": [("title", _("Название")), ("grade", _("Класс")), ("get_language_display", _("Язык")), ("get_verification_display", _("Проверка"))],
+                  "search": ["title", "subject_name", "authors"]},
+    "class-textbooks": {"model": m.ClassTextbook, "title": _("Учебники классов"), "icon": "bi-bookmark-check",
+                        "fields": ["school_class", "subject", "textbook", "evidence"],
+                        "columns": [("school_class", _("Класс")), ("subject", _("Предмет")), ("textbook", _("Учебник")), ("evidence", _("Основание"))],
+                        "search": ["textbook__title", "evidence"]},
+    "announcements": {"model": m.SchoolAnnouncement, "title": _("Объявления школ"), "icon": "bi-megaphone",
+                      "fields": ["school", "school_class", "title", "body"],
+                      "columns": [("school", _("Школа")), ("title", _("Заголовок")), ("created_at", _("Дата"))], "search": ["title"]},
+}
+ADMIN_NAV = [(key, cfg["title"], cfg["icon"]) for key, cfg in CRUD.items()]

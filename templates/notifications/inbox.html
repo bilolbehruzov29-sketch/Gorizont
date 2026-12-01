@@ -1,0 +1,11 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Сообщения" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Сообщения" %}</h1><p>{% trans "Личная переписка учеников и учителей." %}</p></div>
+<form class="d-flex gap-2" onsubmit="event.preventDefault();if(this.u.value)location.href='/messages/'+this.u.value+'/'"><select name="u" class="form-select" style="min-width:240px"><option value="">{% trans "Новый диалог с…" %}</option>{% for c in contacts %}<option value="{{ c.pk }}">{{ c.display_name }} ({{ c.get_role_display }})</option>{% endfor %}</select><button class="btn btn-primary"><i class="bi bi-pencil-square"></i></button></form></div>
+<div class="ev-card"><ul class="ev-list">{% for partner, last, unread in threads %}
+<li>{% avatar partner %}<div class="flex-fill min-w-0"><a href="{% url 'notifications:conversation' partner.pk %}" class="ev-list-title">{{ partner.display_name }}</a> <span class="small text-muted">{{ partner.get_role_display }}</span>
+<div class="small text-muted text-truncate">{% if last.sender == user %}{% trans "Вы" %}: {% endif %}{{ last.body }}</div></div>
+{% if unread %}<span class="badge rounded-pill text-bg-primary">{{ unread }}</span>{% endif %}<span class="small text-muted text-nowrap">{{ last.created_at|timesince }}</span></li>
+{% empty %}<li class="ev-empty d-block"><i class="bi bi-chat-square-text"></i>{% trans "Диалогов пока нет." %}</li>{% endfor %}</ul></div>
+{% endblock %}

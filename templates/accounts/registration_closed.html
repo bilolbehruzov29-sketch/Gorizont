@@ -1,0 +1,6 @@
+{% extends "layouts/auth.html" %}{% load i18n %}
+{% block auth_content %}
+<h1>{% trans "Регистрация закрыта" %}</h1>
+<p class="text-muted">{% trans "Самостоятельная регистрация отключена администратором. Обратитесь в администрацию школы." %}</p>
+<a class="btn btn-primary" href="{% url 'accounts:login' %}">{% trans "Войти" %}</a>
+{% endblock %}

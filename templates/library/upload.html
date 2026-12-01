@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Загрузка материала" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Загрузить в библиотеку" %}</h1></div></div>
+<form method="post" enctype="multipart/form-data" class="ev-card ev-card-body" style="max-width:720px">{% csrf_token %}{% include "partials/form_fields.html" %}
+<div class="form-text mb-3">{% trans "Разрешены документы, презентации, таблицы, PDF, изображения и архивы. Исполняемые файлы блокируются, содержимое проверяется по сигнатуре." %}</div>
+<button class="btn btn-primary">{% trans "Загрузить" %}</button></form>
+{% endblock %}

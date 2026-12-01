@@ -1,0 +1,83 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Обзор" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header">
+  <div><span class="text-muted small text-uppercase" style="letter-spacing:.06em">{% trans "Ваше пространство обучения" %}</span>
+    <h1 class="mt-1">{% trans "С возвращением" %}, {{ user.first_name|default:user.username }} <span style="color:#fcd34d;font-size:1.5rem">✦</span></h1>
+    <p>{% trans "Каждый шаг вперёд — шаг к вашему будущему. Сделаем сегодняшний день полезным." %}</p></div>
+  <a href="{% url 'schedule:calendar' %}" class="btn btn-ghost text-muted"><i class="bi bi-calendar3"></i> {{ today|date:"l, j E Y"|capfirst }} <i class="bi bi-chevron-right small"></i></a>
+</div>
+
+<div class="ev-hero-banner">
+  <div class="position-relative" style="max-width:520px;z-index:1">
+    <div class="ev-eyebrow"><i class="bi bi-stars"></i> {% trans "Ваш персональный помощник в учёбе" %}</div>
+    <h2>{% trans "Немного любопытства. Безграничные возможности." %}</h2>
+    <p>{% if integrations.ai %}{% trans "AI Teacher готов: задайте вопрос, разберите тему, идите дальше." %}{% else %}{% trans "AI Teacher появится, когда администратор подключит ключ OPENAI_API_KEY." %}{% endif %}</p>
+    <a href="{% url 'ai_tutor:teacher' %}" class="btn btn-primary mt-3">{% trans "Учиться с AI" %} <i class="bi bi-arrow-right"></i></a>
+  </div>
+  <div class="ev-hero-art"><span class="r1"></span><span class="r2"></span><span class="r3"></span><i class="bi bi-stars"></i><span class="d1"></span><span class="d2"></span></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">{% trans "Мои курсы" as l1 %}{% blocktrans asvar n1 with n=stats.new_courses %}+{{ n }} за месяц{% endblocktrans %}{% include "partials/stat.html" with label=l1 value=stats.courses icon="bi-journal-bookmark" tone="violet" note=n1 up=stats.new_courses url="/courses/my/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Пройдено уроков" as l2 %}{% blocktrans asvar n2 with n=stats.lessons_week %}+{{ n }} за неделю{% endblocktrans %}{% include "partials/stat.html" with label=l2 value=stats.lessons_done icon="bi-clock" tone="sky" note=n2 up=stats.lessons_week url="/history/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Курсов завершено" as l3 %}{% trans "Так держать!" as n3 %}{% include "partials/stat.html" with label=l3 value=stats.completed icon="bi-award" tone="teal" note=n3 url="/certificates/" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Средняя оценка" as l4 %}{% blocktrans asvar n4 with s=stats.streak x=stats.xp %}{{ s }} дн. подряд · {{ x }} XP{% endblocktrans %}{% if stats.avg_grade is not None %}{% with v=stats.avg_grade|stringformat:"s"|add:"%" %}{% include "partials/stat.html" with label=l4 value=v icon="bi-bar-chart" tone="amber" note=n4 url="/assessments/grades/" %}{% endwith %}{% else %}{% include "partials/stat.html" with label=l4 value="—" icon="bi-bar-chart" tone="amber" note=n4 url="/assessments/grades/" %}{% endif %}</div>
+</div>
+
+<div class="row g-4">
+  <div class="col-xl min-w-0">
+    <div class="ev-section-title"><h2>{% trans "Продолжить обучение" %}</h2><a href="{% url 'courses:my' %}">{% trans "Все" %} <i class="bi bi-arrow-right"></i></a></div>
+    <div class="row g-3">
+      {% for item in continue_items %}{% with course=item.course progress=item.progress cta_url=item.url %}<div class="col-md-6 col-xxl-4">{% include "courses/_course_card.html" %}</div>{% endwith %}
+      {% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-compass"></i>{% trans "Вы пока не записаны на курсы." %}<div class="mt-3"><a href="{% url 'courses:catalog' %}" class="btn btn-primary">{% trans "Перейти в каталог" %}</a></div></div></div>{% endfor %}
+    </div>
+    <div class="row g-3 mt-1">
+      <div class="col-md-7"><div class="ev-card ev-card-body h-100">
+        <div class="d-flex justify-content-between align-items-center"><h2 class="h6 m-0">{% trans "Учебная активность" %}</h2><span class="small text-muted">{% trans "7 дней" %}</span></div>
+        <div class="mt-2 d-flex align-items-baseline gap-2"><span class="ev-stat-value">{{ activity.total }}</span><span class="small text-muted">{% trans "уроков пройдено" %}</span></div>
+        <div style="height:150px" class="mt-2"><canvas id="ch-activity" aria-label="activity"></canvas></div>
+        <details class="mt-1"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch-activity"></div></details>
+      </div></div>
+      <div class="col-md-5"><div class="ev-card ev-card-body h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h6 m-0">{% trans "Последние достижения" %}</h2><a href="{% url 'gamification:achievements' %}" class="text-warning"><i class="bi bi-award"></i></a></div>
+        {% for ua in achievements %}<div class="d-flex align-items-center gap-3 mt-3"><span class="ev-stat-icon" style="width:42px;height:42px;background:{{ ua.achievement.color }}22;color:{{ ua.achievement.color }}"><i class="bi {{ ua.achievement.icon }}"></i></span><div><div class="small fw-medium">{{ ua.achievement.name }}</div><div class="small text-muted">{{ ua.achievement.description }}</div></div></div>
+        {% empty %}<p class="small text-muted mt-3 mb-0">{% trans "Пройдите первый урок, чтобы получить награду." %}</p>{% endfor %}
+      </div></div>
+    </div>
+    <div class="ev-card mt-3"><div class="ev-card-header"><h3><i class="bi bi-stars text-primary"></i> {% trans "Рекомендации AI Teacher" %}</h3>
+      <form method="post" action="{% url 'ai_tutor:recommendations' %}" class="ms-auto">{% csrf_token %}<button class="btn btn-soft btn-sm" {% if not integrations.ai %}disabled{% endif %}><i class="bi bi-arrow-repeat"></i> {% trans "Обновить" %}</button></form></div>
+      <div class="ev-card-body">
+        {% if not integrations.ai %}<div class="ev-integration-off small"><i class="bi bi-plug"></i> {% trans "AI не подключён: администратор должен указать OPENAI_API_KEY в .env." %}</div>
+        {% elif recommendation %}<div class="ev-prose" data-md="{{ recommendation.content }}"></div><div class="small text-muted mt-2">{{ recommendation.created_at|timesince }}</div>
+        {% else %}<p class="text-muted mb-0">{% trans "Нажмите «Обновить», чтобы AI проанализировал ваш прогресс и предложил план." %}</p>{% endif %}
+      </div></div>
+  </div>
+  <aside class="col-xl-auto" style="flex:0 0 auto;width:min(100%,300px)">
+    <div class="ev-card ev-card-body mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h6 m-0">{% trans "Ближайшие занятия" %}</h2><a href="{% url 'schedule:calendar' %}" class="ev-icon-btn" aria-label="{% trans 'Расписание' %}"><i class="bi bi-arrow-right"></i></a></div>
+      {% for lc in classes %}
+        {% ifchanged lc.scheduled_start.date %}<div class="small text-muted text-uppercase d-flex align-items-center gap-2 {% if not forloop.first %}mt-3{% endif %} mb-2">{% if lc.status == 'live' %}<span class="ev-dot-item m-0" style="background:#34d399"></span>{% endif %}{{ lc.scheduled_start|date:"l, j E" }}</div>{% endifchanged %}
+        {% if forloop.first %}<div class="rounded p-3" style="border:1px solid var(--ev-primary-line);background:rgba(139,92,246,.06)">
+          <div class="d-flex justify-content-between gap-2 mb-2"><span class="ev-chip ev-chip-primary text-truncate">{{ lc.course.title|truncatechars:22 }}</span><span class="small text-muted text-nowrap">{{ lc.scheduled_start|time:"H:i" }}</span></div>
+          <div class="fw-medium small">{{ lc.title }}</div>
+          <div class="d-flex align-items-center gap-2 small text-muted mt-2">{% avatar lc.teacher "sm" %}{{ lc.teacher.display_name }}</div>
+          {% if lc.status == 'live' %}<a href="{% url 'live:room' lc.pk %}" class="btn btn-primary w-100 mt-3"><i class="bi bi-camera-video"></i> {% trans "Присоединиться" %}</a>
+          {% else %}<a href="{{ lc.get_absolute_url }}" class="btn btn-ghost w-100 mt-3">{% trans "Подробнее" %}</a>{% endif %}</div>
+        {% else %}<a href="{{ lc.get_absolute_url }}" class="d-block text-reset mt-2"><div class="small fw-medium">{{ lc.title }}</div><div class="small text-muted">{{ lc.scheduled_start|time:"H:i" }} · {{ lc.teacher.display_name }}</div></a>{% endif %}
+      {% empty %}<p class="small text-muted mb-0">{% trans "Нет запланированных занятий" %}</p>{% endfor %}
+    </div>
+    <div class="ev-card ev-card-body mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h6 m-0">{% trans "Задания" %}</h2>{% if due %}<span class="ev-status st-pending">{{ due|length }}</span>{% endif %}</div>
+      {% for a in due %}<a href="{{ a.get_absolute_url }}" class="d-flex gap-3 py-3 text-reset {% if not forloop.last %}border-bottom{% endif %}"><span class="ev-dot-item" style="background:{% cycle '#fb923c' '#818cf8' '#38bdf8' %}"></span><span class="min-w-0"><span class="d-block small fw-medium">{{ a.title }}</span><span class="d-block small {% if a.is_overdue %}text-danger{% else %}text-muted{% endif %}">{% trans "до" %} {{ a.due_date|date:"j E, H:i" }}</span></span></a>
+      {% empty %}<p class="small text-muted mb-0 mt-2"><i class="bi bi-check2-all"></i> {% trans "Нет несданных заданий" %}</p>{% endfor %}
+    </div>
+    {% if exams %}<div class="ev-card ev-card-body mb-3"><h2 class="h6 mb-2">{% trans "Тесты" %}</h2>{% for x in exams %}<a href="{{ x.get_absolute_url }}" class="d-flex gap-2 py-2 small text-reset"><i class="bi bi-ui-checks text-primary"></i><span class="flex-fill text-truncate">{{ x.title }}</span>{% if x.available_until %}<span class="text-muted">{% trans "до" %} {{ x.available_until|date:"d.m" }}</span>{% endif %}</a>{% endfor %}</div>{% endif %}
+    {% if grades %}<div class="ev-card ev-card-body"><div class="d-flex justify-content-between mb-2"><h2 class="h6 m-0">{% trans "Последние оценки" %}</h2><a href="{% url 'assessments:grades' %}" class="small">{% trans "Все" %}</a></div>{% for g in grades %}<div class="d-flex gap-2 align-items-center py-2 small"><span class="flex-fill text-truncate">{{ g.title }}</span><span class="ev-status {% if g.percent >= 80 %}st-approved{% elif g.percent >= 50 %}st-pending{% else %}st-rejected{% endif %}">{{ g.score|floatformat:"-1" }}/{{ g.max_score|floatformat:"-1" }}</span></div>{% endfor %}</div>{% endif %}
+  </aside>
+</div>
+{{ activity|json_script:"activity-data" }}
+{% endblock %}
+{% block extra_js %}{% include "partials/chart_js.html" %}{% include "partials/markdown_js.html" %}
+<script>const a = JSON.parse(document.getElementById('activity-data').textContent);
+evChart('ch-activity', { type: 'bar', labels: a.labels, series: [{ label: '{% trans "Уроков пройдено" %}', data: a.values }] });</script>{% endblock %}

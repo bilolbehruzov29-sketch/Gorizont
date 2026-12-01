@@ -1,0 +1,48 @@
+{% load i18n eduverse %}
+<aside class="ev-sidebar" id="ev-sidebar">
+  <a href="{% url 'core:hub' %}" class="ev-brand">{% include "partials/brand.html" %}</a>
+  {% include "partials/env_switch.html" %}
+  <nav class="ev-nav">
+    {% if user.is_platform_admin %}
+    <a href="{% url 'school:admin_home' %}" class="{% active '/school/manage/home' %}"><i class="bi bi-grid"></i>{% trans "Обзор" %}</a>
+    {% for key, label, icon in school_admin_nav %}<a href="{% url 'school:admin_list' key %}" class="{% active '/school/manage/'|add:key|add:'/' %}"><i class="bi {{ icon }}"></i>{{ label }}</a>{% endfor %}
+    <details class="menyueshe" {% if 'textbooks-review' in request.path or 'integrations' in request.path or '/manage/import' in request.path %}open{% endif %}>
+      <summary><i class="bi bi-three-dots"></i>{% trans "Ещё" %}</summary>
+      <a href="{% url 'school:admin_textbooks' %}" class="{% active '/school/manage/textbooks-review' %}"><i class="bi bi-patch-check"></i>{% trans "Проверка учебников" %}</a>
+      <a href="{% url 'school:admin_integrations' %}" class="{% active '/school/manage/integrations' %}"><i class="bi bi-plug"></i>eDonish</a>
+      <a href="{% url 'school:admin_import' %}" class="{% active '/school/manage/import' %}"><i class="bi bi-upload"></i>{% trans "Импорт данных" %}</a>
+    </details>
+    {% elif user.school_teacher %}
+    <a href="{% url 'school:overview' %}" class="{% active '/school/overview' %}"><i class="bi bi-grid"></i>{% trans "Обзор" %}</a>
+    <a href="{% url 'school:homework' %}" class="{% active '/school/homework' %}"><i class="bi bi-journal-text"></i>{% trans "Задания" %}</a>
+    <a href="{% url 'school:journal' %}" class="{% active '/school/journal' %}"><i class="bi bi-journal-check"></i>{% trans "Журнал" %}</a>
+    <a href="{% url 'school:attendance_take' %}" class="{% active '/school/attendance' %}"><i class="bi bi-person-check"></i>{% trans "Посещаемость" %}</a>
+    <a href="{% url 'school:timetable' %}" class="{% active '/school/timetable' %}"><i class="bi bi-table"></i>{% trans "Расписание" %}</a>
+    <a href="{% url 'notifications:inbox' %}"><i class="bi bi-chat-dots"></i>{% trans "Сообщения" %}{% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</a>
+    <details class="menyueshe" {% if '/school/exams' in request.path or '/school/announcements' in request.path or '/school/library' in request.path or '/integrations' in request.path %}open{% endif %}>
+      <summary><i class="bi bi-three-dots"></i>{% trans "Ещё" %}</summary>
+      <a href="{% url 'school:exams' %}" class="{% active '/school/exams' %}"><i class="bi bi-clipboard-data"></i>{% trans "Контрольные" %}</a>
+      <a href="{% url 'school:announcements' %}" class="{% active '/school/announcements' %}"><i class="bi bi-megaphone"></i>{% trans "Объявления" %}</a>
+      <a href="{% url 'school:library' %}" class="{% active '/school/library' %}"><i class="bi bi-book-half"></i>{% trans "Библиотека" %}</a>
+      <a href="{% url 'school:edonish' %}" class="{% active '/settings/integrations' %}"><i class="bi bi-link-45deg"></i>eDonish</a>
+    </details>
+    {% else %}
+    <a href="{% url 'school:overview' %}" class="{% active '/school/overview' %}"><i class="bi bi-grid"></i>{% trans "Обзор" %}</a>
+    <a href="{% url 'school:homework' %}" class="{% active '/school/homework' %}"><i class="bi bi-journal-text"></i>{% trans "Задания" %}{% if school_homework_open %}<span class="badge">{{ school_homework_open }}</span>{% endif %}</a>
+    <a href="{% url 'school:grades' %}" class="{% active '/school/grades' %}"><i class="bi bi-bar-chart-line"></i>{% trans "Оценки" %}</a>
+    <a href="{% url 'school:timetable' %}" class="{% active '/school/timetable' %}"><i class="bi bi-table"></i>{% trans "Расписание" %}</a>
+    <a href="{% url 'school:library' %}" class="{% active '/school/library' '/school/textbooks' %}"><i class="bi bi-book-half"></i>{% trans "Учебники" %}</a>
+    <a href="{% url 'notifications:inbox' %}"><i class="bi bi-chat-dots"></i>{% trans "Сообщения" %}{% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</a>
+    <details class="menyueshe" {% if '/school/attendance' in request.path or '/school/subjects' in request.path or '/school/exams' in request.path or '/school/teachers' in request.path or '/school/announcements' in request.path or '/integrations' in request.path %}open{% endif %}>
+      <summary><i class="bi bi-three-dots"></i>{% trans "Ещё" %}</summary>
+      <a href="{% url 'school:attendance' %}" class="{% active '/school/attendance' %}"><i class="bi bi-person-check"></i>{% trans "Посещаемость" %}</a>
+      <a href="{% url 'school:exams' %}" class="{% active '/school/exams' %}"><i class="bi bi-clipboard-data"></i>{% trans "Контрольные" %}</a>
+      <a href="{% url 'school:subjects' %}" class="{% active '/school/subjects' %}"><i class="bi bi-journals"></i>{% trans "Предметы" %}</a>
+      <a href="{% url 'school:teachers' %}" class="{% active '/school/teachers' %}"><i class="bi bi-person-video3"></i>{% trans "Учителя" %}</a>
+      <a href="{% url 'school:announcements' %}" class="{% active '/school/announcements' %}"><i class="bi bi-megaphone"></i>{% trans "Объявления" %}</a>
+      <a href="{% url 'school:edonish' %}" class="{% active '/settings/integrations' %}"><i class="bi bi-link-45deg"></i>eDonish</a>
+    </details>
+    {% endif %}
+  </nav>
+  {% include "partials/sidebar_footer.html" %}
+</aside>

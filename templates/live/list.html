@@ -1,0 +1,15 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Онлайн-уроки" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Онлайн-уроки" %}</h1><p>{% trans "Видеоконференции с доской, чатом и демонстрацией экрана." %}</p></div>
+{% if user.is_teacher or user.is_platform_admin %}<a href="{% url 'live:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Запланировать урок" %}</a>{% endif %}</div>
+<h5 class="mb-3">{% trans "Предстоящие" %}</h5>
+<div class="row g-3 mb-5">{% for lc in upcoming %}<div class="col-md-6 col-xl-4"><div class="ev-card ev-card-hover h-100"><div class="ev-card-body d-flex flex-column h-100">
+<div class="d-flex gap-2 mb-2">{% status_badge lc.status lc.get_status_display %}{% if lc.rescheduled_from %}<span class="ev-chip">{% trans "перенесён" %}</span>{% endif %}</div>
+<a href="{{ lc.get_absolute_url }}" class="text-reset"><h5 class="mb-1">{{ lc.title }}</h5></a>
+<div class="small text-muted mb-3">{{ lc.course.title }}{% if lc.group %} · {{ lc.group.name }}{% endif %}<br><i class="bi bi-calendar-event"></i> {{ lc.scheduled_start|date:"d.m.Y H:i" }} · {{ lc.duration_minutes }} {% trans "мин" %} · {{ lc.teacher.display_name }}</div>
+<div class="mt-auto">{% if lc.status == 'live' %}<a href="{% url 'live:room' lc.pk %}" class="btn btn-gradient btn-sm"><i class="bi bi-box-arrow-in-right"></i> {% trans "Присоединиться" %}</a>{% else %}<a href="{{ lc.get_absolute_url }}" class="btn btn-soft btn-sm">{% trans "Подробнее" %}</a>{% endif %}</div>
+</div></div></div>{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-camera-video-off"></i>{% trans "Нет запланированных уроков." %}</div></div>{% endfor %}</div>
+<h5 class="mb-3">{% trans "Прошедшие" %}</h5>
+<div class="ev-card"><ul class="ev-list">{% for lc in past %}<li>{% status_badge lc.status lc.get_status_display %}<a class="flex-fill text-truncate" href="{{ lc.get_absolute_url }}">{{ lc.title }}</a><span class="small text-muted">{{ lc.course.title }} · {{ lc.scheduled_start|date:"d.m.Y" }}</span></li>{% empty %}<li class="ev-empty d-block">—</li>{% endfor %}</ul></div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}{% block title %}{% trans "Мои курсы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Курсы, которые я веду" %}</h1></div><a href="{% url 'courses:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Создать курс" %}</a></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table">
+<thead><tr><th>{% trans "Курс" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Уроков" %}</th><th>{% trans "Учеников" %}</th><th>{% trans "Заявки" %}</th><th></th></tr></thead>
+<tbody>{% for c in courses %}<tr>
+<td><a href="{{ c.get_absolute_url }}" class="fw-semibold">{{ c.title }}</a><div class="small text-muted">{{ c.category.name }}</div></td>
+<td>{% status_badge c.status c.get_status_display %}</td><td>{{ c.n_lessons }}</td><td>{{ c.n_students }}/{{ c.max_students }}</td>
+<td>{% if c.n_pending %}<a href="{% url 'courses:manage_students' c.slug %}" class="ev-status st-pending">{{ c.n_pending }}</a>{% else %}—{% endif %}</td>
+<td class="text-end text-nowrap"><a href="{% url 'courses:manage_lessons' c.slug %}" class="btn btn-ghost btn-sm">{% trans "Уроки" %}</a> <a href="{% url 'courses:edit' c.slug %}" class="btn btn-soft btn-sm">{% trans "Управление" %}</a></td>
+</tr>{% empty %}<tr><td colspan="6" class="ev-empty">{% trans "Курсов пока нет." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

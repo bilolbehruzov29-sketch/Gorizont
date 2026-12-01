@@ -1,0 +1,20 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'library:books' %}">{% trans "Цифровая библиотека" %}</a> / {{ book.category }}</nav>
+<div class="row g-4"><div class="col-md-4 col-xl-3"><div class="ev-book-cover">{% if book.cover %}<img src="{{ book.cover.url }}" alt="">{% else %}<i class="bi {{ book.category.icon }}"></i><span class="t">{{ book.title }}</span>{% endif %}</div>
+  <a href="{% url 'reader:read' 'book' book.pk %}" class="btn btn-primary w-100 mt-3"><i class="bi bi-book"></i> {% if progress %}{% trans "Продолжить" %} ({% trans "стр." %} {{ progress.last_page }}){% else %}{% trans "Читать" %}{% endif %}</a>
+  {% if progress %}<div class="ev-progress mt-2"><span style="width:{{ progress.percent }}%"></span></div><div class="small text-muted mt-1">{{ progress.percent }}%</div>{% endif %}
+  <a href="{% url 'ai_tutor:teacher' %}?book={{ book.pk }}" class="btn btn-soft w-100 mt-2"><i class="bi bi-stars"></i> {% trans "Обсудить с AI Teacher" %}</a>
+  {% if can_manage %}<a href="{% url 'library:book_edit' book.pk %}" class="btn btn-ghost w-100 mt-2">{% trans "Редактировать" %}</a>{% endif %}</div>
+<div class="col-md-8 col-xl-9">
+  <span class="ev-chip ev-chip-primary"><i class="bi {{ book.category.icon }}"></i>{{ book.category }}</span>{% if is_fav %} <span class="ev-chip"><i class="bi bi-heart-fill text-danger"></i>{% trans "В избранном" %}</span>{% endif %}
+  <h1 class="h2 mt-2">{{ book.title }}</h1><p class="text-muted">{{ book.author }}{% if book.year %} · {{ book.year }}{% endif %}{% if book.publisher %} · {{ book.publisher }}{% endif %}</p>
+  <div class="ev-prose mb-3">{{ book.description|linebreaks }}</div>
+  <div class="d-flex flex-wrap gap-4 small mb-4"><div><span class="text-muted">{% trans "Страниц" %}</span><div class="fw-medium">{{ book.pages|default:"—" }}</div></div><div><span class="text-muted">{% trans "Язык" %}</span><div class="fw-medium">{{ book.language|upper }}</div></div>
+    <div><span class="text-muted">{% trans "Лицензия" %}</span><div class="fw-medium">{{ book.get_license_display }}</div></div>{% if book.source_url %}<div><span class="text-muted">{% trans "Источник" %}</span><div><a href="{{ book.source_url }}" target="_blank" rel="noopener">{{ book.source_url|truncatechars:40 }}</a></div></div>{% endif %}</div>
+  <div class="row g-3"><div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Мои закладки" %}</h3></div><ul class="ev-list">{% for b in bookmarks %}<li><i class="bi bi-bookmark-fill text-primary"></i><span class="small">{% trans "стр." %} {{ b.page }}</span></li>{% empty %}<li class="small text-muted">—</li>{% endfor %}</ul></div></div>
+    <div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Мои заметки" %}</h3></div><ul class="ev-list">{% for n in notes %}<li class="d-block small"><b>{% trans "стр." %} {{ n.page }}</b> — {{ n.text|truncatechars:120 }}</li>{% empty %}<li class="small text-muted">—</li>{% endfor %}</ul></div></div></div>
+  {% if similar %}<h2 class="h6 mt-4">{% trans "Похожие книги" %}</h2><div class="row g-3">{% for b in similar %}<div class="col-6 col-lg-3"><a href="{{ b.get_absolute_url }}" class="small text-reset"><div class="ev-book-cover" style="aspect-ratio:4/3">{% if b.cover %}<img src="{{ b.cover.url }}" alt="">{% else %}<i class="bi {{ b.category.icon }}"></i>{% endif %}</div><div class="mt-1 text-truncate">{{ b.title }}</div></a></div>{% endfor %}</div>{% endif %}
+</div></div>
+{% endblock %}

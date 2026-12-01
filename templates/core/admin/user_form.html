@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% if target %}{{ target.display_name }}{% else %}{% trans "Новый пользователь" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow"><a href="{% url 'core:admin_users' %}">{% trans "Пользователи" %}</a></span><h1>{% if target %}{{ target.display_name }}{% else %}{% trans "Новый пользователь" %}{% endif %}</h1></div></div>
+<div class="row g-4"><div class="col-lg-8"><form method="post" class="ev-card"><div class="ev-card-body">{% csrf_token %}
+<div class="row">{% for field in form.visible_fields %}<div class="col-md-6 mb-3 {% if field.field.widget.input_type == 'checkbox' %}form-check ps-5 pt-4{% endif %}">
+{% if field.field.widget.input_type == 'checkbox' %}{{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{% trans "Аккаунт активен (снимите, чтобы заблокировать)" %}</label>{% else %}<label class="form-label">{{ field.label }}</label>{{ field }}{% endif %}
+{% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}{{ field.errors }}</div>{% endfor %}</div>
+<button class="btn btn-primary">{% trans "Сохранить" %}</button></div></form></div>
+{% if target %}<div class="col-lg-4"><div class="ev-card ev-card-body small">
+<div class="mb-2"><strong>{% trans "Зарегистрирован" %}:</strong> {{ target.date_joined|date:"d.m.Y H:i" }}</div>
+<div class="mb-2"><strong>{% trans "Последний вход" %}:</strong> {{ target.last_login|date:"d.m.Y H:i"|default:"—" }}</div>
+{% if target.is_student %}<div class="mb-2"><strong>{% trans "Курсов" %}:</strong> {{ target.enrollments.count }}</div><div><strong>XP:</strong> {{ target.student_profile.xp }}</div>{% endif %}
+{% if target.is_teacher %}<div><strong>{% trans "Ведёт курсов" %}:</strong> {{ target.taught_courses.count }}</div>{% endif %}
+</div></div>{% endif %}</div>
+{% endblock %}

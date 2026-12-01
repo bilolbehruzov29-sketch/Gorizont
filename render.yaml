@@ -1,0 +1,109 @@
+# =====================================================================
+#  Горизонт на Render — МИНИМАЛЬНЫЙ ПЛАТНЫЙ режим (полная функциональность)
+#  Цены проверены по render.com/pricing 01.12.2026 (проверьте итог в панели перед созданием):
+#    gorizont-web  0.5c-512mb ............ $7.00/мес  (+ диск 2 ГБ × $0.25 = $0.50)
+#    gorizont-db   Postgres 0.1c-256mb ... $6.00/мес  (+ хранилище 1 ГБ × $0.30 = $0.30)
+#    gorizont-kv   Key Value 256mb ....... $10.00/мес
+#    ИТОГО ≈ $23.80/мес на бесплатном плане рабочего пространства Hobby (+ трафик сверх лимита).
+#  Имена ресурсов уникальные (gorizont-*): Blueprint НЕ трогает другие сервисы (например, spacemap-mars).
+#  Секреты (OPENAI_API_KEY, YOUTUBE_API_KEY, TURN_*) вводятся в панели Render (sync: false), в Git их нет.
+# =====================================================================
+services:
+  - type: web
+    name: gorizont-web
+    runtime: python                    # версия Python — из файла .python-version (3.13)
+    plan: 0.5c-512mb
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py build_locale
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: bash render/start.sh
+    healthCheckPath: /healthz/
+    disk:                              # постоянное хранилище загруженных файлов (аватары, работы, PDF, вложения AI)
+      name: gorizont-media
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 2
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FIELD_ENCRYPTION_KEY       # шифрование токенов eDonish; не меняйте после первого подключения
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gorizont-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: gorizont-kv
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          type: keyvalue
+          name: gorizont-kv
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          type: keyvalue
+          name: gorizont-kv
+          property: connectionString
+      - key: MEDIA_ROOT
+        value: /opt/render/project/src/storage/media
+      - key: RUN_MIGRATIONS              # миграции выполняет preDeployCommand
+        value: "0"
+      - key: RUN_CELERY_IN_WEB           # Celery worker+beat в этом же инстансе: он видит постоянный диск
+        value: "1"
+      - key: CELERY_CONCURRENCY
+        value: "2"
+      - key: SECURE_SSL_REDIRECT         # HTTPS-редирект делает ProxyHttpsRedirectMiddleware (без риска петли)
+        value: "False"
+      - key: PROXY_HTTPS_REDIRECT
+        value: "True"
+      - key: SECURE_HSTS_SECONDS
+        value: "86400"
+      - key: ALLOWED_HOSTS               # *.onrender.com добавляется автоматически; свой домен впишите сюда
+        value: ""
+      - key: CSRF_TRUSTED_ORIGINS        # для своего домена: https://ваш-домен
+        value: ""
+      - key: TIME_ZONE
+        value: Asia/Dushanbe
+      - key: LOG_LEVEL
+        value: INFO
+      # ---- Интеграции: только ChatGPT (OpenAI), YouTube, eDonish ----
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.4-mini
+      - key: OPENAI_REASONING_EFFORT
+        value: low
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: EDONISH_OFFICIAL_CLIENT     # пусто, пока нет официального API eDonish
+        value: ""
+      # ---- Необязательно (выключено) ----
+      - key: STT_ENABLED
+        value: "False"
+      - key: WEBRTC_ICE_SERVERS
+        value: '[{"urls": ["stun:stun.l.google.com:19302"]}]'
+      - key: TURN_HOST                   # внешний TURN (coturn на отдельном VPS); можно оставить пустым
+        sync: false
+      - key: TURN_SECRET
+        sync: false
+
+  - type: keyvalue
+    name: gorizont-kv
+    plan: 256mb
+    region: frankfurt
+    ipAllowList: []                    # доступ только из приватной сети Render
+    maxmemoryPolicy: noeviction        # очередь задач и WebSocket-каналы не должны вытесняться
+
+databases:
+  - name: gorizont-db
+    plan: 0.1c-256mb
+    region: frankfurt
+    databaseName: gorizont
+    user: gorizont
+    postgresMajorVersion: "16"
+    diskSizeGB: 1
+    ipAllowList: []                    # только приватная сеть; для pg_dump с вашего ПК добавьте свой IP в панели

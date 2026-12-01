@@ -1,0 +1,11 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Рассылка уведомлений" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Рассылка уведомлений" %}</h1><p>{% trans "Уведомление придёт в колокольчик и в реальном времени." %}</p></div></div>
+<div class="row g-4"><div class="col-lg-6"><form method="post" class="ev-card ev-card-body">{% csrf_token %}
+<div class="mb-3"><label class="form-label">{% trans "Кому" %}</label><select name="role" class="form-select">{% for v, l in roles %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+<div class="mb-3"><label class="form-label">{% trans "Заголовок" %}</label><input name="title" class="form-control" maxlength="200" required></div>
+<div class="mb-3"><label class="form-label">{% trans "Текст" %}</label><textarea name="body" class="form-control" rows="4" maxlength="2000"></textarea></div>
+<button class="btn btn-primary"><i class="bi bi-send"></i> {% trans "Отправить" %}</button></form></div>
+<div class="col-lg-6"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "Недавние объявления" %}</h3></div><ul class="ev-list">{% for h in history %}<li><span class="flex-fill">{{ h.title }}</span><span class="small text-muted">{{ h.created_at|date:"d.m.Y H:i" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

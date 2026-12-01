@@ -1,0 +1,11 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Тесты" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Тесты и экзамены" %}</h1></div></div>
+<div class="row g-4">{% for e, atts in rows %}<div class="col-md-6 col-xl-4"><div class="ev-card ev-card-hover h-100"><div class="ev-card-body d-flex flex-column h-100">
+<span class="ev-chip ev-chip-primary mb-2 align-self-start">{{ e.course.title }}</span><h5>{{ e.title }}</h5>
+<div class="small text-muted mb-3"><i class="bi bi-stopwatch"></i> {% if e.time_limit_minutes %}{{ e.time_limit_minutes }} {% trans "мин" %}{% else %}{% trans "без ограничения" %}{% endif %} · {% trans "попыток" %}: {{ atts|length }}/{{ e.max_attempts }}{% if e.available_until %} · {% trans "до" %} {{ e.available_until|date:"d.m H:i" }}{% endif %}</div>
+{% with last=atts.0 %}{% if last %}<div class="small mb-2">{% trans "Последний результат" %}: {% if last.status == 'graded' %}<strong>{{ last.percent }}%</strong> {% if last.passed %}<span class="ev-status st-approved">{% trans "сдан" %}</span>{% else %}<span class="ev-status st-rejected">{% trans "не сдан" %}</span>{% endif %}{% else %}{% status_badge last.status last.get_status_display %}{% endif %}</div>{% endif %}{% endwith %}
+<a href="{{ e.get_absolute_url }}" class="btn btn-soft btn-sm mt-auto">{% trans "Открыть" %}</a></div></div></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-ui-checks"></i>{% trans "Доступных тестов нет." %}</div></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ platform.site_name }}{% endblock %} · {{ platform.site_name }}</title>
+  <meta name="description" content="{{ platform.tagline }}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/eduverse.css' %}" rel="stylesheet">
+  <link href="{% static 'css/motion.css' %}" rel="stylesheet">
+  <script>try{const t=localStorage.getItem('ev-theme');if(t)document.documentElement.dataset.bsTheme=t;}catch(e){}</script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" data-env="{{ env|default:'learning' }}" data-user-id="{{ user.pk|default:'' }}"{% if not media_persistent %} data-media-ephemeral="{% trans 'Тестовый режим: файлы на этом сервере временные и удалятся при перезапуске. Не загружайте единственную копию.' %}"{% endif %}>
+  {% block body %}{% endblock %}
+  <div class="ev-toast-stack" id="toast-stack"></div>
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/eduverse.js' %}"></script>
+  <script src="{% static 'js/motion.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

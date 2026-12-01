@@ -1,0 +1,28 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Школьная библиотека" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Умная школьная библиотека" %}</h1><p>{% trans "Учебники, подобранные под вашу школу, класс, язык обучения и программу. Цифровая библиотека курсов — в разделе «Обучение»." %}</p></div></div>
+{% if profile %}<div class="ev-card ev-card-body mb-4 d-flex flex-wrap gap-4 small">
+  <div><span class="text-muted">{% trans "Школа" %}</span><div class="fw-medium">{{ profile.school }}</div></div>
+  <div><span class="text-muted">{% trans "Класс" %}</span><div class="fw-medium">{{ profile.school_class.grade }}{{ profile.school_class.letter }}</div></div>
+  <div><span class="text-muted">{% trans "Учебный год" %}</span><div class="fw-medium">{{ profile.school_class.academic_year }}</div></div>
+  <div><span class="text-muted">{% trans "Язык обучения" %}</span><div class="fw-medium">{{ profile.school_class.get_language_display }}</div></div>
+  <div><span class="text-muted">{% trans "Программа" %}</span><div class="fw-medium">{{ profile.school_class.curriculum|default:"—" }}</div></div>
+  {% if missing %}<div class="text-warning align-self-center"><i class="bi bi-exclamation-triangle"></i> {% trans "Не хватает данных" %}: {{ missing|join:", " }} · <a href="{% url 'school:setup' %}">{% trans "уточнить" %}</a></div>{% endif %}
+</div>{% endif %}
+{% if matched %}<h2 class="h5 mb-3">{% trans "Мои учебники" %}</h2>
+<div class="row g-3 mb-5">{% for subj, items in matched %}<div class="col-md-6 col-xl-4"><div class="ev-card h-100"><div class="ev-card-header"><span class="ev-stat-icon" style="width:32px;height:32px;background:{{ subj.color }}22;color:{{ subj.color }}"><i class="bi {{ subj.icon }}"></i></span><h3>{{ subj }}</h3></div>
+  <ul class="ev-list">{% for t, reason, evidence in items %}<li><div class="flex-fill min-w-0"><a href="{{ t.get_absolute_url }}" class="ev-list-title d-block">{{ t.title }}</a><div class="small text-muted">{{ t.authors|default:"" }}{% if t.year %} · {{ t.year }}{% endif %}</div>
+    {% if reason == 'class' %}<span class="ev-verify verified mt-1" title="{{ evidence }}"><i class="bi bi-patch-check"></i>{% trans "подтверждён для вашего класса" %}</span>{% else %}<span class="ev-verify unverified mt-1" title="{{ evidence }}"><i class="bi bi-diagram-3"></i>{% trans "соответствует вашей программе" %}</span>{% endif %}</div>
+    {% if t.pdf %}<a href="{% url 'reader:read' 'textbook' t.pk %}" class="btn btn-soft btn-sm">{% trans "Читать" %}</a>{% endif %}</li>
+  {% empty %}<li class="small text-muted">{% trans "Проверенный учебник пока не найден. Мы не показываем учебники без подтверждённого источника." %}</li>{% endfor %}</ul></div></div>{% endfor %}</div>{% endif %}
+<div class="ev-section-title"><h2>{% trans "Каталог проверенных учебников" %}</h2></div>
+<form class="ev-card ev-card-body mb-3 d-flex flex-wrap gap-2" method="get"><input class="form-control" style="max-width:280px" name="q" value="{{ q }}" placeholder="{% trans 'Название, предмет, автор' %}">
+  <select name="grade" class="form-select" style="max-width:140px"><option value="">{% trans "Класс" %}</option>{% with grades="1 2 3 4 5 6 7 8 9 10 11" %}{% for g in grades.split %}<option value="{{ g }}" {% if grade == g %}selected{% endif %}>{{ g }}</option>{% endfor %}{% endwith %}</select>
+  <select name="lang" class="form-select" style="max-width:180px"><option value="">{% trans "Язык" %}</option>{% for v, l in languages %}<option value="{{ v }}" {% if lang == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select><button class="btn btn-primary">{% trans "Найти" %}</button></form>
+<div class="row g-3">{% for t in catalog %}<div class="col-6 col-md-4 col-xl-2"><a href="{{ t.get_absolute_url }}" class="d-block text-reset">
+  <div class="ev-book-cover">{% if t.cover %}<img src="{{ t.cover.url }}" alt="">{% else %}<i class="bi bi-book-half"></i><span class="t">{{ t.title }}</span>{% endif %}</div>
+  <div class="small fw-medium mt-2 text-truncate">{{ t.title }}</div><div class="small text-muted">{{ t.grade }} {% trans "кл." %} · {{ t.get_language_display }}{% if t.pk in favs %} · ★{% endif %}</div>
+  {% with p=progress|get_item:t.pk %}{% if p %}<div class="ev-progress mt-1" style="height:4px"><span style="width:{{ p.percent }}%"></span></div>{% endif %}{% endwith %}</a></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-book"></i>{% trans "Проверенных учебников пока нет. Администратор добавляет их только из официальных или разрешённых источников." %}</div></div>{% endfor %}</div>
+{% endblock %}

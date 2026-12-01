@@ -1,0 +1,8 @@
+{% include "schedule/_fullcalendar.html" %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('mini-cal'); if (!el || !window.FullCalendar) return;
+  new FullCalendar.Calendar(el, { initialView: 'listWeek', height: 340, locale: document.documentElement.lang, firstDay: 1,
+    headerToolbar: { left: 'prev,next', center: 'title', right: '' }, noEventsContent: '—', events: "{% url 'schedule:events' %}" }).render();
+});
+</script>

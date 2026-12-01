@@ -1,0 +1,87 @@
+{% load i18n eduverse %}
+<div class="ev-card overflow-hidden mb-4">
+  <div class="p-4 p-lg-5 text-white position-relative" style="background:{% if course.cover %}linear-gradient(90deg,rgba(11,13,31,.92),rgba(11,13,31,.55)),url('{{ course.cover.url }}') center/cover{% else %}linear-gradient(120deg,#0b0d1f,{{ course.category.color }}){% endif %}">
+    <div class="d-flex gap-2 mb-3 flex-wrap"><span class="ev-chip" style="background:rgba(255,255,255,.15);color:#fff"><i class="bi {{ course.category.icon }}"></i>{{ course.category.name }}</span>{% status_badge course.status course.get_status_display %}
+      {% if not course.is_published %}<span class="ev-chip">{% trans "Черновик" %}</span>{% endif %}</div>
+    <h1 class="display-6 fw-bold mb-2">{{ course.title }}</h1>
+    <p class="lead mb-4" style="color:#cdd1f0;max-width:760px">{{ course.short_description }}</p>
+    <div class="d-flex flex-wrap gap-4 small" style="color:#cdd1f0">
+      <a href="{% if user.is_authenticated %}{% url 'accounts:public_profile' course.teacher.username %}{% else %}#{% endif %}" class="d-flex align-items-center gap-2" style="color:inherit">{% avatar course.teacher "sm" %} {{ course.teacher.display_name }}</a>
+      <span><i class="bi bi-bar-chart"></i> {{ course.get_level_display }}</span>
+      <span><i class="bi bi-collection-play"></i> {{ course.lessons_count }} {% trans "уроков" %}</span>
+      <span><i class="bi bi-clock"></i> {{ course.duration_weeks }} {% trans "недель" %}</span>
+      <span><i class="bi bi-people"></i> {{ course.seats_taken }}/{{ course.max_students }} {% trans "мест занято" %}</span>
+      {% if course.schedule_text %}<span><i class="bi bi-calendar-week"></i> {{ course.schedule_text }}</span>{% endif %}
+      {% if course.start_date %}<span><i class="bi bi-calendar-event"></i> {{ course.start_date|date:"d.m.Y" }}{% if course.end_date %} — {{ course.end_date|date:"d.m.Y" }}{% endif %}</span>{% endif %}
+    </div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "О курсе" %}</h3></div><div class="ev-card-body ev-prose">{{ course.description|linebreaks }}
+      {% if course.requirements %}<p class="small text-muted mb-0"><i class="bi bi-info-circle"></i> {% trans "Требования" %}: {{ course.requirements }}</p>{% endif %}</div></div>
+    {% if course.outcomes_list %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Чему вы научитесь" %}</h3></div><div class="ev-card-body"><div class="row g-3">
+      {% for o in course.outcomes_list %}<div class="col-md-6 d-flex gap-2 small"><i class="bi bi-check2-circle text-success"></i>{{ o }}</div>{% endfor %}</div></div></div>{% endif %}
+    <div class="ev-card mb-4">
+      <div class="ev-card-header"><h3>{% trans "Программа курса" %}</h3><span class="ms-auto small text-muted">{{ lessons|length }} {% trans "уроков" %}</span></div>
+      <ul class="ev-list">
+        {% for lesson in lessons %}
+        <li>
+          <span class="ev-stat-icon {% if lesson.pk in completed_ids %}tone-teal{% else %}tone-indigo{% endif %}" style="width:36px;height:36px;font-size:.9rem">{% if lesson.pk in completed_ids %}<i class="bi bi-check-lg"></i>{% else %}{{ forloop.counter }}{% endif %}</span>
+          <div class="min-w-0 flex-fill">
+            {% if can_view %}<a class="ev-list-title" href="{{ lesson.get_absolute_url }}">{{ lesson.title }}</a>{% else %}<span class="ev-list-title">{{ lesson.title }}</span>{% endif %}
+            {% if not lesson.is_published %}<span class="ev-chip ms-1">{% trans "скрыт" %}</span>{% endif %}
+            <div class="small text-muted text-truncate">{{ lesson.summary }}</div>
+          </div>
+          <span class="small text-muted text-nowrap">{% if lesson.video_url %}<i class="bi bi-play-circle"></i> {% endif %}{{ lesson.duration_minutes }} {% trans "мин" %}</span>
+          {% if not can_view %}<i class="bi bi-lock text-muted"></i>{% endif %}
+        </li>
+        {% empty %}<li class="ev-empty d-block">{% trans "Уроки пока не добавлены." %}</li>{% endfor %}
+      </ul>
+    </div>
+    {% if announcements %}<div class="ev-card mb-4"><div class="ev-card-header"><h3><i class="bi bi-megaphone text-primary"></i> {% trans "Объявления" %}</h3></div>
+      <ul class="ev-list">{% for a in announcements %}<li class="d-block"><div class="ev-list-title">{{ a.title }}</div><div class="small">{{ a.body|linebreaksbr }}</div><div class="small text-muted mt-1">{{ a.author.display_name }} · {{ a.created_at|date:"d.m.Y H:i" }}{% if a.group %} · {{ a.group.name }}{% endif %}</div></li>{% endfor %}</ul></div>{% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="ev-card ev-card-body mb-4" style="position:sticky;top:84px">
+      {% if can_manage %}
+        <div class="d-grid gap-2">
+          <a href="{% url 'courses:edit' course.slug %}" class="btn btn-primary"><i class="bi bi-sliders"></i> {% trans "Управление курсом" %}</a>
+          <a href="{% url 'courses:manage_students' course.slug %}" class="btn btn-ghost"><i class="bi bi-people"></i> {% trans "Ученики" %}</a>
+          <a href="{% url 'live:create' %}?course={{ course.pk }}" class="btn btn-ghost"><i class="bi bi-camera-video"></i> {% trans "Запланировать онлайн-урок" %}</a>
+          <a href="{% url 'accounts:public_profile' course.teacher.username %}" class="btn btn-ghost"><i class="bi bi-person-badge"></i> {% trans "Профиль преподавателя" %}</a>
+        </div>
+      {% elif enrollment and enrollment.is_active %}
+        <div class="d-flex justify-content-between small mb-1"><span>{% trans "Ваш прогресс" %}</span><strong>{{ progress }}%</strong></div>
+        <div class="ev-progress mb-3"><span style="width:{{ progress }}%"></span></div>
+        {% if lessons %}<a href="{{ lessons.0.get_absolute_url }}" class="btn btn-gradient w-100 mb-2">{% trans "Продолжить обучение" %}</a>{% endif %}
+        {% if enrollment.status == 'completed' %}<a href="{% url 'gamification:certificates' %}" class="btn btn-soft w-100 mb-2"><i class="bi bi-award"></i> {% trans "Сертификат" %}</a>{% endif %}
+        <a href="{% url 'ai_tutor:teacher' %}?course={{ course.pk }}" class="btn btn-ghost w-100 mb-2"><i class="bi bi-stars"></i> {% trans "Спросить AI Teacher" %}</a>
+        {% if enrollment.status == 'approved' %}<form method="post" action="{% url 'courses:cancel' course.slug %}" onsubmit="return confirm('{% trans "Отменить запись на курс?" %}')">{% csrf_token %}<button class="btn btn-link text-danger w-100 btn-sm">{% trans "Отменить запись" %}</button></form>{% endif %}
+      {% elif enrollment and enrollment.status == 'pending' %}
+        <div class="alert alert-warning mb-2"><i class="bi bi-hourglass-split"></i> {% trans "Заявка ожидает подтверждения." %}</div>
+        <form method="post" action="{% url 'courses:cancel' course.slug %}">{% csrf_token %}<button class="btn btn-ghost w-100">{% trans "Отозвать заявку" %}</button></form>
+      {% elif user.is_authenticated and user.is_student %}
+        <div class="mb-3">{% if course.is_free %}<span class="ev-stat-value">{% trans "Бесплатно" %}</span>{% else %}<span class="ev-stat-value">{{ course.price|floatformat:"-2" }} {{ course.currency }}</span>
+          <div class="small text-muted">{% trans "Онлайн-оплата пока не подключена: после заявки администратор свяжется с вами и подтвердит оплату." %}</div>{% endif %}</div>
+        {% if course.accepts_enrollment %}
+          <form method="post" action="{% url 'courses:enroll' course.slug %}">{% csrf_token %}<button class="btn btn-gradient w-100 py-2">{% trans "Записаться на курс" %}</button></form>
+          <p class="small text-muted mt-2 mb-0">{% if requires_approval %}<i class="bi bi-shield-check"></i> {% trans "Запись подтверждает администратор или преподаватель." %}{% else %}<i class="bi bi-lightning"></i> {% trans "Мгновенная запись." %}{% endif %} {% trans "Свободных мест:" %} {{ course.seats_left }}</p>
+          {% if enrollment.status == 'rejected' %}<p class="small text-danger mt-2 mb-0">{% trans "Предыдущая заявка была отклонена." %}</p>{% endif %}
+        {% else %}
+          <div class="alert alert-secondary mb-0">{% if course.seats_left == 0 %}{% trans "Мест нет." %}{% else %}{% trans "Запись на курс сейчас закрыта." %}{% endif %}</div>
+        {% endif %}
+      {% elif not user.is_authenticated %}
+        <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-gradient w-100">{% trans "Войдите, чтобы записаться" %}</a>
+      {% else %}
+        <p class="text-muted small mb-0">{% trans "Записываться на курсы могут только ученики." %}</p>
+      {% endif %}
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'courses:favorite' course.slug %}" class="mt-2">{% csrf_token %}<button class="btn btn-ghost btn-sm w-100"><i class="bi {% if is_favorite %}bi-heart-fill text-danger{% else %}bi-heart{% endif %}"></i> {% if is_favorite %}{% trans "В избранном" %}{% else %}{% trans "В избранное" %}{% endif %}</button></form>{% endif %}
+    </div>
+    {% if slots %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Расписание" %}</h3></div><ul class="ev-list">{% for s in slots %}<li><i class="bi bi-calendar-week text-primary"></i><div class="flex-fill">{{ s.get_weekday_display }}{% if s.group %} <span class="ev-chip">{{ s.group.name }}</span>{% endif %}</div><span class="small">{{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}</span></li>{% endfor %}</ul></div>{% endif %}
+    {% if upcoming_live %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Ближайшие онлайн-уроки" %}</h3></div><ul class="ev-list">{% for lc in upcoming_live %}<li><i class="bi bi-camera-video text-primary"></i><a class="flex-fill min-w-0 text-truncate" href="{{ lc.get_absolute_url }}">{{ lc.title }}</a><span class="small text-muted">{{ lc.scheduled_start|date:"d.m H:i" }}</span></li>{% endfor %}</ul></div>{% endif %}
+    {% if participants %}<div class="ev-card"><div class="ev-card-header"><h3>{% trans "Участники" %}</h3><span class="ms-auto small text-muted">{{ participants|length }}</span></div>
+      <div class="ev-card-body d-flex flex-wrap gap-2">{% for e in participants %}<span title="{{ e.student.display_name }}">{% avatar e.student "sm" %}</span>{% endfor %}</div></div>{% endif %}
+  </div>
+</div>

@@ -1,0 +1,31 @@
+{% extends "layouts/app.html" %}{% load i18n static %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{{ back }}"><i class="bi bi-arrow-left"></i> {{ title|truncatechars:60 }}</a></nav>
+<div class="ev-reader-bar">
+  <button class="btn btn-ghost btn-sm" id="r-prev" aria-label="{% trans 'Предыдущая страница' %}"><i class="bi bi-chevron-left"></i></button>
+  <div class="d-flex align-items-center gap-1 small"><input id="r-page" type="number" min="1" value="1" class="form-control form-control-sm" style="width:72px" aria-label="{% trans 'Страница' %}"><span class="text-muted">/ <span id="r-total">…</span></span></div>
+  <button class="btn btn-ghost btn-sm" id="r-next" aria-label="{% trans 'Следующая страница' %}"><i class="bi bi-chevron-right"></i></button>
+  <button class="btn btn-ghost btn-sm" id="r-zoom-out" aria-label="−"><i class="bi bi-zoom-out"></i></button><span class="small text-muted" id="r-zoom">100%</span><button class="btn btn-ghost btn-sm" id="r-zoom-in" aria-label="+"><i class="bi bi-zoom-in"></i></button>
+  <div class="ev-progress flex-fill" style="min-width:80px;max-width:240px"><span id="r-progress" style="width:0%"></span></div>
+  <button class="btn btn-ghost btn-sm ms-auto" id="r-bookmark"><i class="bi bi-bookmark-plus"></i> {% trans "Закладка" %}</button>
+  <button class="btn btn-ghost btn-sm" id="r-fav"><i class="bi bi-heart"></i> <span>{% trans "В избранное" %}</span></button>
+</div>
+<div class="ev-reader">
+  <div class="ev-card ev-reader-side d-none d-xl-block"><div class="ev-card-header"><h3>{% trans "Оглавление" %}</h3></div><div class="ev-outline p-2" id="r-outline"><div class="small text-muted p-2">…</div></div></div>
+  <div class="ev-reader-pages" id="r-pages" tabindex="0" aria-label="{{ title }}"></div>
+  <div class="ev-card ev-reader-side">
+    <ul class="nav nav-pills p-2 gap-1"><li><button class="nav-link active btn-sm" data-bs-toggle="pill" data-bs-target="#t-search">{% trans "Поиск" %}</button></li>
+      <li><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#t-marks">{% trans "Закладки" %}</button></li>
+      <li><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#t-notes">{% trans "Заметки" %}</button></li></ul>
+    <div class="tab-content border-top">
+      <div class="tab-pane fade show active p-2" id="t-search"><form id="r-search-form" class="d-flex gap-1 mb-2"><input id="r-q" class="form-control form-control-sm" placeholder="{% trans 'Найти в книге' %}"><button class="btn btn-primary btn-sm"><i class="bi bi-search"></i></button></form><div id="r-results" class="small text-muted"></div></div>
+      <div class="tab-pane fade p-2" id="t-marks"><ul class="list-unstyled mb-0" id="r-marks"></ul></div>
+      <div class="tab-pane fade p-2" id="t-notes"><form id="r-note-form" class="mb-2"><textarea id="r-note" class="form-control form-control-sm mb-1" rows="3" maxlength="5000" placeholder="{% trans 'Заметка к текущей странице' %}"></textarea><button class="btn btn-primary btn-sm w-100">{% trans "Добавить заметку" %}</button></form><div id="r-notes"></div></div>
+    </div>
+  </div>
+</div>
+<script>window.EV_READER = { file: "{% url 'reader:file' kind doc.pk %}", base: "/reader/{{ kind }}/{{ doc.pk }}/", worker: "{% static 'vendor/pdfjs/pdf.worker.min.mjs' %}",
+  i18n: { page: "{% trans 'стр.' %}", noResults: "{% trans 'Ничего не найдено' %}", searching: "{% trans 'Поиск…' %}", noOutline: "{% trans 'В документе нет оглавления' %}", del: "{% trans 'Удалить' %}", fav: "{% trans 'В избранном' %}", addFav: "{% trans 'В избранное' %}", empty: "{% trans 'Пока пусто' %}", error: "{% trans 'Не удалось открыть PDF' %}" } };</script>
+{% endblock %}
+{% block extra_js %}<script type="module" src="{% static 'js/reader.js' %}"></script>{% endblock %}

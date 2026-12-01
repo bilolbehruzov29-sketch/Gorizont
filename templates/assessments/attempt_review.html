@@ -1,0 +1,13 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Проверка теста" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{{ attempt.exam.title }}</span><h1>{{ attempt.student.display_name }}</h1></div></div>
+<form method="post">{% csrf_token %}
+{% for a in answers %}<div class="ev-card mb-3"><div class="ev-card-body"><p class="fw-semibold">{{ forloop.counter }}. {{ a.question.text|linebreaksbr }}</p>
+{% if a.question.kind == 'text' %}<div class="p-2 rounded mb-2" style="background:var(--ev-surface-2)">{{ a.text_answer|default:"—"|linebreaksbr }}</div>{% if a.question.reference_answer %}<div class="small text-muted">{% trans "Эталон" %}: {{ a.question.reference_answer }}</div>{% endif %}
+{% else %}{% for opt in a.question.answers.all %}<div class="small">{% if opt in a.selected.all %}<i class="bi bi-record-circle"></i>{% else %}<i class="bi bi-circle text-muted"></i>{% endif %} {{ opt.text }} {% if opt.is_correct %}<i class="bi bi-check-lg text-success"></i>{% endif %}</div>{% endfor %}{% endif %}
+<div class="row g-2 mt-2"><div class="col-md-3"><label class="form-label small">{% trans "Баллы" %} (0–{{ a.question.points }})</label><input class="form-control" type="number" step="0.5" min="0" max="{{ a.question.points }}" name="points_{{ a.pk }}" value="{{ a.points_awarded|default_if_none:''|stringformat:'s' }}" {% if a.points_awarded is None %}required{% endif %}></div>
+<div class="col-md-9"><label class="form-label small">{% trans "Комментарий" %}</label><input class="form-control" name="comment_{{ a.pk }}" value="{{ a.teacher_comment }}"></div></div>
+</div></div>{% endfor %}
+<button class="btn btn-primary">{% trans "Сохранить оценку" %}</button></form>
+{% endblock %}

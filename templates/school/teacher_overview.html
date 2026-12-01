@@ -1,0 +1,15 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Школа" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL · {% trans "Учитель" %}</span><h1>{{ st.full_name }}</h1><p>{{ st.school }}{% for s in st.subjects.all %} · {{ s }}{% endfor %}</p></div>
+  <div class="d-flex gap-2 flex-wrap"><a href="{% url 'school:journal' %}" class="btn btn-primary"><i class="bi bi-journal-check"></i> {% trans "Журнал" %}</a><a href="{% url 'school:homework_create' %}" class="btn btn-ghost"><i class="bi bi-plus-lg"></i> {% trans "Задание" %}</a><a href="{% url 'school:attendance_take' %}" class="btn btn-ghost"><i class="bi bi-person-check"></i> {% trans "Посещаемость" %}</a></div></div>
+<div class="row g-4">
+  <div class="col-xl-7"><div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Мои уроки сегодня" %}</h3></div>
+    {% for e in lessons %}<div class="ev-today-row"><span class="time">{{ e.lesson_number }}. {{ e.start_time|time:"H:i" }}</span><div class="flex-fill">{{ e.subject }} · {{ e.school_class }}</div><span class="small text-muted">{{ e.room }}</span>
+      <a class="btn btn-ghost btn-sm" href="{% url 'school:attendance_take' %}?pair={{ e.school_class_id }}:{{ e.subject_id }}&lesson={{ e.lesson_number }}">{% trans "Отметить" %}</a></div>
+    {% empty %}<div class="ev-empty small">{% trans "Сегодня уроков нет" %}</div>{% endfor %}</div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Мои классы и предметы" %}</h3></div><ul class="ev-list">{% for p in pairs %}<li><span class="ev-chip ev-chip-primary">{{ p.school_class }}</span><span class="flex-fill">{{ p.subject }}</span><a class="btn btn-soft btn-sm" href="{% url 'school:journal' %}?pair={{ p.school_class_id }}:{{ p.subject_id }}">{% trans "Журнал" %}</a></li>{% empty %}<li class="ev-empty d-block">{% trans "Нагрузка не назначена — обратитесь к администратору." %}</li>{% endfor %}</ul></div></div>
+  <div class="col-xl-5"><div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Активные задания" %}</h3></div><ul class="ev-list">{% for h in homework %}<li class="d-block"><a href="{{ h.get_absolute_url }}" class="ev-list-title">{{ h.title }}</a><div class="small text-muted">{{ h.school_class }} · {{ h.subject }} · {% trans "до" %} {{ h.due_date|date:"d.m" }}</div></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div>
+    <div class="ev-card"><div class="ev-card-header"><h3>{% trans "Последние выставленные оценки" %}</h3></div><ul class="ev-list">{% for g in recent_grades %}<li>{% grade_badge g.value g.scale_max %}<span class="flex-fill small">{{ g.student.display_name }} · {{ g.subject }}</span><span class="small text-muted">{{ g.date|date:"d.m" }}</span></li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}

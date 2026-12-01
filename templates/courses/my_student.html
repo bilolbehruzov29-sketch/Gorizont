@@ -1,0 +1,19 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}{% block title %}{% trans "Мои курсы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Мои курсы" %}</h1><p>{% trans "Продолжайте с того места, где остановились." %}</p></div><a href="{% url 'courses:catalog' %}" class="btn btn-primary"><i class="bi bi-compass"></i> {% trans "Найти курс" %}</a></div>
+<div class="row g-4">
+{% for e, p in items %}
+  <div class="col-md-6 col-xl-4"><div class="ev-card ev-card-hover h-100"><div class="ev-card-body d-flex flex-column h-100">
+    <div class="d-flex gap-2 mb-2">{% status_badge e.status e.get_status_display %}{% if e.group %}<span class="ev-chip">{{ e.group.name }}</span>{% endif %}</div>
+    <a href="{{ e.course.get_absolute_url }}" class="text-reset"><h5>{{ e.course.title }}</h5></a>
+    <div class="small text-muted mb-3">{{ e.course.teacher.display_name }} · {{ e.course.category.name }}</div>
+    {% if e.is_active %}
+    <div class="mt-auto"><div class="d-flex justify-content-between small mb-1"><span>{% trans "Прогресс" %}</span><strong>{{ p }}%</strong></div><div class="ev-progress"><span style="width:{{ p }}%"></span></div>
+    <a href="{{ e.course.get_absolute_url }}" class="btn btn-soft btn-sm mt-3">{% trans "Открыть курс" %}</a></div>
+    {% endif %}
+  </div></div></div>
+{% empty %}
+  <div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-journal-plus"></i>{% trans "Вы ещё не записаны ни на один курс." %}<div class="mt-3"><a href="{% url 'courses:catalog' %}" class="btn btn-primary">{% trans "Перейти в каталог" %}</a></div></div></div>
+{% endfor %}
+</div>
+{% endblock %}

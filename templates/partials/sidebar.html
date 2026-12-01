@@ -1,0 +1,42 @@
+{% load i18n eduverse %}
+<aside class="ev-sidebar" id="ev-sidebar">
+  <a href="{% url 'core:hub' %}" class="ev-brand">{% include "partials/brand.html" %}</a>
+  {% include "partials/env_switch.html" %}
+  <nav class="ev-nav">
+    <a href="{% url 'core:dashboard' %}" class="{% active '/dashboard' %}"><i class="bi bi-grid"></i>{% trans "Обзор" %}</a>
+    <a href="{% url 'courses:my' %}" class="{% active '/courses/my' '/courses/explore' '/courses/catalog' %}"><i class="bi bi-journal-bookmark"></i>{% trans "Курсы" %}</a>
+    <a href="{% url 'assessments:assignments' %}" class="{% active '/assessments/assignments' '/assessments/exams' %}"><i class="bi bi-file-earmark-check"></i>{% trans "Задания" %}{% if pending_reviews %}<span class="badge">{{ pending_reviews }}</span>{% endif %}</a>
+    <a href="{% url 'ai_tutor:teacher' %}" class="{% active '/ai/teacher' %}"><i class="bi bi-stars"></i>AI Teacher</a>
+    <a href="{% url 'live:list' %}" class="{% active '/live' %}"><i class="bi bi-camera-video"></i>{% trans "Онлайн-уроки" %}</a>
+    <a href="{% url 'schedule:calendar' %}" class="{% active '/schedule' %}"><i class="bi bi-calendar3"></i>{% trans "Расписание" %}</a>
+    <a href="{% url 'notifications:inbox' %}" class="{% active '/messages' %}"><i class="bi bi-chat-dots"></i>{% trans "Сообщения" %}{% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</a>
+    {% with more_paths='/ai/video /library /assessments/grades /certificates /achievements /history' %}
+    <details class="menyueshe" {% for p in more_paths.split %}{% if p in request.path %}open{% endif %}{% endfor %}>
+      <summary><i class="bi bi-three-dots"></i>{% trans "Ещё" %}</summary>
+      <a href="{% url 'ai_tutor:videos' %}" class="{% active '/ai/video' %}"><i class="bi bi-play-btn"></i>Video Tutor</a>
+      <a href="{% url 'library:books' %}" class="{% if request.path == '/library/' or '/library/books' in request.path %}active{% endif %}"><i class="bi bi-book"></i>{% trans "Библиотека" %}</a>
+      <a href="{% url 'assessments:exams' %}" class="{% active '/assessments/exams' %}"><i class="bi bi-ui-checks"></i>{% trans "Тесты" %}</a>
+      <a href="{% url 'assessments:grades' %}" class="{% active '/assessments/grades' %}"><i class="bi bi-bar-chart"></i>{% if user.is_student %}{% trans "Оценки" %}{% else %}{% trans "Журнал оценок" %}{% endif %}</a>
+      <a href="{% url 'gamification:certificates' %}" class="{% active '/certificates' %}"><i class="bi bi-patch-check"></i>{% trans "Сертификаты" %}</a>
+      {% if user.is_student %}<a href="{% url 'gamification:achievements' %}" class="{% active '/achievements' %}"><i class="bi bi-award"></i>{% trans "Достижения" %}</a>{% endif %}
+      <a href="{% url 'library:list' %}" class="{% active '/library/materials' %}"><i class="bi bi-folder2"></i>{% trans "Материалы" %}</a>
+    </details>
+    {% endwith %}
+    {% if user.is_platform_admin %}
+    <details class="menyueshe" {% if '/manage/' in request.path or '/library/books/manage' in request.path %}open{% endif %}>
+      <summary><i class="bi bi-shield-lock"></i>{% trans "Администрирование" %}{% if pending_enrollments %}<span class="badge">{{ pending_enrollments }}</span>{% endif %}</summary>
+      <a href="{% url 'core:admin_users' %}" class="{% active '/manage/users' %}"><i class="bi bi-people"></i>{% trans "Пользователи" %}</a>
+      <a href="{% url 'core:admin_courses' %}" class="{% active '/manage/courses' %}"><i class="bi bi-easel"></i>{% trans "Курсы" %}</a>
+      <a href="{% url 'core:admin_enrollments' %}" class="{% active '/manage/enrollments' %}"><i class="bi bi-person-check"></i>{% trans "Заявки" %}{% if pending_enrollments %}<span class="badge">{{ pending_enrollments }}</span>{% endif %}</a>
+      <a href="{% url 'core:admin_categories' %}" class="{% active '/manage/categories' %}"><i class="bi bi-tags"></i>{% trans "Категории" %}</a>
+      <a href="{% url 'library:manage_books' %}" class="{% active '/library/books/manage' %}"><i class="bi bi-journals"></i>{% trans "Книги" %}</a>
+      <a href="{% url 'core:admin_broadcast' %}" class="{% active '/manage/broadcast' %}"><i class="bi bi-megaphone"></i>{% trans "Рассылка" %}</a>
+      <a href="{% url 'core:admin_audit' %}" class="{% active '/manage/audit' %}"><i class="bi bi-shield-check"></i>{% trans "Журнал безопасности" %}</a>
+      <a href="{% url 'core:admin_settings' %}" class="{% active '/manage/settings' %}"><i class="bi bi-sliders"></i>{% trans "Настройки платформы" %}</a>
+    </details>
+    {% elif user.is_teacher and pending_enrollments %}
+    <a href="{% url 'core:admin_enrollments' %}" class="{% active '/manage/enrollments' %}"><i class="bi bi-person-check"></i>{% trans "Заявки" %}<span class="badge">{{ pending_enrollments }}</span></a>
+    {% endif %}
+  </nav>
+  {% include "partials/sidebar_footer.html" %}
+</aside>

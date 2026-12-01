@@ -1,0 +1,6 @@
+{% extends "courses/manage/_layout.html" %}{% load i18n %}
+{% block manage %}
+<div class="row g-4"><div class="col-lg-5 order-lg-2"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<h5>{% trans "Отправить объявление" %}</h5>{% include "partials/form_fields.html" %}<button class="btn btn-primary"><i class="bi bi-send"></i> {% trans "Отправить" %}</button></form></div>
+<div class="col-lg-7"><div class="ev-card"><ul class="ev-list">{% for a in items %}<li class="d-block"><div class="ev-list-title">{{ a.title }}{% if a.group %} <span class="ev-chip">{{ a.group.name }}</span>{% endif %}</div><div class="small">{{ a.body|linebreaksbr }}</div><div class="small text-muted mt-1">{{ a.author.display_name }} · {{ a.created_at|date:"d.m.Y H:i" }}</div></li>
+{% empty %}<li class="ev-empty d-block">{% trans "Объявлений пока нет." %}</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

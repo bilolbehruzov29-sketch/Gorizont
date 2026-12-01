@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Проверка" %}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{{ s.assignment.get_absolute_url }}">{{ s.assignment.title }}</a></nav>
+<div class="row g-4"><div class="col-lg-7"><div class="ev-card"><div class="ev-card-header">{% avatar s.student %}<div><div class="fw-semibold">{{ s.student.display_name }}</div><div class="small text-muted">{{ s.submitted_at|date:"d.m.Y H:i" }}{% if s.is_late %} · <span class="text-danger">{% trans "с опозданием" %}</span>{% endif %}</div></div><span class="ms-auto">{% status_badge s.status s.get_status_display %}</span></div>
+<div class="ev-card-body">{% if s.text %}<div class="ev-prose">{{ s.text|linebreaks }}</div>{% else %}<p class="text-muted">{% trans "Без текста" %}</p>{% endif %}
+{% if s.file %}<a href="{% url 'assessments:submission_file' s.pk %}" class="btn btn-soft"><i class="bi bi-download"></i> {{ s.file.name|cut:"private/submissions/"|truncatechars:60 }}</a>{% endif %}</div></div></div>
+<div class="col-lg-5"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<h5>{% trans "Оценка" %} <span class="text-muted small">/ {{ s.assignment.max_score }}</span></h5>
+{% include "partials/form_fields.html" %}
+<div class="d-flex gap-2"><button class="btn btn-primary" onclick="this.form.querySelector('[name=action]').value='grade'">{% trans "Выставить оценку" %}</button>
+<button class="btn btn-ghost" onclick="this.form.querySelector('[name=action]').value='return'">{% trans "Вернуть на доработку" %}</button></div></form></div></div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Мои оценки" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Мои оценки" %}</h1><p>{% trans "Школьный электронный дневник. Оценки по дополнительным курсам «Горизонт» хранятся отдельно." %}</p></div>
+  <button class="btn btn-ghost" data-bs-toggle="collapse" data-bs-target="#add-grade"><i class="bi bi-plus-lg"></i> {% trans "Добавить вручную" %}</button></div>
+<div class="collapse mb-4" id="add-grade"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<div class="row">{% for f in form.visible_fields %}<div class="col-md-4 col-xl-2 mb-2"><label class="form-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</div>
+  <div class="small text-muted mb-2">{% trans "Личная запись: видна только вам, помечена как «Добавлено вручную». Не меняет данные школы или eDonish." %}</div><button class="btn btn-primary">{% trans "Сохранить" %}</button></form></div>
+<div class="row g-4 mb-4">
+  <div class="col-xl-5"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% trans "Средние баллы" %}</h3>{% if overall %}<span class="ms-auto">{% trans "Общий" %}: <strong>{{ overall }}</strong></span>{% endif %}</div>
+    <div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Предмет" %}</th><th>{% trans "Ср." %}</th><th>{% trans "Последние" %}</th></tr></thead><tbody>
+    {% for r in averages %}<tr><td><a href="?subject={{ r.subject.pk }}" class="{% if selected.pk == r.subject.pk %}fw-semibold{% else %}text-reset{% endif %}">{{ r.subject }}</a></td><td><span class="ev-grade {{ r.cls }}">{{ r.avg }}</span></td>
+      <td class="text-nowrap">{% for g in r.last %}{% grade_badge g.value g.scale_max %} {% endfor %}</td></tr>
+    {% empty %}<tr><td colspan="3" class="ev-empty">{% trans "Оценок пока нет. Подключите eDonish или импортируйте файл." %}</td></tr>{% endfor %}</tbody></table></div></div></div>
+  <div class="col-xl-7"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% if selected %}{% trans "Динамика" %}: {{ selected }}{% else %}{% trans "Сравнение предметов" %}{% endif %}</h3>{% if selected %}<a href="?" class="ms-auto small">{% trans "Все предметы" %}</a>{% endif %}</div>
+    <div class="ev-card-body">{% if chart.labels %}<div style="height:280px"><canvas id="ch"></canvas></div><details class="mt-2"><summary class="small text-muted">{% trans "Таблица" %}</summary><div data-table-for="ch"></div></details>{% else %}<div class="ev-empty">—</div>{% endif %}</div></div></div>
+</div>
+<div class="ev-card"><div class="ev-card-header"><h3>{% trans "История оценок" %}</h3><form class="ms-auto"><select name="subject" class="form-select form-select-sm" onchange="this.form.submit()"><option value="">{% trans "Все предметы" %}</option>{% for s in subjects %}<option value="{{ s.pk }}" {% if selected.pk == s.pk %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></div>
+  <div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Дата" %}</th><th>{% trans "Предмет" %}</th><th>{% trans "Оценка" %}</th><th>{% trans "Тип" %}</th><th>{% trans "Учитель" %}</th><th>{% trans "Комментарий" %}</th><th>{% trans "Источник" %}</th><th></th></tr></thead><tbody>
+  {% for g in grades %}<tr><td class="text-nowrap small">{{ g.date|date:"d.m.Y" }}</td><td>{{ g.subject }}</td><td><span class="ev-grade {{ g.cls }}">{{ g.value.normalize }}</span>{% if g.scale_max != 5 %}<span class="small text-muted">/{{ g.scale_max }}</span>{% endif %}</td>
+    <td class="small">{{ g.get_kind_display }}</td><td class="small">{{ g.teacher|default:"—" }}</td><td class="small text-muted">{{ g.comment }}</td><td>{% source_badge g %}</td>
+    <td>{% if g.owner_id == user.pk %}<form method="post" action="{% url 'school:grade_delete' g.pk %}" onsubmit="return confirm('{% trans "Удалить запись?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm"><i class="bi bi-trash"></i></button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="8" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{{ chart|json_script:"c1" }}{{ history|json_script:"c2" }}
+{% endblock %}
+{% block extra_js %}{% include "partials/chart_js.html" %}<script>
+{% if selected %}const h = JSON.parse(document.getElementById('c2').textContent); evChart('ch', { type: 'line', labels: h.labels, series: [{ label: '{{ selected|escapejs }}', data: h.values }], max: 5 });
+{% else %}const c = JSON.parse(document.getElementById('c1').textContent); if (c.labels.length) evChart('ch', { type: 'bar', labels: c.labels, series: [{ label: '{% trans "Средний балл" %}', data: c.values }], max: 5 });{% endif %}
+</script>{% endblock %}

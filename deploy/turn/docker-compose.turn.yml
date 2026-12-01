@@ -1,0 +1,34 @@
+# Отдельный TURN-сервер (coturn) для видеосвязи, когда сайт работает на Render.
+# Render принимает только HTTP(S) на веб-сервис, UDP-порты TURN там открыть нельзя — нужен любой VPS с публичным IP.
+# Запуск на VPS:  TURN_SECRET=... TURN_REALM=turn.ваш-домен PUBLIC_IP=... docker compose -f docker-compose.turn.yml up -d
+# Тот же TURN_SECRET и TURN_HOST=turn.ваш-домен укажите в Environment Variables сервиса gorizont-web на Render.
+name: gorizont-turn
+services:
+  turn:
+    image: coturn/coturn:4.6.3
+    restart: unless-stopped
+    network_mode: host
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+    command:
+      - -n
+      - --listening-port=3478
+      - --fingerprint
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET:?задайте TURN_SECRET}
+      - --realm=${TURN_REALM:?задайте TURN_REALM}
+      - --external-ip=${PUBLIC_IP:?задайте PUBLIC_IP}
+      - --min-port=49160
+      - --max-port=49200
+      - --total-quota=60
+      - --user-quota=8
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      - --log-file=stdout
+      - --denied-peer-ip=0.0.0.0-0.255.255.255
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=127.0.0.0-127.255.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255

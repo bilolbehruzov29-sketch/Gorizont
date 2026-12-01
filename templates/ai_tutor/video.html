@@ -1,0 +1,78 @@
+{% extends "layouts/app.html" %}{% load i18n static %}
+{% block title %}{{ video.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'ai_tutor:videos' %}">AI Video Tutor</a>{% if lesson %} · <a href="{{ lesson.get_absolute_url }}">{{ lesson.title }}</a>{% endif %}</nav>
+{% if error %}<div class="alert alert-warning small">{{ error }}</div>{% endif %}
+<div class="row g-4">
+  <div class="col-xl-8">
+    <div class="ev-player-wrap"><div id="yt-player"></div><div class="ev-subtitle-overlay" id="sub-overlay"></div></div>
+    <div class="ev-card ev-card-body mt-3 d-flex flex-wrap gap-2 align-items-center">
+      <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="sub-toggle" checked><label class="form-check-label small" for="sub-toggle">{% trans "Субтитры" %}</label></div>
+      <select id="sub-lang" class="form-select form-select-sm" style="width:auto;min-width:180px"><option value="">{% trans "Нет готовых субтитров" %}</option></select>
+      <div class="vr mx-1"></div>
+      <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="vo-toggle"><label class="form-check-label small" for="vo-toggle"><i class="bi bi-soundwave"></i> {% trans "AI-озвучка субтитров" %}</label></div>
+      <select id="vo-voice" class="form-select form-select-sm" style="width:auto;max-width:220px" title="{% trans 'Голос' %}"></select>
+      <label class="small text-muted d-flex align-items-center gap-1"><i class="bi bi-volume-up"></i><input type="range" id="vo-volume" min="0" max="1" step="0.05" value="1" style="width:80px" aria-label="{% trans 'Громкость озвучки' %}"></label>
+      <label class="small text-muted d-flex align-items-center gap-1">{% trans "Скорость" %} <input type="range" id="vo-rate" min="0.6" max="1.8" step="0.1" value="1.1" style="width:90px"><span id="vo-rate-val">1.1×</span></label>
+      <div class="form-check m-0"><input class="form-check-input" type="checkbox" id="vo-wait" checked><label class="form-check-label small" for="vo-wait" title="{% trans 'Ставить видео на паузу, пока озвучка не договорит реплику' %}">{% trans "Синхронизация (пауза видео)" %}</label></div>
+    </div>
+    <div class="small text-warning mt-2 d-none" id="voice-warning"><i class="bi bi-exclamation-triangle"></i> <span></span></div>
+    <div class="ev-card mt-3"><div class="ev-card-body">
+      <h1 class="h4 mb-1">{{ video.title }}</h1>
+      {% if not integrations.youtube and not video.channel_title %}<div class="small text-muted mb-2"><i class="bi bi-info-circle"></i> {% trans "Название, автор и длительность появятся после подключения YOUTUBE_API_KEY." %}</div>{% endif %}
+      <div class="d-flex flex-wrap gap-3 small text-muted mb-2"><span><i class="bi bi-person-video"></i> {{ video.channel_title|default:"—" }}</span>{% if video.duration_seconds %}<span><i class="bi bi-clock"></i> {{ video.duration_display }}</span>{% endif %}{% if video.published_at %}<span>{{ video.published_at|date:"d.m.Y" }}</span>{% endif %}
+        {% if video.default_audio_language %}<span><i class="bi bi-translate"></i> {% trans "язык видео" %}: {{ video.default_audio_language }}</span>{% endif %}
+        <a href="https://www.youtube.com/watch?v={{ video.youtube_id }}" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> YouTube</a></div>
+      {% if video.description %}<details><summary class="small">{% trans "Описание" %}</summary><div class="small mt-2" style="white-space:pre-line">{{ video.description|urlize }}</div></details>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-xl-4">
+    <div class="ev-card">
+      <ul class="nav nav-pills p-2 gap-1">
+        <li class="nav-item"><button class="nav-link active btn-sm" data-bs-toggle="pill" data-bs-target="#p-subs"><i class="bi bi-badge-cc"></i> {% trans "Субтитры" %}</button></li>
+        <li class="nav-item"><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#p-voice"><i class="bi bi-soundwave"></i> AI Voice</button></li>
+        <li class="nav-item"><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#p-sources"><i class="bi bi-diagram-3"></i> {% trans "Источники" %}</button></li>
+      </ul>
+      <div class="tab-content border-top">
+        <div class="tab-pane fade show active" id="p-subs">
+          <div class="p-2 d-flex gap-2 align-items-center small"><span class="text-muted" id="cue-count"></span><a class="ms-auto d-none" id="vtt-export" href="#"><i class="bi bi-download"></i> .vtt</a></div>
+          <div class="ev-cue-list px-2 pb-2" id="cue-list"><div class="ev-empty small"><i class="bi bi-badge-cc"></i>{% trans "Выберите или получите субтитры на вкладке «Источники»." %}</div></div>
+        </div>
+        <div class="tab-pane fade p-3" id="p-voice">
+          <p class="small text-muted">{% trans "AI объяснит содержание видео на выбранном языке, и вы сможете слушать объяснение без просмотра видео." %}</p>
+          {% if not ai %}<div class="ev-integration-off small"><i class="bi bi-plug"></i> {% trans "AI не подключён (OPENAI_API_KEY)." %}</div>{% endif %}
+          <div class="d-flex gap-2 mb-2"><select id="ex-lang" class="form-select form-select-sm" style="width:auto"><option value="ru">Русский</option><option value="en">English</option><option value="tg">Тоҷикӣ</option></select>
+            <button class="btn btn-primary btn-sm" id="ex-generate" {% if not ai %}disabled{% endif %}><i class="bi bi-stars"></i> {% trans "Сгенерировать объяснение" %}</button></div>
+          <div class="d-flex gap-2 align-items-center mb-2"><button class="btn btn-soft btn-sm" id="ex-play" disabled><i class="bi bi-play-fill"></i> Play</button><button class="btn btn-ghost btn-sm" id="ex-stop" disabled><i class="bi bi-stop-fill"></i></button><span class="small text-muted" id="ex-pos"></span></div>
+          <div class="small text-muted mb-2" id="ex-source"></div>
+          <div id="ex-text" class="small ev-prose" style="max-height:360px;overflow:auto"></div>
+        </div>
+        <div class="tab-pane fade p-3" id="p-sources">
+          <h6 class="small text-uppercase text-muted">{% trans "Дорожки на YouTube (captions.list)" %}</h6>
+          <ul class="list-unstyled small mb-3" id="yt-captions">{% if not integrations.youtube %}<li class="text-muted">{% trans "Не определено: нет YOUTUBE_API_KEY." %}</li>{% endif %}</ul>
+          {% if can_manage_subs and not yt_oauth %}<div class="small text-muted mb-3"><i class="bi bi-info-circle"></i> {% trans "Текст дорожек YouTube отдаёт только через captions.download с OAuth-доступом владельца канала (YOUTUBE_OAUTH_*). Без него — загрузите .srt/.vtt или используйте распознавание речи." %}</div>{% endif %}
+          <div class="d-flex align-items-center gap-2 mb-2"><h6 class="small text-uppercase text-muted m-0 flex-fill">{% trans "Субтитры на платформе" %}</h6>
+            <label class="small text-muted">{% trans "Перевод на" %} <select id="tr-target" class="form-select form-select-sm d-inline-block" style="width:auto"><option value="ru">Русский</option><option value="en">English</option><option value="tg">Тоҷикӣ</option></select></label></div>
+          <ul class="list-unstyled small mb-3" id="track-list"></ul>
+          {% if can_manage_subs %}
+          <details class="mb-2"><summary class="small fw-semibold">{% trans "Загрузить файл субтитров (.srt / .vtt)" %}</summary>
+            <form id="upload-form" class="mt-2 d-flex flex-column gap-2">{% csrf_token %}<input type="file" name="file" accept=".srt,.vtt" class="form-control form-control-sm" required>
+              <select name="language" class="form-select form-select-sm" required><option value="en">English</option><option value="ru">Русский</option><option value="tg">Тоҷикӣ</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="uz">Oʻzbek</option><option value="tr">Türkçe</option><option value="zh">中文</option></select>
+              <label class="small"><input type="checkbox" name="auto_translate" value="1" checked> {% trans "Сразу перевести на русский" %}</label><button class="btn btn-soft btn-sm">{% trans "Загрузить" %}</button></form></details>
+          <details><summary class="small fw-semibold">{% trans "Распознать речь из аудио (Speech-to-Text)" %}</summary>
+            {% if stt %}<form id="stt-form" class="mt-2 d-flex flex-column gap-2">{% csrf_token %}<input type="file" name="file" accept="audio/*,video/webm,video/mp4" class="form-control form-control-sm" required>
+              <select name="language" class="form-select form-select-sm"><option value="">{% trans "Определить автоматически" %}</option><option value="en">English</option><option value="ru">Русский</option><option value="tg">Тоҷикӣ</option></select>
+              <label class="small"><input type="checkbox" name="rights" value="1" required> {% trans "Я имею право использовать эту аудиодорожку (собственная запись, лицензия или разрешение автора)" %}</label><button class="btn btn-soft btn-sm">{% trans "Распознать" %}</button></form>
+            {% else %}<div class="small text-muted mt-2">{% trans "Выключено. Чтобы включить: STT_ENABLED=True и OPENAI_API_KEY в .env." %}</div>{% endif %}</details>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ video.caption_languages|json_script:"yt-captions-data" }}{{ lang_names|json_script:"lang-names" }}
+<script>window.EV_VIDEO = { id: "{{ video.youtube_id }}", start: {{ history.last_position|default:0 }}, canManage: {{ can_manage_subs|yesno:"true,false" }}, ytOauth: {{ yt_oauth|yesno:"true,false" }}, ai: {{ ai|yesno:"true,false" }},
+  i18n: { ready: "{% trans 'готово' %}", translate: "{% trans 'Перевести' %}", fetch: "{% trans 'Получить текст' %}", auto: "{% trans 'автоматические' %}", noVoice: "{% trans 'В браузере нет голоса для выбранного языка. Установите системный голос (Windows/macOS/Android) или используйте Chrome/Edge.' %}",
+    noSpeech: "{% trans 'Браузер не поддерживает синтез речи.' %}", cues: "{% trans 'реплик' %}", none: "{% trans 'Пока нет субтитров.' %}", generating: "{% trans 'AI готовит объяснение…' %}", basedOn: "{% trans 'Основано на' %}", noReady: "{% trans 'Нет готовых субтитров' %}", sentence: "{% trans 'фраза' %}" } };</script>
+{% endblock %}
+{% block extra_js %}<script src="https://www.youtube.com/iframe_api"></script><script src="{% static 'js/video-tutor.js' %}"></script>{% endblock %}

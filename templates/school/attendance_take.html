@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Посещаемость" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Отметить посещаемость" %}</h1></div></div>
+<form method="get" class="ev-card ev-card-body mb-4 d-flex flex-wrap gap-2 align-items-end">
+  <div><label class="form-label">{% trans "Класс и предмет" %}</label><select name="pair" class="form-select"><option value="">—</option>{% for p in pairs %}<option value="{{ p.school_class_id }}:{{ p.subject_id }}" {% if pair and pair.pk == p.pk %}selected{% endif %}>{{ p.school_class }} — {{ p.subject }}</option>{% endfor %}</select></div>
+  <div><label class="form-label">{% trans "Дата" %}</label><input type="date" name="date" value="{{ day }}" class="form-control"></div>
+  <div><label class="form-label">{% trans "Урок №" %}</label><input type="number" min="1" max="12" name="lesson" value="{{ lesson }}" class="form-control" style="width:90px"></div>
+  <button class="btn btn-ghost">{% trans "Показать" %}</button></form>
+{% if pair %}<form method="post">{% csrf_token %}<input type="hidden" name="pair" value="{{ pair.school_class_id }}:{{ pair.subject_id }}"><input type="hidden" name="date" value="{{ day }}"><input type="hidden" name="lesson" value="{{ lesson }}">
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Ученик" %}</th>{% for v, l in statuses %}<th>{{ l }}</th>{% endfor %}<th>{% trans "Опоздание, мин" %}</th></tr></thead><tbody>
+{% for st, rec in students %}<tr><td class="text-nowrap">{{ st.display_name }}</td>{% for v, l in statuses %}<td><input type="radio" class="form-check-input" name="s{{ st.pk }}" value="{{ v }}" {% if rec.status == v or not rec and v == 'present' %}checked{% endif %} aria-label="{{ l }}"></td>{% endfor %}
+<td><input type="number" min="0" max="90" name="m{{ st.pk }}" value="{{ rec.minutes_late|default:0 }}" class="form-control form-control-sm" style="width:80px"></td></tr>
+{% empty %}<tr><td colspan="6" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div>
+<div class="ev-card-body border-top"><button class="btn btn-primary">{% trans "Сохранить" %}</button></div></div></form>{% endif %}
+{% endblock %}

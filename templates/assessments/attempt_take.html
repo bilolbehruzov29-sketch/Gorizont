@@ -1,0 +1,39 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{{ attempt.exam.title }}{% endblock %}
+{% block content %}
+<div class="ev-card ev-card-body mb-3 d-flex align-items-center gap-3" style="position:sticky;top:72px;z-index:5">
+  <div class="flex-fill"><div class="fw-semibold">{{ attempt.exam.title }}</div><div class="small text-muted"><span id="saved-state">{% trans "Ответы сохраняются автоматически" %}</span></div></div>
+  {% if deadline_ts %}<div class="ev-stat-value" id="timer" aria-live="polite">--:--</div>{% endif %}
+</div>
+<form method="post" action="{% url 'assessments:attempt_submit' attempt.pk %}" id="exam-form">{% csrf_token %}
+{% for item in questions %}{% with q=item.q %}
+<div class="ev-card mb-3" data-q="{{ q.pk }}" data-kind="{{ q.kind }}"><div class="ev-card-body">
+  <div class="d-flex gap-2 mb-2"><span class="ev-chip ev-chip-primary">{% trans "Вопрос" %} {{ forloop.counter }}/{{ questions|length }}</span><span class="ev-chip">{{ q.points }} {% trans "б." %}</span>{% if q.kind == 'multiple' %}<span class="ev-chip">{% trans "несколько ответов" %}</span>{% endif %}</div>
+  <p class="fw-semibold fs-6">{{ q.text|linebreaksbr }}</p>
+  {% if q.kind == 'text' %}<textarea class="form-control" rows="3" name="q{{ q.pk }}">{{ item.text }}</textarea>
+  {% else %}{% for a in q.answers.all %}<div class="form-check mb-2"><input class="form-check-input" type="{% if q.kind == 'single' %}radio{% else %}checkbox{% endif %}" name="q{{ q.pk }}" value="{{ a.pk }}" id="a{{ a.pk }}" {% if a.pk in item.selected %}checked{% endif %}><label class="form-check-label" for="a{{ a.pk }}">{{ a.text }}</label></div>{% endfor %}{% endif %}
+</div></div>{% endwith %}{% endfor %}
+<button class="btn btn-gradient btn-lg" onclick="return confirm('{% trans "Отправить ответы? Изменить их будет нельзя." %}')">{% trans "Завершить тест" %}</button>
+</form>
+{% endblock %}
+{% block extra_js %}<script>
+const saveUrl = "{% url 'assessments:attempt_save' attempt.pk %}", form = document.getElementById('exam-form'), state = document.getElementById('saved-state');
+let timers = {};
+async function save(card) {
+  const q = card.dataset.q, kind = card.dataset.kind, payload = { question: Number(q) };
+  if (kind === 'text') payload.text = card.querySelector('textarea').value;
+  else payload.options = [...card.querySelectorAll('input:checked')].map((i) => Number(i.value));
+  try { await ev.fetchJSON(saveUrl, { method: 'POST', body: payload }); state.textContent = '{% trans "Сохранено" %} ' + new Date().toLocaleTimeString(); }
+  catch (e) { state.textContent = e.message; if (e.data && e.data.finished) location.reload(); }
+}
+form.querySelectorAll('[data-q]').forEach((card) => {
+  card.addEventListener('change', () => save(card));
+  card.addEventListener('input', () => { clearTimeout(timers[card.dataset.q]); timers[card.dataset.q] = setTimeout(() => save(card), 800); });
+});
+{% if deadline_ts %}
+const deadline = {{ deadline_ts }}, timerEl = document.getElementById('timer');
+const tick = () => { const left = Math.round((deadline - Date.now()) / 1000); timerEl.textContent = ev.formatTime(left); timerEl.classList.toggle('text-danger', left < 60);
+  if (left <= 0) { clearInterval(iv); form.submit(); } };
+const iv = setInterval(tick, 1000); tick();
+{% endif %}
+</script>{% endblock %}

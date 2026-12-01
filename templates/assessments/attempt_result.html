@@ -1,0 +1,20 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Результат" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="ev-card ev-card-body text-center mb-4 p-5"><span class="ev-eyebrow">{{ attempt.exam.title }}</span>
+{% if attempt.status == 'graded' %}<div class="display-3 fw-bold ev-display mt-2" style="background:var(--ev-gradient);-webkit-background-clip:text;background-clip:text;color:transparent">{{ attempt.percent }}%</div>
+<p>{{ attempt.score|floatformat:"-1" }} / {{ attempt.max_score|floatformat:"-1" }} {% trans "баллов" %} · {% if attempt.passed %}<span class="ev-status st-approved">{% trans "Тест сдан" %}</span>{% else %}<span class="ev-status st-rejected">{% trans "Не сдан" %}</span>{% endif %}</p>
+{% else %}<h2 class="mt-2">{% trans "Ответы отправлены" %}</h2><p class="text-muted">{% trans "Часть ответов проверяет учитель. Результат появится в «Мои оценки»." %}</p>{% endif %}
+{% if attempt.auto_submitted %}<p class="small text-muted">{% trans "Отправлено автоматически по окончании времени." %}</p>{% endif %}
+<a href="{{ attempt.exam.get_absolute_url }}" class="btn btn-ghost">{% trans "К тесту" %}</a></div>
+{% if reveal %}{% for a in answers %}<div class="ev-card mb-3"><div class="ev-card-body">
+<div class="d-flex gap-2 mb-2"><span class="ev-chip">{{ forloop.counter }}</span>{% if a.is_correct is None %}<span class="ev-status st-pending">{% trans "на проверке" %}</span>{% elif a.is_correct %}<span class="ev-status st-approved">{% trans "верно" %}</span>{% else %}<span class="ev-status st-rejected">{% trans "неверно" %}</span>{% endif %}<span class="ms-auto small">{{ a.points_awarded|default_if_none:"—"|floatformat:"-1" }}/{{ a.question.points }}</span></div>
+<p class="fw-semibold">{{ a.question.text|linebreaksbr }}</p>
+{% if a.question.kind == 'text' %}<div class="p-2 rounded" style="background:var(--ev-surface-2)">{{ a.text_answer|default:"—"|linebreaksbr }}</div>{% if a.question.reference_answer %}<div class="small text-muted mt-1">{% trans "Эталон" %}: {{ a.question.reference_answer }}</div>{% endif %}
+{% else %}{% for opt in a.question.answers.all %}<div class="small">{% if opt in a.selected.all %}<i class="bi bi-record-circle{% if opt.is_correct %} text-success{% else %} text-danger{% endif %}"></i>{% else %}<i class="bi bi-circle text-muted"></i>{% endif %} {{ opt.text }} {% if opt.is_correct %}<i class="bi bi-check-lg text-success"></i>{% endif %}</div>{% endfor %}{% endif %}
+{% if a.teacher_comment %}<div class="small mt-2"><i class="bi bi-chat-left-text"></i> {{ a.teacher_comment }}</div>{% endif %}
+{% if a.question.explanation %}<div class="small text-muted mt-2"><i class="bi bi-lightbulb"></i> {{ a.question.explanation }}</div>{% endif %}
+</div></div>{% endfor %}{% endif %}
+</div></div>
+{% endblock %}

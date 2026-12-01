@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow"><a href="{% url 'school:admin_list' key %}">{{ cfg.title }}</a></span><h1>{% if obj %}{{ obj }}{% else %}{% trans "Новая запись" %}{% endif %}</h1></div></div>
+<form method="post" enctype="multipart/form-data" class="ev-card ev-card-body" style="max-width:860px">{% csrf_token %}
+<div class="row">{% for field in form.visible_fields %}<div class="col-md-6 mb-3 {% if field.field.widget.input_type == 'checkbox' %}form-check ps-5 pt-4{% endif %}">
+{% if field.field.widget.input_type == 'checkbox' %}{{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{{ field.errors }}</div>{% endfor %}</div>
+{{ form.non_field_errors }}<button class="btn btn-primary">{% trans "Сохранить" %}</button>
+{% if key == 'textbooks' %}<p class="small text-muted mt-3 mb-0">{% trans "Добавляйте только учебники из официальных или разрешённых источников. Новые записи получают статус «Не проверен» и не показываются ученикам, пока администратор не проверит источник." %}</p>{% endif %}
+</form>
+{% endblock %}

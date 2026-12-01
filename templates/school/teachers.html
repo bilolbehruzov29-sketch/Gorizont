@@ -1,0 +1,10 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Учителя" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Учителя" %}</h1>{% if homeroom %}<p>{% trans "Классный руководитель" %}: {{ homeroom }}</p>{% endif %}</div></div>
+<div class="row g-3">{% for t, subs, can_msg in items %}<div class="col-md-6 col-xl-4"><div class="ev-card ev-card-body d-flex gap-3 h-100">
+  {% if t.user %}{% avatar t.user %}{% else %}<span class="ev-avatar">{{ t.full_name|slice:":1" }}</span>{% endif %}
+  <div class="flex-fill min-w-0"><div class="fw-semibold">{{ t.full_name }}</div><div class="small text-muted">{% for s in subs %}{{ s }}{% if not forloop.last %}, {% endif %}{% empty %}{% for s in t.subjects.all %}{{ s }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endfor %}</div>
+    {% if can_msg %}<a href="{% url 'notifications:conversation' t.user.pk %}" class="btn btn-soft btn-sm mt-2"><i class="bi bi-chat"></i> {% trans "Написать" %}</a>{% endif %}</div></div></div>
+{% empty %}<div class="col-12"><div class="ev-card ev-empty">—</div></div>{% endfor %}</div>
+{% endblock %}

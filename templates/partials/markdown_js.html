@@ -1,0 +1,6 @@
+{% load static %}<script src="{% static 'vendor/marked/marked.min.js' %}"></script>
+<script src="{% static 'vendor/dompurify/purify.min.js' %}"></script>
+<script>
+window.evMarkdown = (text) => DOMPurify.sanitize(marked.parse(text || '', { breaks: true }));
+document.querySelectorAll('[data-md]').forEach((el) => { el.innerHTML = evMarkdown(el.dataset.md); });
+</script>

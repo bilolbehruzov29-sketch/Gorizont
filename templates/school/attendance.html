@@ -1,0 +1,22 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Посещаемость" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL</span><h1>{% trans "Посещаемость" %}</h1></div><button class="btn btn-ghost" data-bs-toggle="collapse" data-bs-target="#add-att"><i class="bi bi-plus-lg"></i> {% trans "Добавить вручную" %}</button></div>
+<div class="collapse mb-3" id="add-att"><form method="post" class="ev-card ev-card-body">{% csrf_token %}<div class="row">{% for f in form.visible_fields %}<div class="col-md-4 col-xl-2 mb-2"><label class="form-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</div><button class="btn btn-primary">{% trans "Сохранить" %}</button></form></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">{% trans "Посещаемость" as l %}{% if stats.rate is not None %}{% with v=stats.rate|stringformat:"s"|add:"%" %}{% include "partials/stat.html" with label=l value=v icon="bi-person-check" tone="teal" %}{% endwith %}{% else %}{% include "partials/stat.html" with label=l value="—" icon="bi-person-check" tone="teal" %}{% endif %}</div>
+  <div class="col-6 col-xl-3">{% trans "Пропуски" as l %}{% include "partials/stat.html" with label=l value=stats.absent icon="bi-x-circle" tone="rose" %}</div>
+  <div class="col-6 col-xl-3">{% trans "По уважительной причине" as l %}{% include "partials/stat.html" with label=l value=stats.excused icon="bi-file-medical" tone="sky" %}</div>
+  <div class="col-6 col-xl-3">{% trans "Опоздания" as l %}{% include "partials/stat.html" with label=l value=stats.late icon="bi-alarm" tone="amber" %}</div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-5"><div class="ev-card h-100"><div class="ev-card-header"><h3>{% trans "По месяцам" %}</h3></div><div class="ev-card-body">{% if chart.labels %}<div style="height:220px"><canvas id="ch"></canvas></div>{% endif %}
+    <table class="table ev-table mt-3"><thead><tr><th>{% trans "Месяц" %}</th><th>%</th><th>{% trans "Пропуски" %}</th><th>{% trans "Опоздания" %}</th></tr></thead><tbody>{% for m in months %}<tr><td>{{ m.label }}</td><td>{{ m.stats.rate|default_if_none:"—" }}</td><td>{{ m.stats.absent }}</td><td>{{ m.stats.late }}</td></tr>{% empty %}<tr><td colspan="4" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div></div>
+  <div class="col-xl-7"><div class="ev-card"><div class="ev-card-header"><h3>{% trans "История" %}</h3></div><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Дата" %}</th><th>{% trans "Урок" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Источник" %}</th></tr></thead><tbody>
+  {% for a in records %}<tr><td class="small">{{ a.date|date:"d.m.Y" }}</td><td class="small">{% if a.lesson_number %}{{ a.lesson_number }}. {% endif %}{{ a.subject|default:"" }}</td>
+  <td><span class="ev-status {% if a.status == 'present' %}st-approved{% elif a.status == 'absent' %}st-rejected{% elif a.status == 'late' %}st-pending{% else %}st-in_progress{% endif %}">{{ a.get_status_display }}{% if a.minutes_late %} {{ a.minutes_late }} {% trans "мин" %}{% endif %}</span></td><td>{% source_badge a %}</td></tr>
+  {% empty %}<tr><td colspan="4" class="ev-empty">{% trans "Записей нет" %}</td></tr>{% endfor %}</tbody></table></div></div></div>
+</div>
+{{ chart|json_script:"c" }}
+{% endblock %}
+{% block extra_js %}{% include "partials/chart_js.html" %}<script>const c = JSON.parse(document.getElementById('c').textContent); if (c.labels.length) evChart('ch', { type: 'bar', labels: c.labels, series: [{ label: '{% trans "Посещаемость" %}', data: c.values }], suffix: '%', max: 100 });</script>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Домашние задания" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Домашние задания" %}</h1></div>
+<div class="d-flex gap-2"><form method="get"><select name="course" class="form-select" onchange="this.form.submit()"><option value="">{% trans "Все курсы" %}</option>{% for c in courses %}<option value="{{ c.pk }}" {% if course_id == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.title }}</option>{% endfor %}</select></form>
+<a href="{% url 'assessments:assignment_create' %}{% if course_id %}?course={{ course_id }}{% endif %}" class="btn btn-primary text-nowrap"><i class="bi bi-plus-lg"></i> {% trans "Новое задание" %}</a></div></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Задание" %}</th><th>{% trans "Срок" %}</th><th>{% trans "Сдано" %}</th><th>{% trans "На проверке" %}</th><th></th></tr></thead><tbody>
+{% for a in assignments %}<tr><td><a href="{{ a.get_absolute_url }}" class="fw-semibold">{{ a.title }}</a><div class="small text-muted">{{ a.course.title }}{% if not a.is_published %} · {% trans "черновик" %}{% endif %}</div></td>
+<td class="small">{{ a.due_date|date:"d.m.Y H:i" }}</td><td>{{ a.n_sub }}</td><td>{% if a.n_pending %}<span class="ev-status st-pending">{{ a.n_pending }}</span>{% else %}—{% endif %}</td>
+<td class="text-end"><a href="{% url 'assessments:assignment_edit' a.pk %}" class="btn btn-ghost btn-sm"><i class="bi bi-pencil"></i></a></td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">{% trans "Заданий нет." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Записи на курсы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Записи на курсы" %}</h1><p>{% trans "Подтверждение заявок и история записей." %}</p></div></div>
+<div class="ev-tabs">{% for v, l in statuses %}<a href="?status={{ v }}" class="{% if status == v %}active{% endif %}">{{ l }}</a>{% endfor %}<a href="?status=" class="{% if not status %}active{% endif %}">{% trans "Все" %}</a></div>
+<form method="post">{% csrf_token %}
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th><input type="checkbox" class="form-check-input" onclick="document.querySelectorAll('.sel').forEach(c=>c.checked=this.checked)"></th><th>{% trans "Ученик" %}</th><th>{% trans "Курс" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Дата" %}</th></tr></thead><tbody>
+{% for e in page %}<tr><td><input type="checkbox" class="form-check-input sel" name="ids" value="{{ e.pk }}"></td><td><div class="d-flex gap-2 align-items-center">{% avatar e.student "sm" %}<div>{{ e.student.display_name }}<div class="small text-muted">{{ e.student.email }}</div></div></div></td>
+<td><a href="{% url 'courses:manage_students' e.course.slug %}">{{ e.course.title }}</a><div class="small text-muted">{{ e.course.seats_left }} {% trans "мест свободно" %}</div></td><td>{% status_badge e.status e.get_status_display %}</td><td class="small text-muted">{{ e.requested_at|date:"d.m.Y H:i" }}</td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty"><i class="bi bi-inbox"></i>{% trans "Нет записей" %}</td></tr>{% endfor %}</tbody></table></div>
+{% if page %}<div class="ev-card-body border-top d-flex gap-2"><button name="action" value="approve" class="btn btn-success btn-sm"><i class="bi bi-check2"></i> {% trans "Подтвердить выбранные" %}</button><button name="action" value="reject" class="btn btn-outline-danger btn-sm">{% trans "Отклонить выбранные" %}</button></div>{% endif %}
+</div></form>
+{% include "partials/pagination.html" %}
+{% endblock %}

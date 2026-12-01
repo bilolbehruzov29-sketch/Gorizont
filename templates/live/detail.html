@@ -1,0 +1,28 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ lc.title }}{% endblock %}
+{% block content %}
+<div class="row g-4"><div class="col-lg-8">
+<div class="ev-card mb-4"><div class="ev-card-body p-4">
+  <div class="d-flex gap-2 mb-2">{% status_badge lc.status lc.get_status_display %}<a href="{{ lc.course.get_absolute_url }}" class="ev-chip ev-chip-primary">{{ lc.course.title }}</a>{% if lc.group %}<span class="ev-chip">{{ lc.group.name }}</span>{% endif %}</div>
+  <h1 class="h2">{{ lc.title }}</h1>
+  <div class="d-flex flex-wrap gap-4 text-muted small mb-3"><span><i class="bi bi-calendar-event"></i> {{ lc.scheduled_start|date:"l, d.m.Y H:i" }}</span><span><i class="bi bi-clock"></i> {{ lc.duration_minutes }} {% trans "мин" %}</span><span><i class="bi bi-person-video3"></i> {{ lc.teacher.display_name }}</span><span><i class="bi bi-people"></i> {{ invited }} {% trans "приглашено" %}</span></div>
+  {% if lc.rescheduled_from %}<div class="alert alert-warning py-2 small"><i class="bi bi-calendar2-x"></i> {% trans "Перенесён с" %} {{ lc.rescheduled_from|date:"d.m.Y H:i" }}</div>{% endif %}
+  {% if lc.description %}<p>{{ lc.description|linebreaksbr }}</p>{% endif %}
+  {% if lc.lesson %}<p><i class="bi bi-journal"></i> <a href="{{ lc.lesson.get_absolute_url }}">{{ lc.lesson.title }}</a></p>{% endif %}
+  <div class="d-flex gap-2 flex-wrap">
+  {% if is_host %}
+    {% if lc.status == 'scheduled' %}<form method="post" action="{% url 'live:start' lc.pk %}">{% csrf_token %}<button class="btn btn-gradient"><i class="bi bi-broadcast"></i> {% trans "Начать урок" %}</button></form>
+    {% elif lc.status == 'live' %}<a href="{% url 'live:room' lc.pk %}" class="btn btn-gradient"><i class="bi bi-box-arrow-in-right"></i> {% trans "Войти в комнату" %}</a>
+    <form method="post" action="{% url 'live:end' lc.pk %}">{% csrf_token %}<button class="btn btn-outline-danger">{% trans "Завершить" %}</button></form>{% endif %}
+    {% if lc.status == 'scheduled' %}<a href="{% url 'live:edit' lc.pk %}" class="btn btn-ghost"><i class="bi bi-calendar2-week"></i> {% trans "Перенести / изменить" %}</a>
+    <form method="post" action="{% url 'live:cancel' lc.pk %}" onsubmit="return confirm('{% trans "Отменить урок?" %}')">{% csrf_token %}<button class="btn btn-ghost text-danger">{% trans "Отменить" %}</button></form>{% endif %}
+  {% elif can_join %}
+    {% if lc.status == 'live' %}<a href="{% url 'live:room' lc.pk %}" class="btn btn-gradient btn-lg"><i class="bi bi-box-arrow-in-right"></i> {% trans "Присоединиться" %}</a>
+    {% elif lc.status == 'scheduled' %}<a href="{% url 'live:room' lc.pk %}" class="btn btn-soft"><i class="bi bi-door-open"></i> {% trans "Войти в зал ожидания" %}</a><span class="small text-muted align-self-center">{% trans "Вы попадёте в урок автоматически, когда учитель его начнёт." %}</span>{% endif %}
+  {% endif %}
+  </div>
+</div></div>
+{% if recordings %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Записи" %}</h3></div><ul class="ev-list">{% for r in recordings %}<li><i class="bi bi-record-circle text-danger"></i><span class="flex-fill">{{ r.created_at|date:"d.m.Y H:i" }}</span><a href="{% url 'live:recording_download' r.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-download"></i></a></li>{% endfor %}</ul></div>{% endif %}
+</div>
+<div class="col-lg-4">{% if attendance %}<div class="ev-card"><div class="ev-card-header"><h3>{% trans "Посещаемость" %}</h3></div><ul class="ev-list">{% for p in attendance %}<li>{% avatar p.user "sm" %}<span class="flex-fill small">{{ p.user.display_name }}{% if p.is_removed %} <span class="text-danger">({% trans "удалён" %})</span>{% endif %}</span><span class="small text-muted">{% widthratio p.total_seconds 60 1 %} {% trans "мин" %}</span>{% if p.is_online %}<span class="ev-status st-live">online</span>{% endif %}</li>{% empty %}<li class="ev-empty d-block small">—</li>{% endfor %}</ul></div>{% endif %}</div></div>
+{% endblock %}

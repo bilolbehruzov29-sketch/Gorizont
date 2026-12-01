@@ -1,0 +1,25 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Пользователи" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Пользователи" %}</h1><p>{{ counts.students }} {% trans "учеников" %} · {{ counts.teachers }} {% trans "учителей" %} · {{ counts.admins }} {% trans "админов" %} · {{ counts.blocked }} {% trans "заблокировано" %}</p></div>
+<div class="d-flex gap-2"><a href="{% url 'core:admin_user_create' %}?role=student" class="btn btn-ghost"><i class="bi bi-person-plus"></i> {% trans "Добавить ученика" %}</a><a href="{% url 'core:admin_user_create' %}?role=teacher" class="btn btn-primary"><i class="bi bi-person-badge"></i> {% trans "Добавить учителя" %}</a></div></div>
+<form class="ev-card ev-card-body mb-3" method="get"><div class="row g-2">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'Имя, логин, email' %}"></div>
+  <div class="col-md-3"><select class="form-select" name="role"><option value="">{% trans "Все роли" %}</option>{% for v, l in roles %}<option value="{{ v }}" {% if role == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="state"><option value="">{% trans "Любой статус" %}</option><option value="active" {% if state == 'active' %}selected{% endif %}>{% trans "Активные" %}</option><option value="blocked" {% if state == 'blocked' %}selected{% endif %}>{% trans "Заблокированные" %}</option></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">{% trans "Найти" %}</button></div></div></form>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Пользователь" %}</th><th>{% trans "Роль" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Регистрация" %}</th><th>{% trans "Активность" %}</th><th></th></tr></thead><tbody>
+{% for u in page %}<tr><td><div class="d-flex align-items-center gap-2">{% avatar u "sm" %}<div><a href="{% url 'core:admin_user_edit' u.pk %}" class="fw-semibold">{{ u.display_name }}</a><div class="small text-muted">@{{ u.username }} · {{ u.email }}</div></div></div></td>
+<td><span class="ev-chip {% if u.role == 'admin' %}ev-chip-primary{% endif %}">{{ u.get_role_display }}</span></td>
+<td>{% if u.is_active %}<span class="ev-status st-approved">{% trans "Активен" %}</span>{% else %}<span class="ev-status st-rejected" title="{{ u.blocked_reason }}">{% trans "Заблокирован" %}</span>{% endif %}</td>
+<td class="small text-muted">{{ u.date_joined|date:"d.m.Y" }}</td><td class="small text-muted">{% if u.last_activity %}{{ u.last_activity|timesince }}{% else %}—{% endif %}</td>
+<td class="text-end text-nowrap">
+  <a href="{% url 'core:admin_user_edit' u.pk %}" class="btn btn-ghost btn-sm"><i class="bi bi-pencil"></i></a>
+  {% if u != user %}
+  <form method="post" action="{% url 'core:admin_user_block' u.pk %}" class="d-inline" {% if u.is_active %}onsubmit="const r=prompt('{% trans "Причина блокировки" %}');if(r===null)return false;this.reason.value=r;"{% endif %}>{% csrf_token %}<input type="hidden" name="reason"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-sm {% if u.is_active %}btn-ghost text-warning{% else %}btn-soft{% endif %}" title="{% if u.is_active %}{% trans 'Заблокировать' %}{% else %}{% trans 'Восстановить' %}{% endif %}"><i class="bi {% if u.is_active %}bi-slash-circle{% else %}bi-arrow-counterclockwise{% endif %}"></i></button></form>
+  <form method="post" action="{% url 'core:admin_user_delete' u.pk %}" class="d-inline" onsubmit="return confirm('{% trans "Удалить пользователя безвозвратно?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm text-danger"><i class="bi bi-trash"></i></button></form>
+  {% endif %}
+</td></tr>{% empty %}<tr><td colspan="6" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% include "partials/pagination.html" %}
+{% endblock %}

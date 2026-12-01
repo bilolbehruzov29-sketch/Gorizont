@@ -1,0 +1,19 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Моя школа" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <div class="ev-card ev-card-body p-4">
+    <span class="ev-env-badge"><i class="bi bi-buildings"></i> SCHOOL</span>
+    <h1 class="h3 mt-3">{% trans "Подтвердите свою школу" %}</h1>
+    <p class="text-muted">{% trans "Школа, класс и учебный год нужны, чтобы показать ваше расписание, задания и подобрать учебники именно вашей программы. Данные видны только вам, вашим учителям и администрации школы." %}</p>
+    {% if locked %}
+      <div class="alert alert-info"><i class="bi bi-shield-check"></i> {% trans "Привязка подтверждена школой" %}: <strong>{{ profile.school }}</strong>, {{ profile.school_class }}. {% trans "Чтобы изменить её, обратитесь к администратору школы." %}</div>
+      <a href="{% url 'school:overview' %}" class="btn btn-primary">{% trans "Перейти в школу" %}</a>
+    {% else %}
+    <form method="post">{% csrf_token %}{% include "partials/form_fields.html" %}
+      <button class="btn btn-primary">{% trans "Сохранить" %}</button></form>
+    <p class="small text-muted mt-3 mb-0">{% trans "Нет вашей школы в списке? Попросите администратора «Горизонт» добавить её. Подключение eDonish доступно в разделе «eDonish Connect»." %}</p>
+    {% endif %}
+  </div>
+</div></div>
+{% endblock %}

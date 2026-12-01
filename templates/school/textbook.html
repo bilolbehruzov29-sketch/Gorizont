@@ -1,0 +1,26 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ tb.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'school:library' %}">{% trans "Школьная библиотека" %}</a></nav>
+<div class="row g-4"><div class="col-md-4 col-xl-3"><div class="ev-book-cover">{% if tb.cover %}<img src="{{ tb.cover.url }}" alt="">{% else %}<i class="bi bi-book-half"></i><span class="t">{{ tb.title }}</span>{% endif %}</div>
+  {% if tb.pdf %}<a href="{% url 'reader:read' 'textbook' tb.pk %}" class="btn btn-primary w-100 mt-3"><i class="bi bi-book"></i> {% trans "Читать" %}</a>{% elif tb.source_url %}<a href="{{ tb.source_url }}" target="_blank" rel="noopener" class="btn btn-ghost w-100 mt-3"><i class="bi bi-box-arrow-up-right"></i> {% trans "Открыть у источника" %}</a>{% endif %}
+  <a href="{% url 'ai_tutor:teacher' %}?context=school&textbook={{ tb.pk }}" class="btn btn-soft w-100 mt-2"><i class="bi bi-stars"></i> {% trans "Вопрос AI по учебнику" %}</a></div>
+<div class="col-md-8 col-xl-9">
+  <span class="ev-verify {{ tb.verification }}"><i class="bi bi-patch-check"></i>{{ tb.get_verification_display }}</span>
+  <h1 class="h2 mt-2">{{ tb.title }}</h1>
+  {% if reason %}<div class="alert alert-info small">{% if reason.0 == 'class' %}{% trans "Подтверждён для вашего класса" %}{% else %}{% trans "Соответствует вашему классу, языку обучения и программе (не означает, что школа выдаёт именно этот учебник)" %}{% endif %} — {{ reason.1 }}</div>{% endif %}
+  <dl class="row small">
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Предмет" %}</dt><dd class="col-sm-9">{{ tb.subject_name }}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Класс" %}</dt><dd class="col-sm-9">{{ tb.grade }}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Язык" %}</dt><dd class="col-sm-9">{{ tb.get_language_display }}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Авторы" %}</dt><dd class="col-sm-9">{{ tb.authors|default:"—" }}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Издательство, год" %}</dt><dd class="col-sm-9">{{ tb.publisher|default:"—" }}{% if tb.year %}, {{ tb.year }}{% endif %}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Учебный год" %}</dt><dd class="col-sm-9">{{ tb.academic_year|default:"—" }}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Программа" %}</dt><dd class="col-sm-9">{{ tb.curriculum|default:"—" }}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Источник" %}</dt><dd class="col-sm-9">{% if tb.source_url %}<a href="{{ tb.source_url }}" target="_blank" rel="noopener">{{ tb.source_name }}</a>{% else %}{{ tb.source_name }}{% endif %}</dd>
+    <dt class="col-sm-3 text-muted fw-normal">{% trans "Лицензия" %}</dt><dd class="col-sm-9">{{ tb.license|default:"—" }}</dd>
+    {% if tb.verified_at %}<dt class="col-sm-3 text-muted fw-normal">{% trans "Проверен" %}</dt><dd class="col-sm-9">{{ tb.verified_at|date:"d.m.Y" }}</dd>{% endif %}
+  </dl>
+  {% if tb.notes %}<div class="small text-muted">{{ tb.notes|linebreaksbr }}</div>{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Онлайн-урок" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% if lc %}{% trans "Изменить / перенести урок" %}{% else %}{% trans "Новый онлайн-урок" %}{% endif %}</h1>{% if lc %}<p>{% trans "При изменении времени ученики получат уведомление о переносе." %}</p>{% endif %}</div></div>
+<form method="post" class="ev-card ev-card-body" style="max-width:820px">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="btn btn-primary">{% trans "Сохранить" %}</button></form>
+{% endblock %}

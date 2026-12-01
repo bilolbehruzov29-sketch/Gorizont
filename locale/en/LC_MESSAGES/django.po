@@ -1,0 +1,4308 @@
+#
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(c)s активны за 7 дней"
+msgstr "%(c)s active in 7 days"
+
+msgid "%(c)s активных записей"
+msgstr "%(c)s active enrollments"
+
+msgid "%(s)s дн. подряд · %(x)s XP"
+msgstr "%(s)s-day streak · %(x)s XP"
+
+msgid "+%(c)s регистраций за 30 дней"
+msgstr "+%(c)s sign-ups in 30 days"
+
+msgid "+%(n)s за месяц"
+msgstr "+%(n)s this month"
+
+msgid "+%(n)s за неделю"
+msgstr "+%(n)s this week"
+
+msgid ""
+"0 — бесплатный курс. Онлайн-оплата пока не подключена: платные записи "
+"подтверждает администратор."
+msgstr ""
+"0 means a free course. Online payment is not connected yet: paid enrollments"
+" are confirmed by an administrator."
+
+msgid "7 дней"
+msgstr "7 days"
+
+msgid "AI Teacher готов: задайте вопрос, разберите тему, идите дальше."
+msgstr ""
+"Your AI teacher is ready. Ask a question, explore an idea, go further."
+
+msgid "AI Teacher и Video Tutor с переводом"
+msgstr "AI Teacher and Video Tutor with translation"
+
+msgid "AI Teacher не подключён"
+msgstr "AI Teacher is not connected"
+
+msgid ""
+"AI Teacher объясняет и проверяет, Video Tutor переводит видео YouTube и "
+"озвучивает их на русском."
+msgstr ""
+"AI Teacher explains and checks; Video Tutor translates YouTube videos and "
+"voices them in Russian."
+
+msgid ""
+"AI Teacher появится, когда администратор подключит ключ OPENAI_API_KEY."
+msgstr ""
+"AI Teacher will appear once the administrator adds the OPENAI_API_KEY."
+
+msgid "AI готовит объяснение…"
+msgstr "AI is preparing an explanation…"
+
+msgid "AI не подключён (ANTHROPIC_API_KEY)."
+msgstr "AI is not connected (ANTHROPIC_API_KEY)."
+
+msgid "AI не подключён (OPENAI_API_KEY)."
+msgstr "AI is not connected (OPENAI_API_KEY)."
+
+msgid ""
+"AI не подключён: администратор должен указать ANTHROPIC_API_KEY в .env."
+msgstr ""
+"AI is not connected: the administrator must set ANTHROPIC_API_KEY in .env."
+
+msgid "AI не подключён: администратор должен указать OPENAI_API_KEY в .env."
+msgstr ""
+"AI is not connected: the administrator must set OPENAI_API_KEY in .env."
+
+msgid ""
+"AI объяснит содержание видео на выбранном языке, и вы сможете слушать "
+"объяснение без просмотра видео."
+msgstr ""
+"AI will explain the video in the selected language, and you can listen to "
+"the explanation without watching."
+
+msgid "AI-озвучка субтитров"
+msgstr "AI voice-over of subtitles"
+
+msgid "AI-перевод"
+msgstr "AI translation"
+
+msgid "AI-перевод недоступен: не задан ANTHROPIC_API_KEY."
+msgstr "AI translation unavailable: ANTHROPIC_API_KEY is not set."
+
+msgid "CSV / вручную"
+msgstr "CSV / manual"
+
+msgid "CSV-файл"
+msgstr "CSV file"
+
+msgid "CSV-файл (UTF-8)"
+msgstr "CSV file (UTF-8)"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Email или логин"
+msgstr "Email or username"
+
+msgid "English"
+msgstr "English"
+
+msgid "ID ученика в eDonish"
+msgstr "Student ID in eDonish"
+
+msgid "ID школы в eDonish"
+msgstr "School ID in eDonish"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "PDF (если есть право распространения)"
+msgstr "PDF (if distribution is permitted)"
+
+msgid "YouTube (официальный API)"
+msgstr "YouTube (official API)"
+
+msgid "eDonish (синхронизация)"
+msgstr "eDonish (sync)"
+
+msgid "eDonish подключён."
+msgstr "eDonish connected."
+
+msgid ""
+"«Ключ указан» означает, что ключ есть в .env; работоспособность ключа "
+"проверяется при первом запросе. Ключи хранятся только в .env на сервере, не "
+"показываются в браузере и не редактируются через веб-интерфейс."
+msgstr ""
+"“Key set” means the key is present in .env; whether it works is checked on "
+"the first request. Keys are stored only in .env on the server, are never "
+"shown in the browser and cannot be edited in the web interface."
+
+msgid "Автоматическая запись"
+msgstr "Automatic enrollment"
+
+msgid "Автоматически подтверждать запись на курсы"
+msgstr "Automatically approve course enrollments"
+
+msgid "Автор"
+msgstr "Author"
+
+msgid "Авторизация eDonish истекла. Подключитесь заново."
+msgstr "eDonish authorization has expired. Please reconnect."
+
+msgid "Авторизация истекла"
+msgstr "Authorization expired"
+
+msgid "Авторы"
+msgstr "Authors"
+
+msgid "Администратор"
+msgstr "Administrator"
+
+msgid ""
+"Администратор должен создать ключ YouTube Data API v3 в Google Cloud Console"
+" и указать YOUTUBE_API_KEY в .env. Пока можно открыть видео по ссылке:"
+msgstr ""
+"The administrator must create a YouTube Data API v3 key in Google Cloud "
+"Console and set YOUTUBE_API_KEY in .env. Meanwhile you can open a video by "
+"link:"
+
+msgid ""
+"Администратор должен создать ключ на platform.openai.com и указать его в "
+".env: OPENAI_API_KEY=… , затем перезапустить сайт. Подробнее — README.md, "
+"раздел «ChatGPT»."
+msgstr ""
+"The administrator must create a key at platform.openai.com and set it in "
+".env: OPENAI_API_KEY=… , then restart the site. See README.md, “ChatGPT” "
+"section."
+
+msgid "Администрирование"
+msgstr "Administration"
+
+msgid "Адрес"
+msgstr "Address"
+
+msgid "Аккаунт"
+msgstr "Account"
+
+msgid "Аккаунт «Горизонт», если учитель пользуется платформой"
+msgstr "Gorizont account, if the teacher uses the platform"
+
+msgid "Аккаунт активен (снимите, чтобы заблокировать)"
+msgstr "Account active (uncheck to block)"
+
+msgid "Аккаунт восстановлен."
+msgstr "Account restored."
+
+msgid "Аккаунт заблокирован администратором. %(reason)s"
+msgstr "The account has been blocked by an administrator. %(reason)s"
+
+msgid "Аккаунт заблокирован."
+msgstr "Account blocked."
+
+msgid "Активен"
+msgstr "Active"
+
+msgid "Активна"
+msgstr "Active"
+
+msgid "Активность"
+msgstr "Activity"
+
+msgid "Активность (действия в журнале), 14 дней"
+msgstr "Activity (log actions), 14 days"
+
+msgid "Активные"
+msgstr "Active"
+
+msgid "Активные задания"
+msgstr "Active assignments"
+
+msgid "Аналитика курсов"
+msgstr "Course analytics"
+
+msgid "Английский"
+msgstr "English"
+
+msgid "Балл"
+msgstr "Score"
+
+msgid "Балл больше максимального."
+msgstr "Score exceeds the maximum."
+
+msgid "Балл должен быть от 0 до %d."
+msgstr "Score must be between 0 and %d."
+
+msgid "Баллы"
+msgstr "Points"
+
+msgid "Без задания"
+msgstr "No assignment"
+
+msgid "Без книги"
+msgstr "No book"
+
+msgid "Без курса"
+msgstr "No course"
+
+msgid "Без текста"
+msgstr "No text"
+
+msgid "Без урока"
+msgstr "No lesson"
+
+msgid "Без учебника"
+msgstr "No textbook"
+
+msgid "Бесплатно"
+msgstr "Free"
+
+msgid "Библиотека"
+msgstr "Library"
+
+msgid "Ближайшие занятия"
+msgstr "Upcoming classes"
+
+msgid "Ближайшие контрольные"
+msgstr "Upcoming tests"
+
+msgid "Ближайшие онлайн-уроки"
+msgstr "Upcoming live lessons"
+
+msgid "Ближайшие уроки"
+msgstr "Upcoming lessons"
+
+msgid "Большие вопросы. Ясные ответы."
+msgstr "Big questions. Clear answers."
+
+msgid "Браузер не поддерживает синтез речи."
+msgstr "Your browser does not support speech synthesis."
+
+msgid ""
+"В браузере нет голоса для выбранного языка. Установите системный голос "
+"(Windows/macOS/Android) или используйте Chrome/Edge."
+msgstr ""
+"Your browser has no voice for the selected language. Install a system voice "
+"(Windows/macOS/Android) or use Chrome/Edge."
+
+msgid "В документе нет оглавления"
+msgstr "This document has no table of contents"
+
+msgid "В избранное"
+msgstr "Add to favorites"
+
+msgid "В избранном"
+msgstr "In favorites"
+
+msgid "В категории есть курсы — удаление невозможно."
+msgstr "The category contains courses — it cannot be deleted."
+
+msgid "В классе нет учеников с подтверждённым профилем."
+msgstr "There are no students with a confirmed profile in this class."
+
+msgid "В очереди"
+msgstr "Queued"
+
+msgid "В процессе"
+msgstr "In progress"
+
+msgid "В тесте нет вопросов."
+msgstr "The test has no questions."
+
+msgid "Важные действия пользователей и администраторов."
+msgstr "Important actions of users and administrators."
+
+msgid "Валюта"
+msgstr "Currency"
+
+msgid "Вариант"
+msgstr "Option"
+
+msgid "Варианты ответа (отметьте правильные)"
+msgstr "Answer options (mark the correct ones)"
+
+msgid "Ваш AI Teacher"
+msgstr "Your AI Teacher"
+
+msgid "Ваш ответ"
+msgstr "Your answer"
+
+msgid "Ваш персональный помощник в учёбе"
+msgstr "Your personal learning companion"
+
+msgid "Ваш потенциал — без ограничений"
+msgstr "Your potential, unlocked"
+
+msgid "Ваш прогресс"
+msgstr "Your progress"
+
+msgid "Ваш путь в обучении начинается с любопытства."
+msgstr "Your learning journey starts with a little curiosity."
+
+msgid "Ваша работа"
+msgstr "Your work"
+
+msgid "Ваша следующая глава ждёт."
+msgstr "Your next chapter is waiting."
+
+msgid "Ваша следующая глава."
+msgstr "Your next chapter."
+
+msgid "Ваше пространство обучения"
+msgstr "Your learning space"
+
+msgid "Ваши амбиции. Более умный путь вперёд."
+msgstr "Your ambition. A smarter way forward."
+
+msgid "Ваши курсы, ученики и ближайшие занятия."
+msgstr "Your courses, students and upcoming classes."
+
+msgid "Введите минимум 2 символа"
+msgstr "Enter at least 2 characters"
+
+msgid "Вдохновляйте на новые открытия."
+msgstr "Inspire the next breakthrough."
+
+msgid "Ведёт курсов"
+msgstr "Courses taught"
+
+msgid "Великое начинается"
+msgstr "Great things begin"
+
+msgid "Вернуть на доработку"
+msgstr "Return for rework"
+
+msgid "Вид работы"
+msgstr "Type of work"
+
+msgid "Видео"
+msgstr "Video"
+
+msgid "Видео (YouTube)"
+msgstr "Video (YouTube)"
+
+msgid "Видео на английском"
+msgstr "Videos in English"
+
+msgid "Видео на русском"
+msgstr "Videos in Russian"
+
+msgid "Видео на таджикском"
+msgstr "Videos in Tajik"
+
+msgid "Видео не найдены"
+msgstr "No videos found"
+
+msgid "Видеоконференции с доской, чатом и демонстрацией экрана."
+msgstr "Video conferences with a whiteboard, chat and screen sharing."
+
+msgid "Видны только вам"
+msgstr "Visible only to you"
+
+msgid "Включено"
+msgstr "Enabled"
+
+msgid "Включить импорт данных"
+msgstr "Enable data import"
+
+msgid "Владелец"
+msgstr "Owner"
+
+msgid "Возвращено на доработку"
+msgstr "Returned for rework"
+
+msgid "Возможно, она была удалена или у вас нет к ней доступа."
+msgstr "It may have been deleted, or you don't have access to it."
+
+msgid "Войдите, чтобы записаться"
+msgstr "Log in to enroll"
+
+msgid "Войти"
+msgstr "Log in"
+
+msgid "Войти в зал ожидания"
+msgstr "Enter the waiting room"
+
+msgid "Войти в комнату"
+msgstr "Enter the room"
+
+msgid "Войти в своё пространство"
+msgstr "Sign in to your workspace"
+
+msgid "Вопрос"
+msgstr "Question"
+
+msgid "Вопрос AI по уроку"
+msgstr "Ask AI about the lesson"
+
+msgid "Вопрос AI по учебнику"
+msgstr "Ask AI about the textbook"
+
+msgid "Вопрос добавлен."
+msgstr "Question added."
+
+msgid "Вопросов"
+msgstr "Questions"
+
+msgid "Вопросов AI Teacher"
+msgstr "AI Teacher questions"
+
+msgid "Вопросов пока нет."
+msgstr "No questions yet."
+
+msgid "Вопросы"
+msgstr "Questions"
+
+msgid "Воскресенье"
+msgstr "Sunday"
+
+msgid "Восстановить"
+msgstr "Restore"
+
+msgid "Восстановление пароля"
+msgstr "Password recovery"
+
+msgid "Время"
+msgstr "Time"
+
+msgid "Время / кабинет"
+msgstr "Time / room"
+
+msgid "Время вышло — тест отправлен автоматически."
+msgstr "Time is up — the test was submitted automatically."
+
+msgid "Время вышло. Тест отправлен автоматически."
+msgstr "Time is up. The test was submitted automatically."
+
+msgid "Время занятия уже прошло."
+msgstr "The class time has already passed."
+
+msgid "Время окончания должно быть позже начала."
+msgstr "End time must be later than start time."
+
+msgid "Время, мин (0 — без ограничения)"
+msgstr "Time, min (0 — unlimited)"
+
+msgid "Все"
+msgstr "All"
+
+msgid "Все задания выполнены"
+msgstr "All assignments completed"
+
+msgid "Все задания по вашим курсам."
+msgstr "All assignments for your courses."
+
+msgid "Все категории"
+msgstr "All categories"
+
+msgid "Все курсы"
+msgstr "All courses"
+
+msgid "Все пользователи"
+msgstr "All users"
+
+msgid "Все пользователи платформы"
+msgstr "All platform users"
+
+msgid "Все предметы"
+msgstr "All subjects"
+
+msgid "Все роли"
+msgstr "All roles"
+
+msgid "Все статусы"
+msgstr "All statuses"
+
+msgid "Все ученики курса"
+msgstr "All students of the course"
+
+msgid "Все учителя"
+msgstr "All teachers"
+
+msgid "Всё о вашей школе в одном месте."
+msgstr "Everything about your school in one place."
+
+msgid "Всё проверено!"
+msgstr "Everything is checked!"
+
+msgid "Вторник"
+msgstr "Tuesday"
+
+msgid "Вход"
+msgstr "Sign-in"
+
+msgid "Вы"
+msgstr "You"
+
+msgid "Вы ещё не записаны ни на один курс."
+msgstr "You are not enrolled in any course yet."
+
+msgid "Вы ещё не смотрели видео."
+msgstr "You haven't watched any videos yet."
+
+msgid "Вы записаны на курс «%s»"
+msgstr "You are enrolled in “%s”"
+
+msgid "Вы записаны на курс!"
+msgstr "You are enrolled in the course!"
+
+msgid "Вы назначены преподавателем курса «%s»"
+msgstr "You have been assigned as the teacher of “%s”"
+
+msgid "Вы пока не записаны на курсы."
+msgstr "You are not enrolled in any courses yet."
+
+msgid "Вы попадёте в урок автоматически, когда учитель его начнёт."
+msgstr "You will join the lesson automatically when the teacher starts it."
+
+msgid "Вы уже подали заявку или записаны на этот курс."
+msgstr "You have already applied or are enrolled in this course."
+
+msgid "Выберите или получите субтитры на вкладке «Источники»."
+msgstr "Select or get subtitles on the “Sources” tab."
+
+msgid "Выберите класс и предмет"
+msgstr "Choose a class and subject"
+
+msgid "Выберите курс."
+msgstr "Select a course."
+
+msgid "Выберите файл .srt/.vtt и язык."
+msgstr "Choose an .srt/.vtt file and a language."
+
+msgid "Выберите…"
+msgstr "Choose…"
+
+msgid "Выбор окружения"
+msgstr "Choose environment"
+
+msgid "Выдано"
+msgstr "Issued"
+
+msgid ""
+"Выдаются после завершения курса. У каждого — уникальный номер для проверки."
+msgstr ""
+"Issued after completing a course. Each has a unique number for verification."
+
+msgid "Выйти"
+msgstr "Log out"
+
+msgid "Выключено"
+msgstr "Disabled"
+
+msgid "Выключено. Чтобы включить: STT_ENABLED=True и OPENAI_API_KEY в .env."
+msgstr "Disabled. To enable: STT_ENABLED=True and OPENAI_API_KEY in .env."
+
+msgid "Выключить микрофон"
+msgstr "Mute microphone"
+
+msgid "Выполнено"
+msgstr "Completed"
+
+msgid "Выполняется"
+msgstr "In progress"
+
+msgid "Выставить оценку"
+msgstr "Grade"
+
+msgid "Выставить оценку вручную"
+msgstr "Add a grade manually"
+
+msgid "Главная"
+msgstr "Home"
+
+msgid "Главное управление образования г. Душанбе, ГУП «Шаҳри ҳушманд»"
+msgstr "Dushanbe City Education Department, SUE “Shahri hushmand”"
+
+msgid "Говорите…"
+msgstr "Speak…"
+
+msgid "Год"
+msgstr "Year"
+
+msgid "Год издания"
+msgstr "Publication year"
+
+msgid "Годовая"
+msgstr "Annual"
+
+msgid "Голос"
+msgstr "Voice"
+
+msgid "Голосовой ввод"
+msgstr "Voice input"
+
+msgid ""
+"Голосовой ввод не поддерживается этим браузером (используйте Chrome или "
+"Edge)."
+msgstr "Voice input is not supported by this browser (use Chrome or Edge)."
+
+msgid "Город"
+msgstr "City"
+
+msgid "Готово"
+msgstr "Ready"
+
+msgid "Громкость озвучки"
+msgstr "Voice volume"
+
+msgid "Групп нет. Группы позволяют назначать задания и уроки части учеников."
+msgstr ""
+"No groups. Groups let you assign tasks and lessons to part of the students."
+
+msgid "Группа"
+msgstr "Group"
+
+msgid "Группа с таким названием уже есть."
+msgstr "A group with this name already exists."
+
+msgid "Группа создана."
+msgstr "Group created."
+
+msgid "Группы"
+msgstr "Groups"
+
+msgid "Группы должны принадлежать выбранному курсу."
+msgstr "Groups must belong to the selected course."
+
+msgid ""
+"Группы: удерживайте Ctrl/Cmd для выбора нескольких. Если ничего не выбрано —"
+" задание получат все ученики курса."
+msgstr ""
+"Groups: hold Ctrl/Cmd to select several. If none is selected, all course "
+"students get the assignment."
+
+msgid "Данные о школе подтверждены учеником"
+msgstr "School details confirmed by the student"
+
+msgid "Дата"
+msgstr "Date"
+
+msgid "Дата выдачи"
+msgstr "Issue date"
+
+msgid "Дата начала"
+msgstr "Start date"
+
+msgid "Дата окончания"
+msgstr "End date"
+
+msgid "Дата окончания раньше даты начала."
+msgstr "End date is earlier than start date."
+
+msgid "Действие"
+msgstr "Action"
+
+msgid "Действие, например user.block"
+msgstr "Action, e.g. user.block"
+
+msgid "Действий"
+msgstr "Actions"
+
+msgid "Демонстрация экрана"
+msgstr "Screen sharing"
+
+msgid "День"
+msgstr "Day"
+
+msgid "Диалогов пока нет."
+msgstr "No conversations yet."
+
+msgid "Динамика"
+msgstr "Trend"
+
+msgid "Длительность, мин"
+msgstr "Duration, min"
+
+msgid "Для вопроса с одним ответом отметьте ровно один вариант."
+msgstr "For a single-answer question, mark exactly one option."
+
+msgid "Для проверки нужен источник (название и ссылка или файл)."
+msgstr "Verification requires a source (name and link or file)."
+
+msgid "Дней подряд"
+msgstr "Day streak"
+
+msgid "Добавить"
+msgstr "Add"
+
+msgid "Добавить в личное расписание"
+msgstr "Add to personal schedule"
+
+msgid "Добавить вопрос"
+msgstr "Add a question"
+
+msgid "Добавить вручную"
+msgstr "Add manually"
+
+msgid "Добавить задание вручную"
+msgstr "Add assignment manually"
+
+msgid "Добавить заметку"
+msgstr "Add note"
+
+msgid "Добавить занятие в неделю"
+msgstr "Add a weekly class"
+
+msgid "Добавить книгу"
+msgstr "Add book"
+
+msgid "Добавить урок"
+msgstr "Add lesson"
+
+msgid "Добавить ученика"
+msgstr "Add student"
+
+msgid "Добавить учителя"
+msgstr "Add teacher"
+
+msgid "Добавлено вручную"
+msgstr "Added manually"
+
+msgid "Добавляйте курсы в избранное из каталога."
+msgstr "Add courses to favorites from the catalog."
+
+msgid ""
+"Добавляйте только учебники из официальных или разрешённых источников. Новые "
+"записи получают статус «Не проверен» и не показываются ученикам, пока "
+"администратор не проверит источник."
+msgstr ""
+"Add only textbooks from official or permitted sources. New entries are "
+"marked “Not verified” and are hidden from students until an administrator "
+"checks the source."
+
+msgid "Добавьте первый урок."
+msgstr "Add the first lesson."
+
+msgid "Добавьте текст ответа или файл."
+msgstr "Add answer text or a file."
+
+msgid "Добавьте хотя бы один вопрос."
+msgstr "Add at least one question."
+
+msgid "Добро пожаловать в «Горизонт»!"
+msgstr "Welcome to Gorizont!"
+
+msgid "Документ"
+msgstr "Document"
+
+msgid ""
+"Документы, презентации и таблицы от преподавателей курсов. Книги — в "
+"Цифровой библиотеке."
+msgstr ""
+"Documents, presentations and spreadsheets from course instructors. Books are"
+" in the Digital Library."
+
+msgid "Должно быть позже даты начала."
+msgstr "Must be later than the start date."
+
+msgid "Должно относиться к выбранному курсу."
+msgstr "Must belong to the selected course."
+
+msgid "Домашние"
+msgstr "Homework"
+
+msgid "Домашние задания"
+msgstr "Homework"
+
+msgid "Домашние задания, расписание и посещаемость"
+msgstr "Homework, timetable and attendance"
+
+msgid ""
+"Домашняя и классная работа от учителей. Откройте задание, выполните и "
+"нажмите «Сдать работу»."
+msgstr ""
+"Homework and classwork from your teachers. Open an assignment, do it and "
+"press “Submit work”."
+
+msgid ""
+"Домашняя и классная работа. Откройте задание, чтобы увидеть сданные работы и"
+" поставить оценку."
+msgstr ""
+"Homework and classwork. Open an assignment to see submitted work and grade "
+"it."
+
+msgid "Домашняя работа"
+msgstr "Homework"
+
+msgid "Дополнительные курсы и онлайн-уроки"
+msgstr "Additional courses and online lessons"
+
+msgid "Дорожки на YouTube (captions.list)"
+msgstr "YouTube tracks (captions.list)"
+
+msgid "Доска"
+msgstr "Whiteboard"
+
+msgid "Достижение"
+msgstr "Achievement"
+
+msgid "Достижения"
+msgstr "Achievements"
+
+msgid "Достижения и награды"
+msgstr "Achievements and badges"
+
+msgid "Доступ"
+msgstr "Access"
+
+msgid "Доступ запрещён"
+msgstr "Access denied"
+
+msgid "Доступен до"
+msgstr "Available until"
+
+msgid "Доступен с"
+msgstr "Available from"
+
+msgid "Доступно только при официальном подключении"
+msgstr "Available only with an official connection"
+
+msgid "Доступных тестов нет."
+msgstr "No tests available."
+
+msgid "Другое"
+msgstr "Other"
+
+msgid ""
+"Если аккаунт с таким email существует, мы отправили инструкции по сбросу "
+"пароля."
+msgstr ""
+"If an account with this email exists, we have sent password reset "
+"instructions."
+
+msgid ""
+"Если задано — запись личная (импорт/вручную) и видна только этому ученику"
+msgstr ""
+"If set, the record is personal (import/manual) and visible only to this "
+"student"
+
+msgid "Ещё"
+msgstr "More"
+
+msgid "Ждут проверки"
+msgstr "Awaiting review"
+
+msgid "Журнал"
+msgstr "Log"
+
+msgid "Журнал безопасности"
+msgstr "Security log"
+
+msgid "Журнал действий"
+msgstr "Activity log"
+
+msgid "Журнал оценок"
+msgstr "Gradebook"
+
+msgid "Заблокирован"
+msgstr "Blocked"
+
+msgid "Заблокированные"
+msgstr "Blocked"
+
+msgid "Заблокировать"
+msgstr "Block"
+
+msgid "Забыли пароль?"
+msgstr "Forgot password?"
+
+msgid "Завершено курсов"
+msgstr "Courses completed"
+
+msgid "Завершили"
+msgstr "Completed"
+
+msgid "Завершить"
+msgstr "Finish"
+
+msgid "Завершить курс для ученика и выдать сертификат?"
+msgstr "Complete the course for the student and issue a certificate?"
+
+msgid "Завершить можно только активную запись."
+msgstr "Only an active enrollment can be completed."
+
+msgid "Завершить тест"
+msgstr "Finish test"
+
+msgid "Завершить урок"
+msgstr "End lesson"
+
+msgid "Завершить урок для всех?"
+msgstr "End the lesson for everyone?"
+
+msgid "Завершён"
+msgstr "Completed"
+
+msgid "Заголовок"
+msgstr "Title"
+
+msgid ""
+"Загружайте только книги в общественном достоянии, под открытой лицензией, "
+"собственные материалы или с разрешения правообладателя."
+msgstr ""
+"Upload only public-domain or openly licensed books, your own materials, or "
+"books with the rights holder's permission."
+
+msgid "Загружен преподавателем"
+msgstr "Uploaded by a teacher"
+
+msgid ""
+"Загруженные файлы (аватары, работы, PDF) хранятся временно и удаляются при "
+"перезапуске сервера."
+msgstr ""
+"Uploaded files (avatars, work, PDFs) are stored temporarily and are deleted "
+"when the server restarts."
+
+msgid "Загрузите аудио и подтвердите право на его использование."
+msgstr "Upload audio and confirm your right to use it."
+
+msgid "Загрузить"
+msgstr "Upload"
+
+msgid "Загрузить в библиотеку"
+msgstr "Upload to library"
+
+msgid "Загрузить файл субтитров (.srt / .vtt)"
+msgstr "Upload a subtitle file (.srt / .vtt)"
+
+msgid ""
+"Загрузка дорожек через captions.download требует OAuth владельца канала "
+"(YOUTUBE_OAUTH_*)."
+msgstr ""
+"Downloading tracks via captions.download requires the channel owner's OAuth "
+"(YOUTUBE_OAUTH_*)."
+
+msgid "Загрузка материала"
+msgstr "Upload material"
+
+msgid "Задание"
+msgstr "Assignment"
+
+msgid "Задание будет видно только вам и помечено как «Добавлено вручную»."
+msgstr ""
+"The assignment will be visible only to you and marked “Added manually”."
+
+msgid "Задание добавлено в личный список."
+msgstr "Assignment added to your personal list."
+
+msgid "Задание опубликовано для класса."
+msgstr "Assignment published for the class."
+
+msgid "Задание сдано"
+msgstr "Assignment submitted"
+
+msgid "Задание сохранено."
+msgstr "Assignment saved."
+
+msgid "Задание: %s"
+msgstr "Assignment: %s"
+
+msgid "Заданий нет."
+msgstr "No assignments."
+
+msgid "Заданий пока нет — создайте первое."
+msgstr "No assignments yet — create the first one."
+
+msgid "Заданий пока нет."
+msgstr "No assignments yet."
+
+msgid "Задания"
+msgstr "Assignments"
+
+msgid "Задания к уроку"
+msgstr "Lesson assignments"
+
+msgid "Задания классам"
+msgstr "Class assignments"
+
+msgid ""
+"Задания, тесты с автопроверкой, достижения и сертификаты об окончании курса."
+msgstr ""
+"Assignments, auto-graded tests, achievements and course completion "
+"certificates."
+
+msgid "Закладка"
+msgstr "Bookmark"
+
+msgid "Закладки"
+msgstr "Bookmarks"
+
+msgid "Зал ожидания"
+msgstr "Waiting room"
+
+msgid "Замена"
+msgstr "Substitution"
+
+msgid "Заметка к текущей странице"
+msgstr "Note for the current page"
+
+msgid "Заметки"
+msgstr "Notes"
+
+msgid "Занятий идёт сейчас"
+msgstr "Classes in progress now"
+
+msgid "Записать ученика"
+msgstr "Enroll a student"
+
+msgid "Записаться на курс"
+msgstr "Enroll in the course"
+
+msgid "Записей нет"
+msgstr "No records"
+
+msgid "Записи"
+msgstr "Recordings"
+
+msgid "Записи на курсы"
+msgstr "Course enrollments"
+
+msgid "Записываться на курсы могут только ученики."
+msgstr "Only students can enroll in courses."
+
+msgid "Запись"
+msgstr "Recording"
+
+msgid "Запись добавлена (помечена как «Добавлено вручную»)."
+msgstr "Record added (marked “Added manually”)."
+
+msgid "Запись закрыта"
+msgstr "Enrollment closed"
+
+msgid "Запись запрещена настройками приватности."
+msgstr "Recording is forbidden by privacy settings."
+
+msgid "Запись на курс"
+msgstr "Course enrollment"
+
+msgid "Запись на курс «%s» подтверждена"
+msgstr "Enrollment in “%s” confirmed"
+
+msgid "Запись на курс сейчас закрыта."
+msgstr "Enrollment in this course is currently closed."
+
+msgid "Запись на этот курс сейчас недоступна."
+msgstr "Enrollment in this course is currently unavailable."
+
+msgid "Запись отменена."
+msgstr "Enrollment cancelled."
+
+msgid "Запись подтверждает администратор или преподаватель."
+msgstr "Enrollment is confirmed by an administrator or teacher."
+
+msgid "Запись сохранена"
+msgstr "Recording saved"
+
+msgid "Запланирован"
+msgstr "Scheduled"
+
+msgid "Запланировать онлайн-урок"
+msgstr "Schedule a live lesson"
+
+msgid "Запланировать урок"
+msgstr "Schedule a lesson"
+
+msgid "Запрос на запись урока"
+msgstr "Lesson recording request"
+
+msgid "Запросить снова"
+msgstr "Request again"
+
+msgid "Запросить согласие на запись"
+msgstr "Request recording consent"
+
+msgid "Зарегистрирован"
+msgstr "Registered"
+
+msgid "Зарегистрироваться"
+msgstr "Sign up"
+
+msgid "Заявка на курс «%s»"
+msgstr "Application for “%s”"
+
+msgid "Заявка на курс «%s» отклонена"
+msgstr "Application for “%s” was rejected"
+
+msgid "Заявка ожидает подтверждения."
+msgstr "Application awaiting approval."
+
+msgid "Заявка отправлена. Ожидайте подтверждения."
+msgstr "Application sent. Wait for approval."
+
+msgid "Заявки"
+msgstr "Applications"
+
+msgid "Заявки на запись"
+msgstr "Enrollment applications"
+
+msgid "Заявок на запись ожидают решения"
+msgstr "Enrollment applications awaiting decision"
+
+msgid "Здравствуйте"
+msgstr "Hello"
+
+msgid "Идёт обучение"
+msgstr "In progress"
+
+msgid "Идёт сейчас"
+msgstr "Live now"
+
+msgid "Избранное"
+msgstr "Favorites"
+
+msgid "Избранные курсы"
+msgstr "Favorite courses"
+
+msgid "Издательство"
+msgstr "Publisher"
+
+msgid "Издательство, год"
+msgstr "Publisher, year"
+
+msgid "Изменений нет"
+msgstr "No changes"
+
+msgid "Изменения в расписании"
+msgstr "Timetable changes"
+
+msgid "Изменения сохранены."
+msgstr "Changes saved."
+
+msgid "Изменить / перенести урок"
+msgstr "Edit / reschedule lesson"
+
+msgid "Иконка — класс Bootstrap Icons, например"
+msgstr "Icon — a Bootstrap Icons class, e.g."
+
+msgid "Импорт"
+msgstr "Import"
+
+msgid "Импорт данных"
+msgstr "Data import"
+
+msgid "Импорт из файла"
+msgstr "Import from file"
+
+msgid ""
+"Импорт расписания, заданий и контрольных для всего класса или оценок и "
+"посещаемости для конкретного ученика. Записи помечаются как «Импорт файла»."
+msgstr ""
+"Import timetable, assignments and tests for a whole class, or grades and "
+"attendance for a specific student. Records are marked “File import”."
+
+msgid "Импорт файла"
+msgstr "File import"
+
+msgid "Импорт файлов"
+msgstr "File import"
+
+msgid "Импорт школьных данных"
+msgstr "School data import"
+
+msgid "Импорт: добавлено %(c)d, обновлено %(u)d, пропущено %(s)d."
+msgstr "Import: %(c)d added, %(u)d updated, %(s)d skipped."
+
+msgid "Импортировать"
+msgstr "Import"
+
+msgid "Имя, логин, email"
+msgstr "Name, username, email"
+
+msgid "Инвестируйте в себя"
+msgstr "Invest in yourself"
+
+msgid "Инструкция"
+msgstr "Instructions"
+
+msgid "Интеграции"
+msgstr "Integrations"
+
+msgid "Интеграции eDonish"
+msgstr "eDonish integrations"
+
+msgid ""
+"Информационная программа сферы образования города Душанбе: электронный "
+"журнал, дневник и расписание."
+msgstr ""
+"Information system of Dushanbe city education: e-journal, diary and "
+"timetable."
+
+msgid "Исключить ученика из курса?"
+msgstr "Remove the student from the course?"
+
+msgid "Исполняемые файлы запрещены."
+msgstr "Executable files are not allowed."
+
+msgid "История"
+msgstr "History"
+
+msgid "История диалогов"
+msgstr "Conversation history"
+
+msgid "История обучения"
+msgstr "Learning history"
+
+msgid "История оценок"
+msgstr "Grade history"
+
+msgid "История пока пуста."
+msgstr "History is empty so far."
+
+msgid "История попыток"
+msgstr "Attempt history"
+
+msgid "История просмотров"
+msgstr "Watch history"
+
+msgid "История синхронизации и импорта"
+msgstr "Sync and import history"
+
+msgid "Источник"
+msgstr "Source"
+
+msgid "Источники"
+msgstr "Sources"
+
+msgid "Итого"
+msgstr "Total"
+
+msgid "Итоговый балл"
+msgstr "Final score"
+
+msgid "К тесту"
+msgstr "Back to test"
+
+msgid "Кабинет"
+msgstr "Room"
+
+msgid "Каждый результат с новой строки"
+msgstr "One outcome per line"
+
+msgid ""
+"Каждый шаг вперёд — шаг к вашему будущему. Сделаем сегодняшний день "
+"полезным."
+msgstr ""
+"Every step forward is a step toward your future. Let's make today count."
+
+msgid "Как в настройках платформы"
+msgstr "As in platform settings"
+
+msgid "Как это работает"
+msgstr "How it works"
+
+msgid "Календарь"
+msgstr "Calendar"
+
+msgid "Камера"
+msgstr "Camera"
+
+msgid "Камера/микрофон недоступны — вы подключены только для просмотра."
+msgstr "Camera/microphone unavailable — you are connected in view-only mode."
+
+msgid "Каталог"
+msgstr "Catalog"
+
+msgid "Каталог курсов"
+msgstr "Course catalog"
+
+msgid "Каталог проверенных учебников"
+msgstr "Verified textbook catalog"
+
+msgid "Каталог учебников"
+msgstr "Textbook catalog"
+
+msgid "Категории"
+msgstr "Categories"
+
+msgid "Категории предметов"
+msgstr "Subject categories"
+
+msgid "Категория"
+msgstr "Category"
+
+msgid "Категория сохранена."
+msgstr "Category saved."
+
+msgid "Класс"
+msgstr "Class"
+
+msgid "Класс (параллель)"
+msgstr "Grade (year)"
+
+msgid "Класс / курс"
+msgstr "Grade / year"
+
+msgid "Класс / язык"
+msgstr "Class / language"
+
+msgid "Класс и предмет"
+msgstr "Class and subject"
+
+msgid "Классная работа"
+msgstr "Classwork"
+
+msgid "Классные"
+msgstr "Classwork"
+
+msgid "Классный руководитель"
+msgstr "Homeroom teacher"
+
+msgid "Классов"
+msgstr "Classes"
+
+msgid "Классы"
+msgstr "Classes"
+
+msgid "Ключ указан"
+msgstr "Key set"
+
+msgid "Ключевые показатели «Горизонт» в реальном времени."
+msgstr "Gorizont key metrics in real time."
+
+msgid "Книга"
+msgstr "Book"
+
+msgid "Книга сохранена."
+msgstr "Book saved."
+
+msgid "Книга удалена."
+msgstr "Book deleted."
+
+msgid "Книги"
+msgstr "Books"
+
+msgid "Книги библиотеки"
+msgstr "Library books"
+
+msgid "Книги не найдены."
+msgstr "No books found."
+
+msgid ""
+"Книги по программированию, науке, языкам и не только — только легально "
+"доступные материалы."
+msgstr ""
+"Books on programming, science, languages and more — only legally available "
+"materials."
+
+msgid "Код"
+msgstr "Code"
+
+msgid "Код предмета"
+msgstr "Subject code"
+
+msgid "Комментарий"
+msgstr "Comment"
+
+msgid "Комментарий ученику"
+msgstr "Comment to student"
+
+msgid "Комментарий учителя"
+msgstr "Teacher's comment"
+
+msgid "Кому"
+msgstr "To"
+
+msgid "Конец"
+msgstr "End"
+
+msgid "Контрольная"
+msgstr "Test"
+
+msgid "Контрольная добавлена в расписание класса."
+msgstr "Test added to the class schedule."
+
+msgid "Контрольные"
+msgstr "Tests"
+
+msgid "Контрольные и экзамены"
+msgstr "Tests and exams"
+
+msgid "Копировать"
+msgstr "Copy"
+
+msgid "Краткий конспект"
+msgstr "Short summary"
+
+msgid "Кратко"
+msgstr "Summary"
+
+msgid "Краткое название"
+msgstr "Short name"
+
+msgid "Краткое описание"
+msgstr "Short description"
+
+msgid "Куда отправимся сегодня?"
+msgstr "Where shall we go today?"
+
+msgid "Курс"
+msgstr "Course"
+
+msgid "Курс завершён, сертификат выдан."
+msgstr "Course completed, certificate issued."
+
+msgid "Курс обновлён."
+msgstr "Course updated."
+
+msgid "Курс пройден"
+msgstr "Course passed"
+
+msgid "Курс создан. Добавьте уроки."
+msgstr "Course created. Add lessons."
+
+msgid "Курс удалён."
+msgstr "Course deleted."
+
+msgid "Курсов"
+msgstr "Courses"
+
+msgid "Курсов завершено"
+msgstr "Courses completed"
+
+msgid "Курсов пока нет."
+msgstr "No courses yet."
+
+msgid "Курсы"
+msgstr "Courses"
+
+msgid "Курсы не найдены. Измените фильтры."
+msgstr "No courses found. Change the filters."
+
+msgid "Курсы от преподавателей «Горизонт» — от основ до продвинутого уровня."
+msgstr "Courses by Gorizont teachers — from basics to advanced."
+
+msgid ""
+"Курсы от экспертов, онлайн-уроки с доской и чатом, расписание и напоминания."
+msgstr ""
+"Expert-led courses, live lessons with a whiteboard and chat, schedules and "
+"reminders."
+
+msgid "Курсы от экспертов: развивайте навыки и делайте следующий шаг."
+msgstr "Courses from experts: build skills and take the next step."
+
+msgid "Курсы преподавателя"
+msgstr "Teacher's courses"
+
+msgid "Курсы, которые я веду"
+msgstr "Courses I teach"
+
+msgid "Ластик"
+msgstr "Eraser"
+
+msgid "Лимит сообщений AI в день на пользователя"
+msgstr "Daily AI message limit per user"
+
+msgid "Литера"
+msgstr "Letter"
+
+msgid "Лицензия"
+msgstr "License"
+
+msgid "Лицензия / основание размещения"
+msgstr "License / basis for publishing"
+
+msgid ""
+"Личная запись: видна только вам, помечена как «Добавлено вручную». Не меняет"
+" данные школы или eDonish."
+msgstr ""
+"Personal record: visible only to you, marked “Added manually”. It does not "
+"change school or eDonish data."
+
+msgid "Личная переписка учеников и учителей."
+msgstr "Private messages between students and teachers."
+
+msgid "Личное задание — видно только вам."
+msgstr "Personal assignment — visible only to you."
+
+msgid "Личные заметки"
+msgstr "Personal notes"
+
+msgid "Логотип"
+msgstr "Logo"
+
+msgid "Любой"
+msgstr "Any"
+
+msgid "Любой предмет"
+msgstr "Any subject"
+
+msgid "Любой статус"
+msgstr "Any status"
+
+msgid "Любой тип"
+msgstr "Any type"
+
+msgid "Любой язык"
+msgstr "Any language"
+
+msgid "Люди"
+msgstr "People"
+
+msgid "Макс."
+msgstr "Max."
+
+msgid "Максимальный балл"
+msgstr "Maximum score"
+
+msgid "Максимум учеников"
+msgstr "Maximum students"
+
+msgid "Материал добавлен в библиотеку."
+msgstr "Material added to the library."
+
+msgid "Материал добавлен."
+msgstr "Material added."
+
+msgid "Материалов нет."
+msgstr "No materials."
+
+msgid "Материалы"
+msgstr "Materials"
+
+msgid "Материалы можно добавить после сохранения урока."
+msgstr "Materials can be added after saving the lesson."
+
+msgid "Материалы преподавателей"
+msgstr "Instructor materials"
+
+msgid "Материалы урока"
+msgstr "Lesson materials"
+
+msgid "Мгновенная запись."
+msgstr "Instant enrollment."
+
+msgid "Меню"
+msgstr "Menu"
+
+msgid "Мест нет."
+msgstr "No seats left."
+
+msgid "Место / формат"
+msgstr "Location / format"
+
+msgid "Месяц"
+msgstr "Month"
+
+msgid "Микрофон"
+msgstr "Microphone"
+
+msgid "Мои закладки"
+msgstr "My bookmarks"
+
+msgid "Мои заметки"
+msgstr "My notes"
+
+msgid "Мои классы и предметы"
+msgstr "My classes and subjects"
+
+msgid "Мои курсы"
+msgstr "My courses"
+
+msgid "Мои оценки"
+msgstr "My grades"
+
+msgid "Мои уроки сегодня"
+msgstr "My lessons today"
+
+msgid "Мои учебники"
+msgstr "My textbooks"
+
+msgid "Мои ученики"
+msgstr "My students"
+
+msgid "Мой профиль"
+msgstr "My profile"
+
+msgid "Мой файл"
+msgstr "My file"
+
+msgid "Моя панель"
+msgstr "My dashboard"
+
+msgid "Моя работа"
+msgstr "My work"
+
+msgid "Моя школа"
+msgstr "My school"
+
+msgid "Моя школьная жизнь"
+msgstr "My School Life"
+
+msgid "Мы уже разбираемся. Попробуйте позже."
+msgstr "We're already looking into it. Please try again later."
+
+msgid "НЕМНОГО ПРОГРЕССА КАЖДЫЙ ДЕНЬ"
+msgstr "A LITTLE PROGRESS, EVERY DAY"
+
+msgid "На главную"
+msgstr "To the home page"
+
+msgid "На курсе нет свободных мест."
+msgstr "There are no free seats in the course."
+
+msgid "На проверке"
+msgstr "Under review"
+
+msgid "Нагрузка не назначена"
+msgstr "No teaching load assigned"
+
+msgid "Нагрузка не назначена — обратитесь к администратору."
+msgstr "No teaching load assigned — contact the administrator."
+
+msgid ""
+"Нажмите «Обновить», чтобы AI проанализировал ваш прогресс и предложил план."
+msgstr "Click “Refresh” so AI analyzes your progress and suggests a plan."
+
+msgid "Нажмите, чтобы присоединиться"
+msgstr "Click to join"
+
+msgid "Назад"
+msgstr "Back"
+
+msgid "Название"
+msgstr "Title"
+
+msgid "Название или фамилия учителя"
+msgstr "Title or teacher's last name"
+
+msgid "Название, автор"
+msgstr "Title, author"
+
+msgid ""
+"Название, автор и длительность появятся после подключения YOUTUBE_API_KEY."
+msgstr ""
+"Title, author and duration will appear once YOUTUBE_API_KEY is configured."
+
+msgid "Название, предмет, автор"
+msgstr "Title, subject, author"
+
+msgid "Название, тема, преподаватель"
+msgstr "Title, topic, teacher"
+
+msgid "Найдите направление"
+msgstr "Find your direction"
+
+msgid "Найдите свой курс"
+msgstr "Find your course"
+
+msgid "Найти"
+msgstr "Search"
+
+msgid "Найти в книге"
+msgstr "Search in book"
+
+msgid "Найти видео"
+msgstr "Find videos"
+
+msgid "Найти видеоуроки"
+msgstr "Find video lessons"
+
+msgid "Найти курс"
+msgstr "Find a course"
+
+msgid "Написать"
+msgstr "Message"
+
+msgid "Напр. «Министерство образования и науки РТ, maorif.tj»"
+msgstr "E.g. “Ministry of Education and Science of Tajikistan, maorif.tj”"
+
+msgid "Напр. «список учебников школы на 2026-2027»"
+msgstr "E.g. “school textbook list for 2026-2027”"
+
+msgid "Например: Пн, Ср 18:00"
+msgstr "E.g.: Mon, Wed 18:00"
+
+msgid "Настоящим подтверждается, что"
+msgstr "This is to certify that"
+
+msgid "Настройки"
+msgstr "Settings"
+
+msgid "Настройки платформы"
+msgstr "Platform settings"
+
+msgid "Настройки сохранены."
+msgstr "Settings saved."
+
+msgid "Настройки → Интеграции"
+msgstr "Settings → Integrations"
+
+msgid "Начало"
+msgstr "Start"
+
+msgid "Начальный"
+msgstr "Beginner"
+
+msgid "Начать"
+msgstr "Get started"
+
+msgid "Начать обучение"
+msgstr "Start learning"
+
+msgid "Начать путь"
+msgstr "Start your journey"
+
+msgid "Начать тест"
+msgstr "Start test"
+
+msgid "Начать тест? Таймер запустится сразу."
+msgstr "Start the test? The timer starts immediately."
+
+msgid "Начать урок"
+msgstr "Start lesson"
+
+msgid "Начните диалог"
+msgstr "Start a conversation"
+
+msgid "Не все участники дали согласие на запись."
+msgstr "Not all participants have consented to recording."
+
+msgid "Не настроено"
+msgstr "Not configured"
+
+msgid "Не определено: нет YOUTUBE_API_KEY."
+msgstr "Unknown: no YOUTUBE_API_KEY."
+
+msgid "Не подключено"
+msgstr "Not connected"
+
+msgid "Не проверен"
+msgstr "Not verified"
+
+msgid "Не сдан"
+msgstr "Failed"
+
+msgid "Не сдано"
+msgstr "Not submitted"
+
+msgid "Не согласен"
+msgstr "I do not agree"
+
+msgid "Не требуется"
+msgstr "Not required"
+
+msgid "Не удалось открыть PDF"
+msgstr "Could not open the PDF"
+
+msgid "Не удалось подключить eDonish."
+msgstr "Could not connect eDonish."
+
+msgid "Не удалось разобрать файл субтитров."
+msgstr "Could not parse the subtitle file."
+
+msgid "Не хватает данных"
+msgstr "Missing details"
+
+msgid "Недавние"
+msgstr "Recent"
+
+msgid "Недавние объявления"
+msgstr "Recent announcements"
+
+msgid "Недавняя активность"
+msgstr "Recent activity"
+
+msgid "Неделя"
+msgstr "Week"
+
+msgid "Недопустимый тип файла: %(ext)s"
+msgstr "Invalid file type: %(ext)s"
+
+msgid "Недостаточно прав."
+msgstr "Insufficient permissions."
+
+msgid "Неизвестный тип данных."
+msgstr "Unknown data type."
+
+msgid "Нельзя заблокировать себя."
+msgstr "You cannot block yourself."
+
+msgid "Нельзя отменить завершённый курс."
+msgstr "A completed course cannot be cancelled."
+
+msgid "Нельзя понизить или заблокировать собственную учётную запись."
+msgstr "You cannot demote or block your own account."
+
+msgid "Нельзя удалить себя."
+msgstr "You cannot delete yourself."
+
+msgid "Немного любопытства. Безграничные возможности."
+msgstr "A little curiosity. Limitless possibilities."
+
+msgid "Необязательно (выключено по умолчанию)"
+msgstr "Optional (disabled by default)"
+
+msgid "Несколько вариантов"
+msgstr "Multiple choice"
+
+msgid ""
+"Нет вашей школы в списке? Попросите администратора «Горизонт» добавить её. "
+"Подключение eDonish доступно в разделе «eDonish Connect»."
+msgstr ""
+"Your school isn't listed? Ask an Gorizont administrator to add it. eDonish "
+"connection is available in “eDonish Connect”."
+
+msgid "Нет готовых субтитров"
+msgstr "No subtitles ready"
+
+msgid "Нет доступа к выбранному контексту."
+msgstr "No access to the selected context."
+
+msgid "Нет доступа к этому уроку."
+msgstr "No access to this lesson."
+
+msgid "Нет записей"
+msgstr "No records"
+
+msgid "Нет запланированных занятий"
+msgstr "No scheduled classes"
+
+msgid "Нет запланированных уроков"
+msgstr "No scheduled lessons"
+
+msgid "Нет запланированных уроков."
+msgstr "No scheduled lessons."
+
+msgid "Нет материалов"
+msgstr "No materials"
+
+msgid "Нет назначенных учеников."
+msgstr "No students assigned."
+
+msgid "Нет несданных заданий"
+msgstr "No pending assignments"
+
+msgid "Нет обязательных колонок: %s"
+msgstr "Missing required columns: %s"
+
+msgid "Нет учеников"
+msgstr "No students"
+
+msgid "Ничего не найдено"
+msgstr "Nothing found"
+
+msgid "Ничего не найдено."
+msgstr "Nothing found."
+
+msgid "Новая глава обучения уже здесь"
+msgstr "The next chapter of learning is here"
+
+msgid "Новая группа"
+msgstr "New group"
+
+msgid "Новая запись"
+msgstr "New record"
+
+msgid "Новая категория"
+msgstr "New category"
+
+msgid "Новая книга"
+msgstr "New book"
+
+msgid "Новая оценка"
+msgstr "New grade"
+
+msgid "Новая оценка: %s"
+msgstr "New grade: %s"
+
+msgid "Новое"
+msgstr "New"
+
+msgid "Новое время: %s"
+msgstr "New time: %s"
+
+msgid "Новое задание"
+msgstr "New assignment"
+
+msgid "Новое задание: %s"
+msgstr "New assignment: %s"
+
+msgid "Новое объявление"
+msgstr "New announcement"
+
+msgid "Новое сообщение"
+msgstr "New message"
+
+msgid "Новое сообщение от %s"
+msgstr "New message from %s"
+
+msgid "Новые"
+msgstr "Newest"
+
+msgid "Новые домашние задания на проверку"
+msgstr "New homework to review"
+
+msgid "Новые курсы"
+msgstr "New courses"
+
+msgid "Новые материалы курса"
+msgstr "New course materials"
+
+msgid "Новые материалы: %s"
+msgstr "New materials: %s"
+
+msgid "Новые пользователи"
+msgstr "New users"
+
+msgid "Новый диалог"
+msgstr "New conversation"
+
+msgid "Новый диалог с…"
+msgstr "New conversation with…"
+
+msgid "Новый курс"
+msgstr "New course"
+
+msgid "Новый онлайн-урок"
+msgstr "New live lesson"
+
+msgid "Новый онлайн-урок: %s"
+msgstr "New live lesson: %s"
+
+msgid "Новый пароль"
+msgstr "New password"
+
+msgid "Новый пользователь"
+msgstr "New user"
+
+msgid "Новый тест"
+msgstr "New test"
+
+msgid "Новый тест: %s"
+msgstr "New test: %s"
+
+msgid "Новый урок"
+msgstr "New lesson"
+
+msgid "Новый урок: %s"
+msgstr "New lesson: %s"
+
+msgid "Новый ученик на курсе «%s»"
+msgstr "New student in “%s”"
+
+msgid "Нормализованное имя предмета для подбора учебников, напр. algebra"
+msgstr "Normalized subject name for textbook matching, e.g. algebra"
+
+msgid "Нужна доработка"
+msgstr "Needs rework"
+
+msgid "Нужно минимум два варианта ответа."
+msgstr "At least two answer options are required."
+
+msgid "О курсе"
+msgstr "About the course"
+
+msgid "Об eDonish"
+msgstr "About eDonish"
+
+msgid "Обзор"
+msgstr "Overview"
+
+msgid "Обзор платформы"
+msgstr "Platform overview"
+
+msgid "Обложка"
+msgstr "Cover"
+
+msgid "Обновить"
+msgstr "Refresh"
+
+msgid "Обрабатывается"
+msgstr "Processing"
+
+msgid "Обработано заявок: %d"
+msgstr "Applications processed: %d"
+
+msgid "Обсудить с AI Teacher"
+msgstr "Discuss with AI Teacher"
+
+msgid "Обучение"
+msgstr "Learning"
+
+msgid "Общественное достояние"
+msgstr "Public domain"
+
+msgid "Общий"
+msgstr "Shared"
+
+msgid "Объявление"
+msgstr "Announcement"
+
+msgid "Объявление отправлено классу."
+msgstr "Announcement sent to the class."
+
+msgid "Объявление отправлено."
+msgstr "Announcement sent."
+
+msgid "Объявлений нет"
+msgstr "No announcements"
+
+msgid "Объявлений пока нет"
+msgstr "No announcements yet"
+
+msgid "Объявлений пока нет."
+msgstr "No announcements yet."
+
+msgid "Объявления"
+msgstr "Announcements"
+
+msgid "Объявления школ"
+msgstr "School announcements"
+
+msgid "Объявления школы"
+msgstr "School announcements"
+
+msgid "Объясни законы Ньютона простыми словами"
+msgstr "Explain Newton's laws in simple words"
+
+msgid "Объяснить задание (AI Teacher)"
+msgstr "Explain the assignment (AI Teacher)"
+
+msgid "Объяснить тему"
+msgstr "Explain a topic"
+
+msgid "Оглавление"
+msgstr "Contents"
+
+msgid "Один аккаунт · два образовательных пространства"
+msgstr "One account · two learning spaces"
+
+msgid "Один вариант"
+msgstr "Single choice"
+
+msgid ""
+"Одна интеллектуальная платформа, чтобы учиться, расти и достигать большего. "
+"Курсы, онлайн-уроки, AI-учитель и видеоуроки с русскими субтитрами."
+msgstr ""
+"One intelligent platform to learn, grow and achieve more. Courses, live "
+"lessons, an AI teacher and video lessons with subtitles."
+
+msgid "Ожидает оплаты"
+msgstr "Awaiting payment"
+
+msgid "Ожидает подтверждения"
+msgstr "Awaiting approval"
+
+msgid "Ожидает проверки"
+msgstr "Awaiting review"
+
+msgid "Окружение"
+msgstr "Environment"
+
+msgid ""
+"Онлайн-оплата пока не подключена: после заявки администратор свяжется с вами"
+" и подтвердит оплату."
+msgstr ""
+"Online payment is not connected yet: after you apply, an administrator will "
+"contact you and confirm payment."
+
+msgid "Онлайн-урок"
+msgstr "Live lesson"
+
+msgid "Онлайн-урок сохранён."
+msgstr "Live lesson saved."
+
+msgid "Онлайн-уроки"
+msgstr "Live lessons"
+
+msgid "Онлайн-уроки, регулярные занятия, сроки заданий и экзамены."
+msgstr "Live lessons, regular classes, assignment deadlines and exams."
+
+msgid "Описание"
+msgstr "Description"
+
+msgid "Описание задания"
+msgstr "Assignment description"
+
+msgid "Оплачено"
+msgstr "Paid"
+
+msgid "Опоздание"
+msgstr "Late"
+
+msgid "Опоздание, мин"
+msgstr "Late, min"
+
+msgid "Опоздания"
+msgstr "Late arrivals"
+
+msgid "Определить автоматически"
+msgstr "Detect automatically"
+
+msgid "Опубликован"
+msgstr "Published"
+
+msgid "Опубликована"
+msgstr "Published"
+
+msgid "Опубликовано"
+msgstr "Published"
+
+msgid "Опубликовать"
+msgstr "Publish"
+
+msgid "Освобождён от оплаты"
+msgstr "Payment waived"
+
+msgid "Основание"
+msgstr "Evidence"
+
+msgid "Основано на"
+msgstr "Based on"
+
+msgid "Основная информация"
+msgstr "Basic information"
+
+msgid "Основное"
+msgstr "General"
+
+msgid "Основной язык обучения"
+msgstr "Main language of instruction"
+
+msgid ""
+"Оставьте пустым, чтобы не менять (для нового пользователя — обязательно)."
+msgstr "Leave empty to keep it unchanged (required for a new user)."
+
+msgid "Ответ"
+msgstr "Answer"
+
+msgid "Ответ учителю"
+msgstr "Answer to the teacher"
+
+msgid "Ответы отправлены"
+msgstr "Answers submitted"
+
+msgid "Ответы сохраняются автоматически"
+msgstr "Answers are saved automatically"
+
+msgid "Отклонена"
+msgstr "Rejected"
+
+msgid "Отклонить"
+msgstr "Reject"
+
+msgid "Отклонить выбранные"
+msgstr "Reject selected"
+
+msgid "Отклонён"
+msgstr "Rejected"
+
+msgid "Отключено"
+msgstr "Disconnected"
+
+msgid "Отключить"
+msgstr "Disconnect"
+
+msgid "Отключить?"
+msgstr "Disconnect?"
+
+msgid "Откроется"
+msgstr "Opens"
+
+msgid "Откроется список учеников класса."
+msgstr "The list of students in the class will open."
+
+msgid ""
+"Открывайте новые предметы, развивайте навыки и раскрывайте свой потенциал."
+msgstr "Explore new subjects, develop skills and unlock your potential."
+
+msgid "Открыт для записи"
+msgstr "Open for enrollment"
+
+msgid "Открытых заданий"
+msgstr "Open assignments"
+
+msgid "Открыть"
+msgstr "Open"
+
+msgid "Открыть в AI Video Tutor (субтитры на русском, озвучка)"
+msgstr "Open in AI Video Tutor (Russian subtitles, voice-over)"
+
+msgid "Открыть в Video Tutor"
+msgstr "Open in Video Tutor"
+
+msgid "Открыть курс"
+msgstr "Open course"
+
+msgid "Открыть курсы"
+msgstr "Open courses"
+
+msgid "Открыть у источника"
+msgstr "Open at source"
+
+msgid "Отмена"
+msgstr "Cancel"
+
+msgid "Отменена"
+msgstr "Cancelled"
+
+msgid "Отменить"
+msgstr "Cancel"
+
+msgid "Отменить запись"
+msgstr "Cancel enrollment"
+
+msgid "Отменить запись на курс?"
+msgstr "Cancel your enrollment in this course?"
+
+msgid "Отменить урок?"
+msgstr "Cancel the lesson?"
+
+msgid "Отменён"
+msgstr "Cancelled"
+
+msgid "Отметить"
+msgstr "Mark"
+
+msgid "Отметить все прочитанными"
+msgstr "Mark all as read"
+
+msgid "Отметить как пройденный"
+msgstr "Mark as completed"
+
+msgid "Отметить посещаемость"
+msgstr "Take attendance"
+
+msgid "Отметьте правильный вариант."
+msgstr "Mark the correct option."
+
+msgid "Отозвать заявку"
+msgstr "Withdraw application"
+
+msgid "Отправить"
+msgstr "Send"
+
+msgid "Отправить заново"
+msgstr "Resubmit"
+
+msgid "Отправить объявление"
+msgstr "Send announcement"
+
+msgid "Отправить ответы? Изменить их будет нельзя."
+msgstr "Submit answers? You won't be able to change them."
+
+msgid "Отправить ссылку"
+msgstr "Send link"
+
+msgid "Отправка сообщений этому пользователю недоступна."
+msgstr "Sending messages to this user is not available."
+
+msgid "Отправлено"
+msgstr "Submitted"
+
+msgid "Отправлено автоматически по окончании времени."
+msgstr "Submitted automatically when time ran out."
+
+msgid "Отправлено уведомлений: %d"
+msgstr "Notifications sent: %d"
+
+msgid "Отстают (<20%%)"
+msgstr "Behind (<20%%)"
+
+msgid "Отсутствовал"
+msgstr "Absent"
+
+msgid "Официальная"
+msgstr "Official"
+
+msgid "Официальная программа"
+msgstr "Official curriculum"
+
+msgid "Официального API eDonish нет"
+msgstr "There is no official eDonish API"
+
+msgid "Официальный API"
+msgstr "Official API"
+
+msgid ""
+"Официальный API eDonish недоступен. Включён режим импорта файлов — данные "
+"будут помечены как «Импорт файла»."
+msgstr ""
+"The official eDonish API is unavailable. File import mode is enabled — data "
+"will be marked “File import”."
+
+msgid "Охват"
+msgstr "Coverage"
+
+msgid "Оценено"
+msgstr "Graded"
+
+msgid "Оцените все ответы."
+msgstr "Grade all answers."
+
+msgid "Оценка"
+msgstr "Grade"
+
+msgid "Оценка %(v)s"
+msgstr "Grade %(v)s"
+
+msgid "Оценка %(v)s · %(s)s"
+msgstr "Grade %(v)s · %(s)s"
+
+msgid "Оценка больше максимума шкалы."
+msgstr "The grade exceeds the scale maximum."
+
+msgid "Оценка выставлена."
+msgstr "Grade recorded."
+
+msgid "Оценка выставлена: %(s)s — %(v)s"
+msgstr "Grade recorded: %(s)s — %(v)s"
+
+msgid "Оценка добавлена в личный дневник (помечена как «Добавлено вручную»)."
+msgstr "Grade added to your personal diary (marked “Added manually”)."
+
+msgid "Оценка должна быть числом от 0 до 5."
+msgstr "The grade must be a number from 0 to 5."
+
+msgid "Оценки"
+msgstr "Grades"
+
+msgid "Оценки выставляются по 5-балльной шкале и сразу видны ученику."
+msgstr ""
+"Grades use a 5-point scale and are visible to the student immediately."
+
+msgid "Оценок пока нет"
+msgstr "No grades yet"
+
+msgid "Оценок пока нет."
+msgstr "No grades yet."
+
+msgid "Оценок пока нет. Подключите eDonish или импортируйте файл."
+msgstr "No grades yet. Connect eDonish or import a file."
+
+msgid "Ошибка"
+msgstr "Error"
+
+msgid "Ошибка сервера"
+msgstr "Server error"
+
+msgid "Ошибка синхронизации: %s"
+msgstr "Sync error: %s"
+
+msgid "Панель администратора"
+msgstr "Administrator dashboard"
+
+msgid "Панель учителя"
+msgstr "Teacher dashboard"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Пароль изменён"
+msgstr "Password changed"
+
+msgid "Пароль изменён."
+msgstr "Password changed."
+
+msgid ""
+"Пароль от eDonish «Горизонт» никогда не запрашивает и не хранит. При "
+"официальном подключении сохраняются только токены доступа в зашифрованном "
+"виде; администраторы платформы их не видят."
+msgstr ""
+"Gorizont never asks for or stores your eDonish password. With an official "
+"connection only access tokens are stored, encrypted; platform administrators"
+" cannot see them."
+
+msgid "Перевести"
+msgstr "Translate"
+
+msgid "Перевод на"
+msgstr "Translate to"
+
+msgid "Перейти в каталог"
+msgstr "Go to catalog"
+
+msgid "Перейти в школу"
+msgstr "Go to School"
+
+msgid "Перейти к обучению"
+msgstr "Go to Learning"
+
+msgid "Перенести / изменить"
+msgstr "Reschedule / edit"
+
+msgid "Перенесён с"
+msgstr "Rescheduled from"
+
+msgid "Перенос / другой кабинет"
+msgstr "Moved / different room"
+
+msgid "Перенос урока"
+msgstr "Lesson rescheduled"
+
+msgid "Переподключение…"
+msgstr "Reconnecting…"
+
+msgid "Печать / сохранить в PDF"
+msgstr "Print / save as PDF"
+
+msgid "По месяцам"
+msgstr "By month"
+
+msgid "По уважительной причине"
+msgstr "Excused"
+
+msgid "Повторите пароль"
+msgstr "Repeat password"
+
+msgid "Поговорить"
+msgstr "Let's talk"
+
+msgid "Подготовка к экзамену"
+msgstr "Exam preparation"
+
+msgid "Поддержка"
+msgstr "Support"
+
+msgid ""
+"Подключение отключено. Ранее импортированные данные сохранены; их можно "
+"удалить ниже."
+msgstr ""
+"Connection disabled. Previously imported data is kept; you can delete it "
+"below."
+
+msgid "Подключение…"
+msgstr "Connecting…"
+
+msgid "Подключено"
+msgstr "Connected"
+
+msgid "Подключить eDonish"
+msgstr "Connect eDonish"
+
+msgid "Подключить школу"
+msgstr "Connect school"
+
+msgid "Поднять руку"
+msgstr "Raise hand"
+
+msgid "Подобрать видео"
+msgstr "Find videos"
+
+msgid "Подробнее"
+msgstr "Details"
+
+msgid "Подробно"
+msgstr "Details"
+
+msgid "Подсказка, новый взгляд, следующий прорыв."
+msgstr "A little guidance. A new perspective. Your next breakthrough."
+
+msgid "Подтвердите свою школу"
+msgstr "Confirm your school"
+
+msgid "Подтвердить"
+msgstr "Approve"
+
+msgid "Подтвердить выбранные"
+msgstr "Approve selected"
+
+msgid "Подтверждаю, что учусь в этой школе и классе"
+msgstr "I confirm that I study at this school and class"
+
+msgid "Подтверждена"
+msgstr "Approved"
+
+msgid "Подтверждение заявок и история записей."
+msgstr "Application approvals and enrollment history."
+
+msgid "Подтверждено"
+msgstr "Confirmed"
+
+msgid "Подтверждено школой / администратором"
+msgstr "Confirmed by school / administrator"
+
+msgid "Подтверждён для вашего класса"
+msgstr "Confirmed for your class"
+
+msgid "Познакомьтесь с AI Teacher"
+msgstr "Meet your AI Teacher"
+
+msgid "Поиск"
+msgstr "Search"
+
+msgid "Поиск YouTube не подключён"
+msgstr "YouTube search is not connected"
+
+msgid ""
+"Поиск образовательных видео YouTube, русские субтитры с AI-переводом и "
+"озвучка."
+msgstr ""
+"Search YouTube educational videos, Russian subtitles with AI translation and"
+" voice-over."
+
+msgid "Поиск по платформе"
+msgstr "Platform search"
+
+msgid "Поиск по платформе…"
+msgstr "Search anything…"
+
+msgid "Поиск…"
+msgstr "Search…"
+
+msgid "Пока нет субтитров."
+msgstr "No subtitles yet."
+
+msgid "Пока нет учеников."
+msgstr "No students yet."
+
+msgid "Пока пусто"
+msgstr "Empty for now"
+
+msgid "Показать"
+msgstr "Show"
+
+msgid "Показывать правильные ответы после сдачи"
+msgstr "Show correct answers after submission"
+
+msgid "Полный каталог"
+msgstr "Full catalog"
+
+msgid "Полугодовая"
+msgstr "Semester"
+
+msgid "Получайте результат"
+msgstr "Make it count"
+
+msgid "Получить текст"
+msgstr "Get text"
+
+msgid "Пользователей"
+msgstr "Users"
+
+msgid "Пользователи"
+msgstr "Users"
+
+msgid "Пользователь"
+msgstr "User"
+
+msgid "Пользователь не является учеником."
+msgstr "The user is not a student."
+
+msgid "Пользователь с таким email уже существует."
+msgstr "A user with this email already exists."
+
+msgid "Пользователь сохранён."
+msgstr "User saved."
+
+msgid "Пользователь удалён."
+msgstr "User deleted."
+
+msgid "Помощь с заданием"
+msgstr "Help with assignment"
+
+msgid "Понедельник"
+msgstr "Monday"
+
+msgid "Популярно сейчас"
+msgstr "Popular now"
+
+msgid "Популярные"
+msgstr "Popular"
+
+msgid "Популярные курсы"
+msgstr "Popular courses"
+
+msgid "Попытка оценена."
+msgstr "Attempt graded."
+
+msgid "Попытка уже завершена."
+msgstr "The attempt is already finished."
+
+msgid "Попытки закончились."
+msgstr "No attempts left."
+
+msgid "Попыток"
+msgstr "Attempts"
+
+msgid "Попыток пока нет."
+msgstr "No attempts yet."
+
+msgid "Порядок"
+msgstr "Order"
+
+msgid "Посещаемость"
+msgstr "Attendance"
+
+msgid "Посещаемость (60 дн.)"
+msgstr "Attendance (60 days)"
+
+msgid "Посещаемость сохранена: %d учеников."
+msgstr "Attendance saved: %d students."
+
+msgid "Посещено онлайн-уроков"
+msgstr "Live lessons attended"
+
+msgid "Последние"
+msgstr "Latest"
+
+msgid "Последние выставленные оценки"
+msgstr "Recently recorded grades"
+
+msgid "Последние действия пользователей"
+msgstr "Recent user activity"
+
+msgid "Последние достижения"
+msgstr "Recent achievements"
+
+msgid "Последние импорты"
+msgstr "Recent imports"
+
+msgid "Последние оценки"
+msgstr "Latest grades"
+
+msgid "Последний вход"
+msgstr "Last login"
+
+msgid "Последний результат"
+msgstr "Last result"
+
+msgid "Последняя синхронизация"
+msgstr "Last sync"
+
+msgid "Последняя синхронизация / импорт"
+msgstr "Last sync / import"
+
+msgid "Поставить оценку"
+msgstr "Give a grade"
+
+msgid "Похожие книги"
+msgstr "Similar books"
+
+msgid "Почта (восстановление пароля)"
+msgstr "Email (password reset)"
+
+msgid "Пошаговое решение"
+msgstr "Step-by-step solution"
+
+msgid "Пояснение"
+msgstr "Explanation"
+
+msgid "Практические задания"
+msgstr "Practice tasks"
+
+msgid "Предмет"
+msgstr "Subject"
+
+msgid "Предметы"
+msgstr "Subjects"
+
+msgid "Предметы появятся после загрузки расписания класса."
+msgstr "Subjects will appear after the class timetable is loaded."
+
+msgid "Предстоящее занятие"
+msgstr "Upcoming class"
+
+msgid "Предстоящие"
+msgstr "Upcoming"
+
+msgid "Предстоящие контрольные"
+msgstr "Upcoming tests"
+
+msgid "Предыдущая заявка была отклонена."
+msgstr "Your previous application was rejected."
+
+msgid "Предыдущая страница"
+msgstr "Previous page"
+
+msgid "Презентация"
+msgstr "Presentation"
+
+msgid "Преподаватель"
+msgstr "Teacher"
+
+msgid "Преподаватель «Горизонт»"
+msgstr "Gorizont instructor"
+
+msgid "При изменении времени ученики получат уведомление о переносе."
+msgstr ""
+"If you change the time, students will be notified about the rescheduling."
+
+msgid "Привязка подтверждена школой"
+msgstr "Link confirmed by the school"
+
+msgid "Привязки учеников ждут подтверждения"
+msgstr "Student links awaiting confirmation"
+
+msgid "Прикрепите файл или укажите ссылку."
+msgstr "Attach a file or provide a link."
+
+msgid "Прикрепить файл"
+msgstr "Attach file"
+
+msgid "Прикрепить файл (изображение, PDF, текст)"
+msgstr "Attach a file (image, PDF, text)"
+
+msgid "Принесите любопытство — возможности мы обеспечим."
+msgstr "Bring your curiosity. We'll bring the possibilities."
+
+msgid "Принимать после срока"
+msgstr "Accept after the deadline"
+
+msgid "Присоединиться"
+msgstr "Join"
+
+msgid "Присутствовал"
+msgstr "Present"
+
+msgid "Причина блокировки"
+msgstr "Reason for blocking"
+
+msgid "Проверен"
+msgstr "Verified"
+
+msgid "Проверенный учебник для этого предмета пока не найден."
+msgstr "No verified textbook found for this subject yet."
+
+msgid "Проверенный учебник не найден"
+msgstr "No verified textbook found"
+
+msgid ""
+"Проверенный учебник пока не найден. Мы не показываем учебники без "
+"подтверждённого источника."
+msgstr ""
+"No verified textbook found yet. We don't show textbooks without a confirmed "
+"source."
+
+msgid ""
+"Проверенных учебников пока нет. Администратор добавляет их только из "
+"официальных или разрешённых источников."
+msgstr ""
+"No verified textbooks yet. Administrators add them only from official or "
+"permitted sources."
+
+msgid "Проверено"
+msgstr "Checked"
+
+msgid "Проверено учителем"
+msgstr "Checked by the teacher"
+
+msgid "Проверено: %s"
+msgstr "Checked: %s"
+
+msgid "Проверить"
+msgstr "Check"
+
+msgid "Проверить мой ответ"
+msgstr "Check my answer"
+
+msgid "Проверить ответы"
+msgstr "Check answers"
+
+msgid "Проверка"
+msgstr "Review"
+
+msgid "Проверка теста"
+msgstr "Test review"
+
+msgid "Проверка учебников"
+msgstr "Textbook verification"
+
+msgid "Проверьте почту"
+msgstr "Check your email"
+
+msgid "Проверьте форму импорта."
+msgstr "Check the import form."
+
+msgid "Программа"
+msgstr "Curriculum"
+
+msgid "Программа курса"
+msgstr "Course syllabus"
+
+msgid "Прогресс"
+msgstr "Progress"
+
+msgid "Продвинутый"
+msgstr "Advanced"
+
+msgid "Продолжайте двигаться вперёд."
+msgstr "Keep moving forward."
+
+msgid "Продолжайте с того места, где остановились."
+msgstr "Continue where you left off."
+
+msgid "Продолжительность (недель)"
+msgstr "Duration (weeks)"
+
+msgid "Продолжить"
+msgstr "Continue"
+
+msgid "Продолжить обучение"
+msgstr "Continue learning"
+
+msgid "Продолжить попытку"
+msgstr "Continue attempt"
+
+msgid "Продолжить чтение"
+msgstr "Continue reading"
+
+msgid "Пройдено уроков"
+msgstr "Lessons completed"
+
+msgid "Пройдите первый урок, чтобы получить награду."
+msgstr "Complete your first lesson to earn a badge."
+
+msgid "Пропуски"
+msgstr "Absences"
+
+msgid "Просмотр"
+msgstr "Preview"
+
+msgid "Просмотрено видео"
+msgstr "Videos watched"
+
+msgid "Просрочено"
+msgstr "Overdue"
+
+msgid "Пространство"
+msgstr "Workspace"
+
+msgid "Пространство администратора"
+msgstr "Admin workspace"
+
+msgid "Пространство учителя"
+msgstr "Teacher workspace"
+
+msgid "Профиль"
+msgstr "Profile"
+
+msgid "Профиль обновлён."
+msgstr "Profile updated."
+
+msgid "Профиль преподавателя"
+msgstr "Instructor profile"
+
+msgid "Профиль ученика"
+msgstr "Student profile"
+
+msgid "Профиль учителя"
+msgstr "Teacher profile"
+
+msgid "Проходной балл, %"
+msgstr "Passing score, %"
+
+msgid "Прошедшие"
+msgstr "Past"
+
+msgid "Публичный API"
+msgstr "Public API"
+
+msgid "Пусто — для всех учеников курса"
+msgstr "Empty — for all students of the course"
+
+msgid "Пятница"
+msgstr "Friday"
+
+msgid "Работ на проверке"
+msgstr "Works under review"
+
+msgid "Работа возвращена на доработку: %s"
+msgstr "Work returned for rework: %s"
+
+msgid "Работа отправлена на проверку."
+msgstr "Work submitted for review."
+
+msgid "Работа сдана учителю."
+msgstr "Work submitted to the teacher."
+
+msgid "Работа сдана: %(t)s"
+msgstr "Work submitted: %(t)s"
+
+msgid "Работа уже проверена. Повторная сдача невозможна."
+msgstr "The work has already been graded. Resubmission is not possible."
+
+msgid "Разбор"
+msgstr "Review"
+
+msgid ""
+"Раздел «Школа» предназначен для учеников и школьных учителей. Если вы "
+"преподаёте в школе, попросите администратора связать ваш аккаунт с записью "
+"учителя."
+msgstr ""
+"The School section is for students and school teachers. If you teach at a "
+"school, ask an administrator to link your account to a teacher record."
+
+msgid "Разработчик"
+msgstr "Developer"
+
+msgid ""
+"Разрешены документы, презентации, таблицы, PDF, изображения и архивы. "
+"Исполняемые файлы блокируются, содержимое проверяется по сигнатуре."
+msgstr ""
+"Documents, presentations, spreadsheets, PDFs, images and archives are "
+"allowed. Executable files are blocked and content is checked by signature."
+
+msgid "Разрешить запись (при согласии всех участников)"
+msgstr "Allow recording (with consent of all participants)"
+
+msgid "Разрешить запись онлайн-уроков (с согласия участников)"
+msgstr "Allow live lesson recording (with participants' consent)"
+
+msgid "Разрешить самостоятельную регистрацию учеников"
+msgstr "Allow students to self-register"
+
+msgid "Расписание"
+msgstr "Schedule"
+
+msgid "Расписание и календарь"
+msgstr "Schedule and calendar"
+
+msgid "Расписание уроков"
+msgstr "Lesson timetable"
+
+msgid "Распознавание речи"
+msgstr "Speech recognition"
+
+msgid "Распознавание речи не настроено (STT_API_URL)."
+msgstr "Speech recognition is not configured (STT_API_URL)."
+
+msgid "Распознано (STT)"
+msgstr "Recognized (STT)"
+
+msgid "Распознать"
+msgstr "Recognize"
+
+msgid "Распознать речь из аудио (Speech-to-Text)"
+msgstr "Recognize speech from audio (Speech-to-Text)"
+
+msgid "Рассылка"
+msgstr "Broadcast"
+
+msgid "Рассылка уведомлений"
+msgstr "Notification broadcast"
+
+msgid "Регистрации"
+msgstr "Registrations"
+
+msgid "Регистрации и записи на курсы по месяцам"
+msgstr "Registrations and course enrollments by month"
+
+msgid "Регистрация"
+msgstr "Sign up"
+
+msgid "Регистрация закрыта"
+msgstr "Registration closed"
+
+msgid "Регулярное занятие"
+msgstr "Regular class"
+
+msgid "Регулярное расписание не задано."
+msgstr "No regular schedule set."
+
+msgid "Редактирование урока"
+msgstr "Editing lesson"
+
+msgid "Редактировать"
+msgstr "Edit"
+
+msgid "Редактировать задание"
+msgstr "Edit assignment"
+
+msgid "Режим"
+msgstr "Mode"
+
+msgid "Режим записи"
+msgstr "Enrollment mode"
+
+msgid "Результат"
+msgstr "Result"
+
+msgid "Результат теста: %s"
+msgstr "Test result: %s"
+
+msgid "Результаты"
+msgstr "Results"
+
+msgid "Рейтинг учеников"
+msgstr "Student leaderboard"
+
+msgid "Рекомендации AI Teacher"
+msgstr "AI Teacher recommendations"
+
+msgid "Рекомендации обновлены."
+msgstr "Recommendations updated."
+
+msgid "Рекомендуем вам"
+msgstr "Recommended for you"
+
+msgid "Реши пошагово: 2x² − 8x + 6 = 0"
+msgstr "Solve step by step: 2x² − 8x + 6 = 0"
+
+msgid "Роль"
+msgstr "Role"
+
+msgid "Рост платформы — всего пользователей"
+msgstr "Platform growth — total users"
+
+msgid "Русский"
+msgstr "Русский"
+
+msgid "Ручной ввод"
+msgstr "Manual entry"
+
+msgid "С возвращением"
+msgstr "Welcome back"
+
+msgid "С возвращением."
+msgstr "Welcome back."
+
+msgid "С разрешения правообладателя"
+msgstr "With the rights holder's permission"
+
+msgid ""
+"Самостоятельная регистрация отключена администратором. Обратитесь в "
+"администрацию школы."
+msgstr ""
+"Self-registration has been disabled by the administrator. Contact the school"
+" administration."
+
+msgid "Свободный диалог"
+msgstr "Free conversation"
+
+msgid "Свободный ответ"
+msgstr "Free answer"
+
+msgid "Свободных мест:"
+msgstr "Free seats:"
+
+msgid "Сгенерировать объяснение"
+msgstr "Generate explanation"
+
+msgid "Сдали"
+msgstr "Submitted"
+
+msgid "Сданные работы"
+msgstr "Submitted work"
+
+msgid "Сдано"
+msgstr "Submitted"
+
+msgid "Сдано заданий"
+msgstr "Assignments submitted"
+
+msgid "Сдано тестов"
+msgstr "Tests passed"
+
+msgid "Сдать работу"
+msgstr "Submit work"
+
+msgid "Сегодня"
+msgstr "Today"
+
+msgid "Сегодня уроков нет"
+msgstr "No lessons today"
+
+msgid "Сегодня уроков нет — или расписание ещё не загружено."
+msgstr "No lessons today — or the timetable hasn't been loaded yet."
+
+msgid "Сертификат"
+msgstr "Certificate"
+
+msgid "Сертификат об окончании курса"
+msgstr "Certificate of course completion"
+
+msgid "Сертификатов пока нет. Завершите курс, чтобы получить первый!"
+msgstr "No certificates yet. Complete a course to earn your first one!"
+
+msgid "Сертификаты"
+msgstr "Certificates"
+
+msgid "Синхронизация (пауза видео)"
+msgstr "Synchronization (pause video)"
+
+msgid "Синхронизация завершена: %d записей."
+msgstr "Sync complete: %d records."
+
+msgid ""
+"Синхронизация невозможна: официальный API eDonish не подключён. Используйте "
+"импорт файла."
+msgstr ""
+"Sync is impossible: the official eDonish API is not connected. Use file "
+"import."
+
+msgid "Синхронизировать"
+msgstr "Sync now"
+
+msgid "Системное"
+msgstr "System"
+
+msgid "Скачать"
+msgstr "Download"
+
+msgid "Скорость"
+msgstr "Speed"
+
+msgid "Скрыта"
+msgstr "Hidden"
+
+msgid "Следующая страница"
+msgstr "Next page"
+
+msgid "Следующий урок"
+msgstr "Next lesson"
+
+msgid "Слишком много неудачных попыток входа. Попробуйте через 15 минут."
+msgstr "Too many failed sign-in attempts. Try again in 15 minutes."
+
+msgid "Слишком много строк (максимум %d)."
+msgstr "Too many rows (maximum %d)."
+
+msgid "Слот расписания добавлен."
+msgstr "Schedule slot added."
+
+msgid "Слушать"
+msgstr "Listen"
+
+msgid "Сменить пароль"
+msgstr "Change password"
+
+msgid "Смотреть курсы"
+msgstr "Browse courses"
+
+msgid "Сначала переназначьте курсы этого учителя."
+msgstr "Reassign this teacher's courses first."
+
+msgid "Сначала укажите свою школу и класс."
+msgstr "First specify your school and class."
+
+msgid "Сначала укажите школу и класс."
+msgstr "First specify the school and class."
+
+msgid "Снять с публикации"
+msgstr "Unpublish"
+
+msgid "Собственный материал «Горизонт»"
+msgstr "Gorizont original material"
+
+msgid "Совпадает с кодом предмета школы, напр. algebra"
+msgstr "Matches the school subject code, e.g. algebra"
+
+msgid "Согласен"
+msgstr "I agree"
+
+msgid "Содержание урока"
+msgstr "Lesson content"
+
+msgid "Содержимое файла не соответствует расширению %(ext)s."
+msgstr "The file content does not match the %(ext)s extension."
+
+msgid "Создайте свой первый курс."
+msgstr "Create your first course."
+
+msgid "Создание курсов учителями отключено администратором."
+msgstr "Course creation by teachers has been disabled by the administrator."
+
+msgid "Создать"
+msgstr "Create"
+
+msgid "Создать аккаунт"
+msgstr "Create an account"
+
+msgid "Создать курс"
+msgstr "Create course"
+
+msgid "Создать тест"
+msgstr "Create a test"
+
+msgid "Сообщение…"
+msgstr "Message…"
+
+msgid "Сообщения"
+msgstr "Messages"
+
+msgid ""
+"Соответствует вашему классу, языку обучения и программе (не означает, что "
+"школа выдаёт именно этот учебник)"
+msgstr ""
+"Matches your grade, language of instruction and curriculum (does not mean "
+"your school issues this exact textbook)"
+
+msgid "Сорт."
+msgstr "Sort"
+
+msgid "Состояние подключения"
+msgstr "Connection status"
+
+msgid "Сохранено"
+msgstr "Saved"
+
+msgid "Сохранено."
+msgstr "Saved."
+
+msgid "Сохранить"
+msgstr "Save"
+
+msgid "Сохранить как черновик теста"
+msgstr "Save as a test draft"
+
+msgid "Сохранить оценку"
+msgstr "Save grade"
+
+msgid "Спросите что угодно… (Enter — отправить, Shift+Enter — новая строка)"
+msgstr "Ask anything… (Enter — send, Shift+Enter — new line)"
+
+msgid "Спросить AI Teacher"
+msgstr "Ask AI Teacher"
+
+msgid "Спросить AI по предмету"
+msgstr "Ask AI about the subject"
+
+msgid "Ср."
+msgstr "Avg."
+
+msgid "Ср. балл"
+msgstr "Avg. grade"
+
+msgid "Ср. прогресс"
+msgstr "Avg. progress"
+
+msgid "Сравнение предметов"
+msgstr "Subject comparison"
+
+msgid "Сразу перевести на русский"
+msgstr "Translate to Russian right away"
+
+msgid "Среда"
+msgstr "Wednesday"
+
+msgid "Средние баллы"
+msgstr "Average grades"
+
+msgid "Средний"
+msgstr "Intermediate"
+
+msgid "Средний балл"
+msgstr "Average score"
+
+msgid "Средняя оценка"
+msgstr "Average grade"
+
+msgid "Срок"
+msgstr "Deadline"
+
+msgid "Срок задания"
+msgstr "Assignment deadline"
+
+msgid "Срок раньше даты выдачи."
+msgstr "The due date is before the issue date."
+
+msgid "Срок сдачи"
+msgstr "Due date"
+
+msgid "Срок сдачи истёк, приём работ закрыт."
+msgstr "The deadline has passed; submissions are closed."
+
+msgid "Срок сдачи истёк."
+msgstr "The deadline has passed."
+
+msgid "Срок сдачи: %s"
+msgstr "Due: %s"
+
+msgid "Ссылка"
+msgstr "Link"
+
+msgid "Ссылка на источник"
+msgstr "Source link"
+
+msgid "Ссылка недействительна"
+msgstr "Invalid link"
+
+msgid "Ссылка устарела или уже использована. Запросите новую."
+msgstr "The link has expired or was already used. Request a new one."
+
+msgid "Ставить видео на паузу, пока озвучка не договорит реплику"
+msgstr "Pause the video until the voice finishes the line"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Статус учебника обновлён."
+msgstr "Textbook status updated."
+
+msgid "Статусы, назначение учителей и наборы."
+msgstr "Statuses, teacher assignment and enrollment."
+
+msgid "Страниц"
+msgstr "Pages"
+
+msgid "Страница"
+msgstr "Page"
+
+msgid "Страница курса"
+msgstr "Course page"
+
+msgid "Страница не найдена"
+msgstr "Page not found"
+
+msgid ""
+"Структура школ, учебники и импорт. Личные данные и учётные данные учеников "
+"администраторам не показываются."
+msgstr ""
+"School structure, textbooks and import. Students' personal data and "
+"credentials are not shown to administrators."
+
+msgid "Суббота"
+msgstr "Saturday"
+
+msgid "Субтитры"
+msgstr "Subtitles"
+
+msgid "Субтитры на платформе"
+msgstr "Subtitles on the platform"
+
+msgid "Таблица"
+msgstr "Table"
+
+msgid "Таджикский"
+msgstr "Tajik"
+
+msgid "Так держать!"
+msgstr "Keep up the great work!"
+
+msgid "Текст"
+msgstr "Text"
+
+msgid ""
+"Текст дорожек YouTube отдаёт только через captions.download с OAuth-доступом"
+" владельца канала (YOUTUBE_OAUTH_*). Без него — загрузите .srt/.vtt или "
+"используйте распознавание речи."
+msgstr ""
+"YouTube provides track text only via captions.download with the channel "
+"owner's OAuth access (YOUTUBE_OAUTH_*). Without it, upload .srt/.vtt or use "
+"speech recognition."
+
+msgid "Текущая"
+msgstr "Current"
+
+msgid "Тема"
+msgstr "Topic"
+
+msgid "Теперь вы можете войти с новым паролем."
+msgstr "You can now log in with your new password."
+
+msgid "Терпеливый наставник для каждого «почему» и «что если»."
+msgstr "A patient guide for every “why” and “what if.”"
+
+msgid "Тест"
+msgstr "Test"
+
+msgid "Тест ждёт проверки: %s"
+msgstr "Test awaiting review: %s"
+
+msgid "Тест по основам Python: переменные, списки, циклы"
+msgstr "Python basics test: variables, lists, loops"
+
+msgid "Тест сдан"
+msgstr "Test passed"
+
+msgid "Тест сейчас недоступен."
+msgstr "The test is currently unavailable."
+
+msgid "Тест сохранён. Добавьте вопросы."
+msgstr "Test saved. Add questions."
+
+msgid "Тестов на 100%"
+msgstr "Tests at 100%"
+
+msgid "Тестов нет. Создайте вручную или сгенерируйте в AI Teacher."
+msgstr "No tests. Create one manually or generate it in AI Teacher."
+
+msgid ""
+"Тестовый режим: файлы на этом сервере временные и удалятся при перезапуске. "
+"Не загружайте единственную копию."
+msgstr ""
+"Test mode: files on this server are temporary and will be deleted on "
+"restart. Do not upload your only copy."
+
+msgid "Тесты"
+msgstr "Tests"
+
+msgid "Тесты и экзамены"
+msgstr "Tests and exams"
+
+msgid "Тип"
+msgstr "Type"
+
+msgid "Тип данных"
+msgstr "Data type"
+
+msgid "Только избранное"
+msgstr "Favorites only"
+
+msgid "Только просмотр"
+msgstr "View only"
+
+msgid ""
+"Только статусы подключений. Токены доступа зашифрованы и никогда не "
+"отображаются."
+msgstr ""
+"Connection statuses only. Access tokens are encrypted and never displayed."
+
+msgid "Только участники курса"
+msgstr "Course participants only"
+
+msgid "Тоҷикӣ"
+msgstr "Тоҷикӣ"
+
+msgid "Требования"
+msgstr "Requirements"
+
+msgid "Требования к ученику"
+msgstr "Student requirements"
+
+msgid "Требуется подтверждение"
+msgstr "Approval required"
+
+msgid ""
+"У eDonish нет публичного API для сторонних платформ. «Горизонт» не обходит "
+"авторизацию и не собирает данные с сайта eDonish. Пока доступ не выдан "
+"официально, используйте импорт файла (CSV) или ручной ввод — такие данные "
+"всегда помечены как «Импорт файла» / «Добавлено вручную». Модуль готов к "
+"подключению официального API."
+msgstr ""
+"eDonish has no public API for third-party platforms. Gorizont does not "
+"bypass authorization or scrape the eDonish website. Until access is "
+"officially granted, use file import (CSV) or manual entry — such data is "
+"always marked “File import” / “Added manually”. The module is ready for an "
+"official API."
+
+msgid "У вашей роли нет прав на эту страницу или объект."
+msgstr "Your role has no permission for this page or object."
+
+msgid "Уважительная причина"
+msgstr "Excused"
+
+msgid "Уведомление придёт в колокольчик и в реальном времени."
+msgstr "The notification will appear in the bell and in real time."
+
+msgid "Уведомлений нет"
+msgstr "No notifications"
+
+msgid "Уведомления"
+msgstr "Notifications"
+
+msgid "Удалено импортированных записей: %d"
+msgstr "Imported records deleted: %d"
+
+msgid "Удалено."
+msgstr "Deleted."
+
+msgid "Удалить"
+msgstr "Delete"
+
+msgid "Удалить вопрос?"
+msgstr "Delete the question?"
+
+msgid "Удалить все импортированные вами записи?"
+msgstr "Delete all records you imported?"
+
+msgid "Удалить все мои импортированные данные"
+msgstr "Delete all my imported data"
+
+msgid "Удалить группу?"
+msgstr "Delete the group?"
+
+msgid "Удалить диалог?"
+msgstr "Delete the conversation?"
+
+msgid "Удалить задание?"
+msgstr "Delete assignment?"
+
+msgid "Удалить запись?"
+msgstr "Delete record?"
+
+msgid "Удалить из урока"
+msgstr "Remove from lesson"
+
+msgid "Удалить курс"
+msgstr "Delete course"
+
+msgid "Удалить курс со всеми данными?"
+msgstr "Delete the course with all its data?"
+
+msgid "Удалить личное задание"
+msgstr "Delete personal assignment"
+
+msgid "Удалить пользователя безвозвратно?"
+msgstr "Delete the user permanently?"
+
+msgid "Удалить урок?"
+msgstr "Delete the lesson?"
+
+msgid "Удалить?"
+msgstr "Delete?"
+
+msgid "Уже есть аккаунт?"
+msgstr "Already have an account?"
+
+msgid "Узбекский"
+msgstr "Uzbek"
+
+msgid "Укажите email — мы отправим ссылку для сброса пароля."
+msgstr "Enter your email — we'll send a password reset link."
+
+msgid "Укажите балл."
+msgstr "Enter a score."
+
+msgid "Укажите заголовок."
+msgstr "Enter a title."
+
+msgid "Укажите пароль для нового пользователя."
+msgstr "Set a password for the new user."
+
+msgid "Укажите ссылку на видео YouTube."
+msgstr "Provide a YouTube video link."
+
+msgid "Укажите школу в разделе «Школа»"
+msgstr "Specify your school in the School section"
+
+msgid "Указать"
+msgstr "Specify"
+
+msgid "Умная школьная библиотека"
+msgstr "Smart School Library"
+
+msgid "Управление"
+msgstr "Manage"
+
+msgid "Управление курсами"
+msgstr "Course management"
+
+msgid "Управление курсом"
+msgstr "Course management"
+
+msgid "Управление школами"
+msgstr "School management"
+
+msgid "Уровень"
+msgstr "Level"
+
+msgid "Урок"
+msgstr "Lesson"
+
+msgid "Урок добавлен в личное расписание."
+msgstr "Lesson added to your personal timetable."
+
+msgid "Урок должен принадлежать выбранному курсу."
+msgstr "The lesson must belong to the selected course."
+
+msgid ""
+"Урок ещё не начался. Вы подключитесь автоматически, как только учитель его "
+"запустит."
+msgstr ""
+"The lesson hasn't started yet. You will connect automatically as soon as the"
+" teacher starts it."
+
+msgid "Урок завершён учителем."
+msgstr "The teacher has ended the lesson."
+
+msgid "Урок завершён."
+msgstr "Lesson ended."
+
+msgid "Урок начался"
+msgstr "Lesson started"
+
+msgid "Урок начался: %s"
+msgstr "Lesson started: %s"
+
+msgid "Урок открыт"
+msgstr "Lesson opened"
+
+msgid "Урок отменён: %s"
+msgstr "Lesson cancelled: %s"
+
+msgid "Урок отмечен как пройденный. Прогресс курса: %s%%"
+msgstr "Lesson marked as completed. Course progress: %s%%"
+
+msgid "Урок перенесён: %s"
+msgstr "Lesson rescheduled: %s"
+
+msgid "Урок пройден"
+msgstr "Lesson completed"
+
+msgid "Урок сохранён."
+msgstr "Lesson saved."
+
+msgid "Урок удалён."
+msgstr "Lesson deleted."
+
+msgid "Урок №"
+msgstr "Lesson #"
+
+msgid "Уроки"
+msgstr "Lessons"
+
+msgid "Уроки курса"
+msgstr "Course lessons"
+
+msgid "Уроки пока не добавлены."
+msgstr "No lessons added yet."
+
+msgid "Уроки, задания, тесты и видео — в хронологическом порядке."
+msgstr "Lessons, assignments, tests and videos — in chronological order."
+
+msgid "Уроков"
+msgstr "Lessons"
+
+msgid "Уроков на неделе"
+msgstr "Lessons this week"
+
+msgid "Уроков пройдено"
+msgstr "Lessons completed"
+
+msgid "Уроков сегодня"
+msgstr "Lessons today"
+
+msgid "Успеваемость по курсам (средний балл)"
+msgstr "Course performance (average score)"
+
+msgid "Успеваемость по предметам"
+msgstr "Performance by subject"
+
+msgid "Успешно"
+msgstr "Success"
+
+msgid "Участники"
+msgstr "Participants"
+
+msgid "Учебная активность"
+msgstr "Learning activity"
+
+msgid "Учебная нагрузка"
+msgstr "Teaching load"
+
+msgid "Учебник"
+msgstr "Textbook"
+
+msgid "Учебники"
+msgstr "Textbooks"
+
+msgid "Учебники именно вашей программы"
+msgstr "Textbooks for your exact curriculum"
+
+msgid "Учебники классов"
+msgstr "Class textbooks"
+
+msgid ""
+"Учебники, подобранные под вашу школу, класс, язык обучения и программу. "
+"Цифровая библиотека курсов — в разделе «Обучение»."
+msgstr ""
+"Textbooks matched to your school, grade, language of instruction and "
+"curriculum. The course Digital Library is in the Learning section."
+
+msgid "Учебников проверено"
+msgstr "Textbooks verified"
+
+msgid "Учебные программы"
+msgstr "Curricula"
+
+msgid "Учебный год"
+msgstr "Academic year"
+
+msgid "Ученик"
+msgstr "Student"
+
+msgid "Ученик (для оценок и посещаемости)"
+msgstr "Student (for grades and attendance)"
+
+msgid "Ученик добавлен."
+msgstr "Student added."
+
+msgid ""
+"Ученикам показываются только проверенные учебники с подтверждённым "
+"источником."
+msgstr "Students see only verified textbooks with a confirmed source."
+
+msgid "Ученики"
+msgstr "Students"
+
+msgid "Ученики могут рисовать на доске"
+msgstr "Students can draw on the whiteboard"
+
+msgid "Ученики школ"
+msgstr "School students"
+
+msgid "Учеников"
+msgstr "Students"
+
+msgid "Учись без границ"
+msgstr "Learn without limits"
+
+msgid "Учителей"
+msgstr "Teachers"
+
+msgid "Учителей добавляет администратор платформы."
+msgstr "Teachers are added by the platform administrator."
+
+msgid "Учитель"
+msgstr "Teacher"
+
+msgid "Учитель выключил ваш микрофон"
+msgstr "The teacher muted your microphone"
+
+msgid "Учитель проверил работу: %(t)s"
+msgstr "The teacher checked your work: %(t)s"
+
+msgid ""
+"Учитель увидит ответ и файл на платформе «Горизонт». В eDonish работа не "
+"отправляется."
+msgstr ""
+"The teacher will see your answer and file on Gorizont. The work is not sent "
+"to eDonish."
+
+msgid "Учитель увидит ответ и файл после сдачи"
+msgstr "The teacher will see the answer and file after you submit"
+
+msgid "Учитель удалил вас из урока."
+msgstr "The teacher removed you from the lesson."
+
+msgid ""
+"Учитель хочет записать этот урок. Запись начнётся, только если согласятся "
+"все участники. Запись доступна учителю, администрации и согласившимся "
+"участникам."
+msgstr ""
+"The teacher wants to record this lesson. Recording starts only if all "
+"participants agree. The recording is available to the teacher, "
+"administration and consenting participants."
+
+msgid "Учителя"
+msgstr "Teachers"
+
+msgid "Учителя могут создавать курсы"
+msgstr "Teachers can create courses"
+
+msgid "Учитесь без границ"
+msgstr "Learn Beyond Limits"
+
+msgid "Учитесь по лучшим видео мира — на русском"
+msgstr "Learn from the world's best videos — in your language"
+
+msgid "Учитесь по-своему"
+msgstr "Learn your way"
+
+msgid "Учиться с AI"
+msgstr "Learn with AI"
+
+msgid "ФИО"
+msgstr "Full name"
+
+msgid "Файл"
+msgstr "File"
+
+msgid "Файл больше 2 МБ."
+msgstr "The file is larger than 2 MB."
+
+msgid "Файл задания"
+msgstr "Assignment file"
+
+msgid ""
+"Файл получен из авторизованного источника (школа / официальный экспорт)"
+msgstr "The file comes from an authorized source (school / official export)"
+
+msgid "Файл пустой."
+msgstr "The file is empty."
+
+msgid "Файл с работой"
+msgstr "Work file"
+
+msgid "Файл слишком большой (максимум %(mb)s МБ)."
+msgstr "File is too large (maximum %(mb)s MB)."
+
+msgid "Фильтр"
+msgstr "Filter"
+
+msgid "Хочу видео про Django REST Framework"
+msgstr "I want videos about Django REST Framework"
+
+msgid "Целый мир возможностей. Одна платформа."
+msgstr "A whole world of opportunities. One platform."
+
+msgid "Цена"
+msgstr "Price"
+
+msgid "Цифровая библиотека"
+msgstr "Digital Library"
+
+msgid "Цифровая библиотека и сертификаты"
+msgstr "Digital Library and certificates"
+
+msgid "Часов"
+msgstr "Hours"
+
+msgid "Частично"
+msgstr "Partial"
+
+msgid "Часть ответов проверяет учитель. Результат появится в «Мои оценки»."
+msgstr ""
+"Some answers are checked by the teacher. The result will appear in “My "
+"grades”."
+
+msgid "Чат"
+msgstr "Chat"
+
+msgid "Чему вы научитесь"
+msgstr "What you'll learn"
+
+msgid "Чему научатся ученики"
+msgstr "What students will learn"
+
+msgid "Черновик"
+msgstr "Draft"
+
+msgid "Черновик теста создан. Проверьте вопросы и опубликуйте."
+msgstr "Test draft created. Review the questions and publish."
+
+msgid "Четверг"
+msgstr "Thursday"
+
+msgid "Четвертная"
+msgstr "Quarterly"
+
+msgid "Читать"
+msgstr "Read"
+
+msgid "Что вы хотите понять сегодня?"
+msgstr "What would you like to understand today?"
+
+msgid "Что изучать дальше"
+msgstr "What to learn next"
+
+msgid "Что импортировать"
+msgstr "What to import"
+
+msgid "Чтобы изменить её, обратитесь к администратору школы."
+msgstr "To change it, contact your school administrator."
+
+msgid ""
+"Чтобы оценки и расписание приходили автоматически, школа или «Горизонт» "
+"должны получить официальный доступ к API у владельца системы. До этого "
+"используйте импорт CSV или ручной ввод."
+msgstr ""
+"For grades and timetable to arrive automatically, the school or Gorizont "
+"must obtain official API access from the system owner. Until then, use CSV "
+"import or manual entry."
+
+msgid "Шаблоны"
+msgstr "Templates"
+
+msgid "Шаблоны CSV (UTF-8, разделитель «,» или «;»):"
+msgstr "CSV templates (UTF-8, “,” or “;” separator):"
+
+msgid "Шкала (макс.)"
+msgstr "Scale (max)"
+
+msgid "Школ"
+msgstr "Schools"
+
+msgid "Школа"
+msgstr "School"
+
+msgid "Школа и класс"
+msgstr "School and class"
+
+msgid ""
+"Школа и класс сохранены. Администратор школы может подтвердить привязку."
+msgstr ""
+"School and class saved. The school administrator can confirm the link."
+
+msgid ""
+"Школа, класс и учебный год нужны, чтобы показать ваше расписание, задания и "
+"подобрать учебники именно вашей программы. Данные видны только вам, вашим "
+"учителям и администрации школы."
+msgstr ""
+"School, class and academic year are needed to show your timetable and "
+"assignments and to match textbooks for your curriculum. The data is visible "
+"only to you, your teachers and the school administration."
+
+msgid "Школа: %s"
+msgstr "School: %s"
+
+msgid "Школа: новая оценка по предмету «%s»"
+msgstr "School: new grade in “%s”"
+
+msgid "Школа: новое задание по предмету «%s»"
+msgstr "School: new assignment in “%s”"
+
+msgid "Школы"
+msgstr "Schools"
+
+msgid "Школьная библиотека"
+msgstr "School Library"
+
+msgid "Школьное пространство недоступно"
+msgstr "School space unavailable"
+
+msgid "Школьные оценки и оценки по дополнительным курсам хранятся раздельно."
+msgstr ""
+"School grades and grades from additional courses are stored separately."
+
+msgid "Школьные предметы"
+msgstr "School Subjects"
+
+msgid "Школьные учителя"
+msgstr "School teachers"
+
+msgid "Школьный учитель"
+msgstr "School teacher"
+
+msgid ""
+"Школьный электронный дневник. Оценки по дополнительным курсам «Горизонт» "
+"хранятся отдельно."
+msgstr ""
+"School e-diary. Grades from additional Gorizont courses are stored "
+"separately."
+
+msgid "Экзамен"
+msgstr "Exam"
+
+msgid "Электронный дневник и оценки"
+msgstr "E-diary and grades"
+
+msgid "Эта неделя"
+msgstr "This week"
+
+msgid "Эталон"
+msgstr "Reference"
+
+msgid "Эталонный ответ (для автопроверки свободного ответа, необязательно)"
+msgstr "Reference answer (for auto-checking a free answer, optional)"
+
+msgid ""
+"Это мои данные из авторизованного источника (официальный экспорт, документ "
+"школы)"
+msgstr ""
+"This is my data from an authorized source (official export, school document)"
+
+msgid "Этот email уже используется."
+msgstr "This email is already in use."
+
+msgid "Этот урок уже завершён."
+msgstr "This lesson has already ended."
+
+msgid ""
+"Я имею право использовать эту аудиодорожку (собственная запись, лицензия или"
+" разрешение автора)"
+msgstr ""
+"I have the right to use this audio track (own recording, license or author's"
+" permission)"
+
+msgid "Язык"
+msgstr "Language"
+
+msgid "Язык обучения"
+msgstr "Teaching language"
+
+msgid "Язык ответа"
+msgstr "Answer language"
+
+msgid "авто-отправка"
+msgstr "auto-submitted"
+
+msgid "автоматические"
+msgstr "automatic"
+
+msgid "админов"
+msgstr "admins"
+
+msgid "б."
+msgstr "pts"
+
+msgid "баллов"
+msgstr "points"
+
+msgid "без ограничения"
+msgstr "unlimited"
+
+msgid "верно"
+msgstr "correct"
+
+msgid "вопросов"
+msgstr "questions"
+
+msgid "готово"
+msgstr "ready"
+
+msgid "день недели 1–6 или Пн–Сб"
+msgstr "weekday 1–6 or Mon–Sat"
+
+msgid "дней подряд"
+msgstr "days in a row"
+
+msgid "до"
+msgstr "until"
+
+msgid "ждём ответа"
+msgstr "waiting for answer"
+
+msgid "заблокировано"
+msgstr "blocked"
+
+msgid "загрузок"
+msgstr "downloads"
+
+msgid "заданий"
+msgstr "assignments"
+
+msgid "изображения, архивы"
+msgstr "images, archives"
+
+msgid "каб."
+msgstr "rm."
+
+msgid "кл."
+msgstr "gr."
+
+msgid "кл. руководитель"
+msgstr "homeroom"
+
+msgid "класс"
+msgstr "class"
+
+msgid "классов"
+msgstr "classes"
+
+msgid "курсов"
+msgstr "courses"
+
+msgid "курсов от экспертов"
+msgstr "expert-led courses"
+
+msgid "лет опыта"
+msgstr "years of experience"
+
+msgid "личное"
+msgstr "personal"
+
+msgid "логин и пароль в личном кабинете на сайте"
+msgstr "username and password in the personal account on the website"
+
+msgid "макс. балл"
+msgstr "max. score"
+
+msgid "мест занято"
+msgstr "seats taken"
+
+msgid "мест свободно"
+msgstr "seats free"
+
+msgid "мин"
+msgstr "min"
+
+msgid "минут"
+msgstr "minutes"
+
+msgid "на проверке"
+msgstr "under review"
+
+msgid "наград"
+msgstr "badges"
+
+msgid "нагрузка"
+msgstr "load"
+
+msgid "направлений"
+msgstr "subject areas"
+
+msgid "не настроен"
+msgstr "not configured"
+
+msgid "не опубликован"
+msgstr "not published"
+
+msgid "не сдан"
+msgstr "failed"
+
+msgid "не указан предмет"
+msgstr "subject is missing"
+
+msgid "неверная дата «%s»"
+msgstr "invalid date “%s”"
+
+msgid "неверно"
+msgstr "incorrect"
+
+msgid "неверное время «%s»"
+msgstr "invalid time “%s”"
+
+msgid "нед."
+msgstr "wk."
+
+msgid "недель"
+msgstr "weeks"
+
+msgid "неизвестный статус «%s»"
+msgstr "unknown status “%s”"
+
+msgid "неизвестный тип оценки «%s»"
+msgstr "unknown grade type “%s”"
+
+msgid "несколько ответов"
+msgstr "multiple answers"
+
+msgid "онлайн-уроков"
+msgstr "online lessons"
+
+msgid "отказ"
+msgstr "declined"
+
+msgid "официального API нет — работают импорт CSV и ручной ввод"
+msgstr "no official API — CSV import and manual entry work"
+
+msgid "официальный клиент подключён"
+msgstr "official client connected"
+
+msgid "оценка вне шкалы"
+msgstr "grade out of scale"
+
+msgid "оценки и посещаемость импортируются только для конкретного ученика"
+msgstr "grades and attendance can be imported only for a specific student"
+
+msgid "оценок"
+msgstr "grades"
+
+msgid "перенесён"
+msgstr "rescheduled"
+
+msgid "по 5-балльной шкале"
+msgstr "on a 5-point scale"
+
+msgid "по программе"
+msgstr "by curriculum"
+
+msgid "поднял(а) руку"
+msgstr "raised a hand"
+
+msgid "подтверждён для вашего класса"
+msgstr "confirmed for your class"
+
+msgid "подтверждён школой"
+msgstr "confirmed by school"
+
+msgid "поздно"
+msgstr "late"
+
+msgid "поиск видео, метаданные"
+msgstr "video search, metadata"
+
+msgid "попыток"
+msgstr "attempts"
+
+msgid "попыток осталось"
+msgstr "attempts left"
+
+msgid "приглашено"
+msgstr "invited"
+
+msgid "проверено"
+msgstr "checked"
+
+msgid "проверка"
+msgstr "review"
+
+msgid "прогресс"
+msgstr "progress"
+
+msgid "проходной"
+msgstr "passing"
+
+msgid "реплик"
+msgstr "lines"
+
+msgid "с любопытства."
+msgstr "with a curious mind."
+
+msgid "с опозданием"
+msgstr "late"
+
+msgid "сдан"
+msgstr "passed"
+
+msgid "сдано"
+msgstr "submitted"
+
+msgid "скрыт"
+msgstr "hidden"
+
+msgid "согласен"
+msgstr "agreed"
+
+msgid "соответствует вашей программе"
+msgstr "matches your curriculum"
+
+msgid "ср. балл"
+msgstr "avg. grade"
+
+msgid "средний балл"
+msgstr "average grade"
+
+msgid "стр."
+msgstr "p."
+
+msgid "тесты, перевод субтитров"
+msgstr "quizzes, subtitle translation"
+
+msgid "удалён"
+msgstr "removed"
+
+msgid "урок"
+msgstr "lesson"
+
+msgid "уроков"
+msgstr "lessons"
+
+msgid "уроков пройдено"
+msgstr "lessons completed"
+
+msgid "уроков сегодня"
+msgstr "lessons today"
+
+msgid "успешно завершил(а) курс"
+msgstr "has successfully completed the course"
+
+msgid "уточнить"
+msgstr "to be specified"
+
+msgid "уч."
+msgstr "st."
+
+msgid "учебная программа класса (уточняет школа)"
+msgstr "class curriculum (specified by the school)"
+
+msgid "учебников"
+msgstr "textbooks"
+
+msgid "учеников"
+msgstr "students"
+
+msgid "учителей"
+msgstr "teachers"
+
+msgid "файл"
+msgstr "file"
+
+msgid "фраза"
+msgstr "sentence"
+
+msgid "черновик"
+msgstr "draft"
+
+msgid "школ"
+msgstr "schools"
+
+msgid "школа"
+msgstr "school"
+
+msgid "школы города Душанбе"
+msgstr "schools of Dushanbe"
+
+msgid "язык видео"
+msgstr "video language"
+
+msgid "язык обучения"
+msgstr "language of instruction"
+
+msgid "%(counter)s результат"
+msgid_plural "%(counter)s результатов"
+msgstr[0] "%(counter)s result"
+msgstr[1] "%(counter)s results"

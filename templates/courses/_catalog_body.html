@@ -1,0 +1,24 @@
+{% load i18n eduverse %}
+<div class="ev-page-header">
+  <div><span class="ev-eyebrow">{% trans "Каталог" %}</span><h1>{% trans "Найдите свой курс" %}</h1><p>{% trans "Курсы от преподавателей «Горизонт» — от основ до продвинутого уровня." %}</p></div>
+  {% if user|has_role:"teacher,admin" %}<a href="{% url 'courses:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Создать курс" %}</a>{% endif %}
+</div>
+<form class="ev-card ev-card-body mb-4" method="get">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4"><label class="form-label">{% trans "Поиск" %}</label><input class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'Название, тема, преподаватель' %}"></div>
+    <div class="col-6 col-md-2"><label class="form-label">{% trans "Категория" %}</label><select name="category" class="form-select"><option value="">{% trans "Все" %}</option>{% for c in categories %}<option value="{{ c.slug }}" {% if filters.category == c.slug %}selected{% endif %}>{{ c.name }} ({{ c.n }})</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-2"><label class="form-label">{% trans "Уровень" %}</label><select name="level" class="form-select"><option value="">{% trans "Любой" %}</option>{% for v, l in levels %}<option value="{{ v }}" {% if filters.level == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-2"><label class="form-label">{% trans "Статус" %}</label><select name="status" class="form-select"><option value="">{% trans "Любой" %}</option>{% for v, l in statuses %}<option value="{{ v }}" {% if filters.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-1"><label class="form-label">{% trans "Сорт." %}</label><select name="sort" class="form-select"><option value="new">{% trans "Новые" %}</option><option value="popular" {% if filters.sort == 'popular' %}selected{% endif %}>{% trans "Популярные" %}</option><option value="title" {% if filters.sort == 'title' %}selected{% endif %}>A–Я</option></select></div>
+    <div class="col-md-1"><button class="btn btn-primary w-100"><i class="bi bi-funnel"></i></button></div>
+  </div>
+</form>
+<div class="d-flex gap-2 flex-wrap mb-4">
+  <a href="?" class="ev-chip {% if not filters.category %}ev-chip-primary{% endif %}">{% trans "Все" %}</a>
+  {% for c in categories %}<a href="?category={{ c.slug }}" class="ev-chip {% if filters.category == c.slug %}ev-chip-primary{% endif %}"><i class="bi {{ c.icon }}"></i>{{ c.name }}</a>{% endfor %}
+</div>
+<div class="row g-4">
+  {% for course in page %}<div class="col-sm-6 col-xl-4 col-xxl-3">{% include "courses/_course_card.html" %}</div>
+  {% empty %}<div class="col-12"><div class="ev-card ev-empty"><i class="bi bi-search"></i>{% trans "Курсы не найдены. Измените фильтры." %}</div></div>{% endfor %}
+</div>
+{% include "partials/pagination.html" %}

@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Задание" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% if assignment %}{% trans "Редактировать задание" %}{% else %}{% trans "Новое задание" %}{% endif %}</h1></div></div>
+<form method="post" enctype="multipart/form-data" class="ev-card ev-card-body" style="max-width:860px">{% csrf_token %}{% include "partials/form_fields.html" %}
+<div class="form-text mb-3">{% trans "Группы: удерживайте Ctrl/Cmd для выбора нескольких. Если ничего не выбрано — задание получат все ученики курса." %}</div>
+<button class="btn btn-primary">{% trans "Сохранить" %}</button></form>
+{% endblock %}

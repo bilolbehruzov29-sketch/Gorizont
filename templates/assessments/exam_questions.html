@@ -1,0 +1,24 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Вопросы" %}: {{ exam.title }}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{{ exam.course.title }}</span><h1>{{ exam.title }}</h1><p>{{ questions|length }} {% trans "вопросов" %} · {% trans "макс. балл" %} {{ exam.max_score }}</p></div>
+<div class="d-flex gap-2"><a href="{% url 'assessments:exam_edit' exam.pk %}" class="btn btn-ghost">{% trans "Настройки" %}</a>
+<form method="post">{% csrf_token %}{% if exam.is_published %}<button name="publish" value="0" class="btn btn-outline-secondary">{% trans "Снять с публикации" %}</button>{% else %}<button name="publish" value="1" class="btn btn-success"><i class="bi bi-send"></i> {% trans "Опубликовать" %}</button>{% endif %}</form></div></div>
+<div class="row g-4"><div class="col-lg-7">
+{% for q in questions %}<div class="ev-card mb-3"><div class="ev-card-body"><div class="d-flex gap-2"><span class="ev-chip ev-chip-primary">{{ forloop.counter }}</span><span class="ev-chip">{{ q.get_kind_display }}</span><span class="ev-chip">{{ q.points }} {% trans "б." %}</span>
+<form method="post" class="ms-auto" onsubmit="return confirm('{% trans "Удалить вопрос?" %}')">{% csrf_token %}<button name="delete" value="{{ q.pk }}" class="btn btn-ghost btn-sm text-danger"><i class="bi bi-trash"></i></button></form></div>
+<p class="fw-semibold mt-2 mb-2">{{ q.text|linebreaksbr }}</p>
+{% if q.kind == 'text' %}<div class="small text-muted">{% trans "Эталон" %}: {{ q.reference_answer|default:"— (ручная проверка)" }}</div>{% else %}
+<ul class="list-unstyled mb-0">{% for a in q.answers.all %}<li class="small"><i class="bi {% if a.is_correct %}bi-check-circle-fill text-success{% else %}bi-circle text-muted{% endif %}"></i> {{ a.text }}</li>{% endfor %}</ul>{% endif %}
+</div></div>{% empty %}<div class="ev-card ev-empty">{% trans "Вопросов пока нет." %}</div>{% endfor %}
+</div><div class="col-lg-5"><form method="post" class="ev-card ev-card-body" style="position:sticky;top:84px">{% csrf_token %}<h5>{% trans "Добавить вопрос" %}</h5>
+{% include "partials/form_fields.html" %}
+<div id="options"><label class="form-label">{% trans "Варианты ответа (отметьте правильные)" %}</label>
+{% for i in "012345" %}<div class="input-group mb-2"><span class="input-group-text"><input type="checkbox" class="form-check-input mt-0" name="option_correct" value="{{ forloop.counter0 }}"></span><input class="form-control" name="option_text" placeholder="{% trans 'Вариант' %} {{ forloop.counter }}"></div>{% endfor %}</div>
+<button class="btn btn-primary w-100">{% trans "Добавить" %}</button></form></div></div>
+{% endblock %}
+{% block extra_js %}<script>
+const kind = document.getElementById('id_kind'), opts = document.getElementById('options');
+const sync = () => { opts.style.display = kind.value === 'text' ? 'none' : ''; document.getElementById('id_reference_answer').closest('.mb-3').style.display = kind.value === 'text' ? '' : 'none'; };
+kind.addEventListener('change', sync); sync();
+</script>{% endblock %}

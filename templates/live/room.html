@@ -1,0 +1,72 @@
+{% extends "layouts/app.html" %}{% load i18n static %}
+{% block title %}{{ lc.title }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center gap-2 mb-2" style="margin-top:-8px">
+  <a href="{{ lc.get_absolute_url }}" class="btn btn-ghost btn-sm"><i class="bi bi-arrow-left"></i></a>
+  <div class="min-w-0"><div class="fw-semibold text-truncate">{{ lc.title }}</div><div class="small text-muted">{{ lc.course.title }}</div></div>
+  <span class="ms-auto ev-status st-scheduled" id="conn-status">{% trans "Подключение…" %}</span>
+  <span class="ev-status st-rejected d-none" id="rec-indicator"><i class="bi bi-record-fill"></i> REC</span>
+</div>
+<div class="ev-live" id="live-root">
+  <div class="ev-stage">
+    <div id="lobby" class="d-none position-absolute top-0 start-0 w-100 h-100 d-grid text-white text-center" style="place-items:center;z-index:6;background:#0a0c1b">
+      <div><div class="spinner-border mb-3" role="status"></div><h4>{% trans "Зал ожидания" %}</h4><p style="color:#9097bd">{% trans "Урок ещё не начался. Вы подключитесь автоматически, как только учитель его запустит." %}</p>
+      {% if is_host %}<button class="btn btn-gradient" id="btn-start"><i class="bi bi-broadcast"></i> {% trans "Начать урок" %}</button>{% endif %}</div>
+    </div>
+    <div class="ev-video-grid" id="video-grid"></div>
+    <div class="ev-whiteboard-wrap" id="wb-wrap">
+      <div class="ev-wb-tools" id="wb-tools">
+        <strong class="me-2 text-dark"><i class="bi bi-easel2"></i> {% trans "Доска" %}</strong>
+        <span class="ev-wb-color active" data-color="#161a33" style="background:#161a33"></span><span class="ev-wb-color" data-color="#e11d48" style="background:#e11d48"></span>
+        <span class="ev-wb-color" data-color="#2563eb" style="background:#2563eb"></span><span class="ev-wb-color" data-color="#059669" style="background:#059669"></span><span class="ev-wb-color" data-color="#d97706" style="background:#d97706"></span>
+        <select id="wb-size" class="form-select form-select-sm" style="width:auto"><option value="2">S</option><option value="4" selected>M</option><option value="8">L</option><option value="24">{% trans "Ластик" %}</option></select>
+        <button class="btn btn-sm btn-light" id="wb-undo" title="Undo"><i class="bi bi-arrow-counterclockwise"></i></button>
+        <button class="btn btn-sm btn-light" id="wb-clear" title="Clear"><i class="bi bi-trash"></i></button>
+        <span class="small text-muted ms-2 d-none" id="wb-readonly">{% trans "Только просмотр" %}</span>
+        <button class="btn btn-sm btn-light ms-auto" id="wb-close"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <canvas id="wb-canvas"></canvas>
+    </div>
+    <div class="ev-controls">
+      <button class="ev-ctrl on" id="btn-mic" title="{% trans 'Микрофон' %}"><i class="bi bi-mic-fill"></i></button>
+      <button class="ev-ctrl on" id="btn-cam" title="{% trans 'Камера' %}"><i class="bi bi-camera-video-fill"></i></button>
+      <button class="ev-ctrl" id="btn-screen" title="{% trans 'Демонстрация экрана' %}"><i class="bi bi-display"></i></button>
+      <button class="ev-ctrl" id="btn-wb" title="{% trans 'Доска' %}"><i class="bi bi-easel2"></i></button>
+      <button class="ev-ctrl" id="btn-hand" title="{% trans 'Поднять руку' %}"><i class="bi bi-hand-index-thumb"></i></button>
+      {% if is_host and recording_enabled %}<button class="ev-ctrl" id="btn-rec" title="{% trans 'Запись' %}"><i class="bi bi-record-circle"></i></button>{% endif %}
+      {% if is_host %}<button class="ev-ctrl end" id="btn-end"><i class="bi bi-telephone-x"></i> {% trans "Завершить урок" %}</button>
+      {% else %}<a class="ev-ctrl end" href="{{ lc.get_absolute_url }}"><i class="bi bi-box-arrow-left"></i> {% trans "Выйти" %}</a>{% endif %}
+    </div>
+  </div>
+  <div class="ev-card ev-side-panel">
+    <ul class="nav nav-pills p-2 gap-1" role="tablist">
+      <li class="nav-item"><button class="nav-link active btn-sm" data-bs-toggle="pill" data-bs-target="#tab-chat">{% trans "Чат" %} <span class="badge text-bg-danger d-none" id="chat-badge">0</span></button></li>
+      <li class="nav-item"><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#tab-people">{% trans "Участники" %} <span class="badge text-bg-secondary" id="people-count">0</span></button></li>
+    </ul>
+    <div class="tab-content border-top">
+      <div class="tab-pane fade show active h-100" id="tab-chat"><div class="d-flex flex-column h-100">
+        <div class="flex-fill overflow-auto p-3 d-flex flex-column gap-2" id="chat-log" style="max-height:calc(100vh - 300px)"></div>
+        <form id="chat-form" class="p-2 border-top d-flex gap-2"><input class="form-control form-control-sm" id="chat-input" maxlength="2000" placeholder="{% trans 'Сообщение…' %}" autocomplete="off"><button class="btn btn-primary btn-sm"><i class="bi bi-send"></i></button></form>
+      </div></div>
+      <div class="tab-pane fade" id="tab-people">
+        {% if is_host %}<div class="p-2 border-bottom d-flex flex-column gap-2">
+          <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="allow-draw" {% if lc.students_can_draw %}checked{% endif %}><label class="form-check-label" for="allow-draw">{% trans "Ученики могут рисовать на доске" %}</label></div>
+          {% if recording_enabled %}<button class="btn btn-ghost btn-sm" id="btn-consent"><i class="bi bi-shield-check"></i> {% trans "Запросить согласие на запись" %}</button>{% endif %}
+        </div>{% endif %}
+        <ul class="ev-list" id="people-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="consent-modal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body p-4">
+  <h5><i class="bi bi-record-circle text-danger"></i> {% trans "Запрос на запись урока" %}</h5>
+  <p class="text-muted">{% trans "Учитель хочет записать этот урок. Запись начнётся, только если согласятся все участники. Запись доступна учителю, администрации и согласившимся участникам." %}</p>
+  <div class="d-flex gap-2 justify-content-end"><button class="btn btn-ghost" data-consent="0" data-bs-dismiss="modal">{% trans "Не согласен" %}</button><button class="btn btn-primary" data-consent="1" data-bs-dismiss="modal">{% trans "Согласен" %}</button></div>
+</div></div></div></div>
+{{ ice_servers|json_script:"ice-servers" }}
+<script>window.EV_ROOM = { id: {{ lc.pk }}, isHost: {{ is_host|yesno:"true,false" }}, startUrl: "{% url 'live:start' lc.pk %}", endUrl: "{% url 'live:end' lc.pk %}", recUrl: "{% url 'live:recording_upload' lc.pk %}", detailUrl: "{{ lc.get_absolute_url }}",
+  i18n: { connected: "{% trans 'Подключено' %}", reconnecting: "{% trans 'Переподключение…' %}", you: "{% trans 'Вы' %}", host: "{% trans 'Учитель' %}", mute: "{% trans 'Выключить микрофон' %}", remove: "{% trans 'Удалить из урока' %}",
+    removed: "{% trans 'Учитель удалил вас из урока.' %}", ended: "{% trans 'Урок завершён учителем.' %}", mutedByHost: "{% trans 'Учитель выключил ваш микрофон' %}", noMedia: "{% trans 'Камера/микрофон недоступны — вы подключены только для просмотра.' %}",
+    consentMissing: "{% trans 'Не все участники дали согласие на запись.' %}", raisedHand: "{% trans 'поднял(а) руку' %}", confirmEnd: "{% trans 'Завершить урок для всех?' %}", recSaved: "{% trans 'Запись сохранена' %}", consentYes: "{% trans 'согласен' %}", consentNo: "{% trans 'отказ' %}", consentWait: "{% trans 'ждём ответа' %}", forbidden: "{% trans 'Нет доступа к этому уроку.' %}" } };</script>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/live-room.js' %}"></script>{% endblock %}

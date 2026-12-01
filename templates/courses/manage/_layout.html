@@ -1,0 +1,18 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Управление" %}: {{ course.title }}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{% trans "Управление курсом" %}</span><h1>{{ course.title }}</h1></div>
+<a href="{{ course.get_absolute_url }}" class="btn btn-ghost"><i class="bi bi-eye"></i> {% trans "Страница курса" %}</a></div>
+<div class="ev-tabs">
+  <a href="{% url 'courses:edit' course.slug %}" class="{% if tab == 'edit' %}active{% endif %}">{% trans "Основное" %}</a>
+  <a href="{% url 'courses:manage_lessons' course.slug %}" class="{% if tab == 'lessons' %}active{% endif %}">{% trans "Уроки" %}</a>
+  <a href="{% url 'courses:manage_students' course.slug %}" class="{% if tab == 'students' %}active{% endif %}">{% trans "Ученики" %}</a>
+  <a href="{% url 'courses:manage_groups' course.slug %}" class="{% if tab == 'groups' %}active{% endif %}">{% trans "Группы" %}</a>
+  <a href="{% url 'courses:manage_schedule' course.slug %}" class="{% if tab == 'schedule' %}active{% endif %}">{% trans "Расписание" %}</a>
+  <a href="{% url 'courses:manage_announcements' course.slug %}" class="{% if tab == 'announcements' %}active{% endif %}">{% trans "Объявления" %}</a>
+  <a href="{% url 'assessments:assignments' %}?course={{ course.pk }}">{% trans "Задания" %}</a>
+  <a href="{% url 'assessments:exams' %}?course={{ course.pk }}">{% trans "Тесты" %}</a>
+  <a href="{% url 'assessments:gradebook' course.slug %}">{% trans "Журнал" %}</a>
+</div>
+{% block manage %}{% endblock %}
+{% endblock %}

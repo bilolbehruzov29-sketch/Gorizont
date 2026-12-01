@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Выбор окружения" %}{% endblock %}
+{% block body %}
+<div class="ev-public">
+  <nav class="ev-public-nav">
+    <a href="{% url 'core:hub' %}" class="ev-brand">{% include "partials/brand.html" %}</a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="{% url 'notifications:list' %}" class="ev-icon-btn" aria-label="{% trans 'Уведомления' %}"><i class="bi bi-bell"></i>{% if unread_notifications %}<span class="ev-dot">{{ unread_notifications }}</span>{% endif %}</a>
+      <button class="ev-icon-btn" id="ev-theme-toggle" aria-label="{% trans 'Тема' %}"><i class="bi bi-sun"></i></button>
+      <a href="{% url 'accounts:profile' %}" class="d-flex align-items-center gap-2 text-reset">{% avatar user "sm" %}<span class="small d-none d-sm-inline">{{ user.display_name }}</span></a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="ev-icon-btn" aria-label="{% trans 'Выйти' %}"><i class="bi bi-box-arrow-right"></i></button></form>
+    </div>
+  </nav>
+  <main class="ev-hub py-4 fade-up">
+    {% include "partials/messages.html" %}
+    <div class="text-center mb-5">
+      <span class="ev-kicker">{% trans "Один аккаунт · два образовательных пространства" %}</span>
+      <h1 class="display-5 fw-semibold mt-4">{% trans "Здравствуйте" %}, {{ user.first_name|default:user.username }}.</h1>
+      <p class="fs-4 fw-semibold mb-1"><span class="ev-gradient-text">{% trans "Учись без границ" %}</span></p>
+      <p class="text-muted fs-5">{% trans "Куда отправимся сегодня?" %}</p>
+    </div>
+    <div class="ev-hub-grid">
+      <a href="{% url 'school:overview' %}" class="ev-env-card school">
+        <div class="d-flex align-items-center gap-3"><span class="ev-env-icon"><i class="bi bi-buildings"></i></span><span class="ev-env-badge" style="background:rgba(56,189,248,.16);color:#7dd3fc">SCHOOL</span></div>
+        <h2>{% trans "Моя школьная жизнь" %}</h2>
+        <p class="lead">{% trans "Всё о вашей школе в одном месте." %}</p>
+        {% if school.profile and school.profile.school %}<div class="small" style="color:#bae6fd"><i class="bi bi-geo-alt"></i> {{ school.profile.school.name }}{% if school.profile.school_class %} · {{ school.profile.school_class.grade }}{{ school.profile.school_class.letter }} {% trans "класс" %}{% endif %}</div>{% endif %}
+        <ul class="ev-env-list">
+          <li><i class="bi bi-bar-chart-line" style="color:#7dd3fc"></i>{% trans "Электронный дневник и оценки" %}</li>
+          <li><i class="bi bi-house-check" style="color:#7dd3fc"></i>{% trans "Домашние задания, расписание и посещаемость" %}</li>
+          <li><i class="bi bi-book-half" style="color:#7dd3fc"></i>{% trans "Учебники именно вашей программы" %}</li>
+        </ul>
+        <div class="ev-env-kpis">{% for value, label in school.kpis %}<div><b>{{ value }}</b><span>{{ label }}</span></div>{% endfor %}</div>
+        <span class="ev-env-cta">{% if school.needs_setup %}{% trans "Подключить школу" %}{% else %}{% trans "Перейти в школу" %}{% endif %} <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a href="{% url 'core:dashboard' %}" class="ev-env-card learning">
+        <div class="d-flex align-items-center gap-3"><span class="ev-env-icon"><i class="bi bi-stars"></i></span><span class="ev-env-badge" style="background:rgba(167,139,250,.16);color:#c4b5fd">LEARNING</span></div>
+        <h2>{% trans "Учитесь без границ" %}</h2>
+        <p class="lead">{% trans "Открывайте новые предметы, развивайте навыки и раскрывайте свой потенциал." %}</p>
+        <ul class="ev-env-list">
+          <li><i class="bi bi-journal-bookmark" style="color:#c4b5fd"></i>{% trans "Дополнительные курсы и онлайн-уроки" %}</li>
+          <li><i class="bi bi-robot" style="color:#c4b5fd"></i>{% trans "AI Teacher и Video Tutor с переводом" %}</li>
+          <li><i class="bi bi-book" style="color:#c4b5fd"></i>{% trans "Цифровая библиотека и сертификаты" %}</li>
+        </ul>
+        <div class="ev-env-kpis">{% for value, label in learning.kpis %}<div><b>{{ value }}</b><span>{{ label }}</span></div>{% endfor %}</div>
+        <span class="ev-env-cta">{% trans "Перейти к обучению" %} <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+    <p class="text-center small text-muted mt-4">{% trans "Школьные оценки и оценки по дополнительным курсам хранятся раздельно." %}</p>
+  </main>
+</div>
+{% endblock %}

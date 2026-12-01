@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Достижения" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Достижения и награды" %}</h1>{% if profile %}<p>{{ profile.xp }} XP · {{ profile.streak_days }} {% trans "дней подряд" %}</p>{% endif %}</div></div>
+<div class="row g-4"><div class="col-xl-8"><div class="row g-3">
+{% for a, ua in items %}<div class="col-6 col-md-4 col-xl-3"><div class="ev-card ev-badge-tile h-100 {% if not ua %}locked{% endif %}">
+<div class="ev-badge-icon" style="background:{{ a.color }}"><i class="bi {{ a.icon }}"></i></div><div class="fw-semibold">{{ a.name }}</div><div class="small text-muted">{{ a.description }}</div>
+<div class="small mt-2">{% if ua %}<span class="ev-status st-approved">{{ ua.awarded_at|date:"d.m.Y" }}</span>{% else %}+{{ a.xp_reward }} XP{% endif %}</div></div></div>{% endfor %}
+</div></div>
+<div class="col-xl-4"><div class="ev-card"><div class="ev-card-header"><h3><i class="bi bi-bar-chart-steps text-primary"></i> {% trans "Рейтинг учеников" %}</h3></div><ul class="ev-list">
+{% for p in leaderboard %}<li class="{% if p.user == user %}bg-body-tertiary{% endif %}"><span class="fw-bold" style="width:22px">{{ forloop.counter }}</span>{% avatar p.user "sm" %}<span class="flex-fill">{{ p.user.display_name }}</span><strong>{{ p.xp }} XP</strong></li>{% endfor %}</ul></div></div></div>
+{% endblock %}

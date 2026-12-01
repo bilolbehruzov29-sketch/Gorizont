@@ -1,0 +1,12 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Уведомления" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Уведомления" %}</h1></div><form method="post" action="{% url 'notifications:read_all' %}">{% csrf_token %}<button class="btn btn-ghost"><i class="bi bi-check2-all"></i> {% trans "Отметить все прочитанными" %}</button></form></div>
+<div class="d-flex gap-2 flex-wrap mb-3"><a href="?" class="ev-chip {% if not kind %}ev-chip-primary{% endif %}">{% trans "Все" %}</a>{% for v, l in kinds %}<a href="?kind={{ v }}" class="ev-chip {% if kind == v %}ev-chip-primary{% endif %}">{{ l }}</a>{% endfor %}</div>
+<div class="ev-card"><ul class="ev-list">{% for n in page %}
+<li class="{% if not n.is_read %}bg-body-tertiary{% endif %}"><span class="ev-stat-icon tone-indigo" style="width:38px;height:38px"><i class="bi {{ icons|get_item:n.kind }}"></i></span>
+<div class="flex-fill min-w-0"><a href="{% url 'notifications:open' n.pk %}" class="ev-list-title">{{ n.title }}</a><div class="small text-muted">{{ n.body|truncatechars:160 }}</div></div>
+<span class="small text-muted text-nowrap">{{ n.get_kind_display }} · {{ n.created_at|timesince }}</span></li>
+{% empty %}<li class="ev-empty d-block"><i class="bi bi-bell-slash"></i>{% trans "Уведомлений нет" %}</li>{% endfor %}</ul></div>
+{% include "partials/pagination.html" %}
+{% endblock %}

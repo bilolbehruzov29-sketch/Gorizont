@@ -1,0 +1,9 @@
+{% extends "layouts/app.html" %}{% load i18n %}
+{% block title %}{% trans "Книги библиотеки" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Книги библиотеки" %}</h1></div><a href="{% url 'library:book_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Добавить книгу" %}</a></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Книга" %}</th><th>{% trans "Категория" %}</th><th>{% trans "Лицензия" %}</th><th>{% trans "Статус" %}</th><th></th></tr></thead><tbody>
+{% for b in items %}<tr><td><a href="{{ b.get_absolute_url }}" class="fw-medium">{{ b.title }}</a><div class="small text-muted">{{ b.author }}</div></td><td>{{ b.category }}</td><td class="small">{{ b.get_license_display }}</td><td>{% if b.is_published %}<span class="ev-status st-approved">{% trans "Опубликована" %}</span>{% else %}<span class="ev-status st-completed">{% trans "Скрыта" %}</span>{% endif %}</td>
+<td class="text-end text-nowrap"><a href="{% url 'library:book_edit' b.pk %}" class="btn btn-ghost btn-sm"><i class="bi bi-pencil"></i></a><form method="post" action="{% url 'library:book_delete' b.pk %}" class="d-inline" onsubmit="return confirm('{% trans "Удалить?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm text-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

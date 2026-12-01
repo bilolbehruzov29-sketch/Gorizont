@@ -1,0 +1,17 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Задания" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Задания классам" %}</h1><p>{% trans "Домашняя и классная работа. Откройте задание, чтобы увидеть сданные работы и поставить оценку." %}</p></div><a href="{% url 'school:homework_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Новое задание" %}</a></div>
+<div class="ev-tabs">
+  <a href="?" class="{% if not kind %}active{% endif %}">{% trans "Все" %}</a>
+  <a href="?kind=homework" class="{% if kind == 'homework' %}active{% endif %}">{% trans "Домашние" %}</a>
+  <a href="?kind=classwork" class="{% if kind == 'classwork' %}active{% endif %}">{% trans "Классные" %}</a>
+</div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table tablkartochki"><thead><tr><th>{% trans "Класс" %}</th><th>{% trans "Задание" %}</th><th>{% trans "Срок" %}</th><th>{% trans "Сдали" %}</th><th>{% trans "Проверено" %}</th><th></th></tr></thead><tbody>
+{% for h, size in rows %}<tr><td class="small text-nowrap" data-label="{% trans 'Класс' %}">{{ h.school_class }}<div class="text-muted">{{ h.subject }}</div></td>
+<td class="glavnaya"><a href="{{ h.get_absolute_url }}" class="fw-medium">{{ h.title }}</a><div><span class="ev-chip {% if h.kind == 'classwork' %}rozmetka{% endif %}">{{ h.get_kind_display }}</span></div></td>
+<td class="small text-nowrap {% if h.due_date < today %}text-muted{% endif %}" data-label="{% trans 'Срок' %}">{{ h.due_date|date:"d.m.Y" }}</td>
+<td data-label="{% trans 'Сдали' %}"><span class="fw-semibold">{{ h.done }}</span><span class="text-muted">/{{ size }}</span></td><td data-label="{% trans 'Проверено' %}">{{ h.checked }}</td>
+<td><form method="post" action="{% url 'school:homework_delete' h.pk %}" onsubmit="return confirm('{% trans "Удалить задание?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm" aria-label="{% trans 'Удалить' %}"><i class="bi bi-trash"></i></button></form></td></tr>
+{% empty %}<tr><td colspan="6" class="ev-empty"><i class="bi bi-journal-plus"></i>{% trans "Заданий пока нет — создайте первое." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

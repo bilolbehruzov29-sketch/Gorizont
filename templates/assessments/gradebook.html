@@ -1,0 +1,10 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Журнал" %}: {{ course.title }}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{% trans "Журнал оценок" %}</span><h1>{{ course.title }}</h1></div><a href="{% url 'courses:edit' course.slug %}" class="btn btn-ghost">{% trans "Курс" %}</a></div>
+<div class="ev-card mb-4"><div class="ev-scroll-x"><table class="table ev-table table-bordered mb-0"><thead><tr><th>{% trans "Ученик" %}</th>{% for c in columns %}<th title="{{ c }}">{{ c|truncatechars:18 }}</th>{% endfor %}<th>{% trans "Итого" %}</th></tr></thead><tbody>
+{% for st, cells, total in rows %}<tr><td class="text-nowrap">{{ st.display_name }}</td>{% for g in cells %}<td class="text-center">{% if g %}<span title="{{ g.comment }}">{{ g.score|floatformat:"-1" }}<span class="text-muted small">/{{ g.max_score|floatformat:"-1" }}</span></span>{% else %}<span class="text-muted">·</span>{% endif %}</td>{% endfor %}
+<td class="text-center fw-semibold">{% if total is not None %}{{ total }}%{% else %}—{% endif %}</td></tr>
+{% empty %}<tr><td class="ev-empty" colspan="{{ columns|length|add:2 }}">{% trans "Нет учеников" %}</td></tr>{% endfor %}</tbody></table></div></div>
+<form method="post" class="ev-card ev-card-body" style="max-width:720px">{% csrf_token %}<h5>{% trans "Выставить оценку вручную" %}</h5><div class="row">{% for f in form.visible_fields %}<div class="col-md-{% if f.name == 'comment' %}12{% else %}6{% endif %} mb-3"><label class="form-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</div><button class="btn btn-primary">{% trans "Сохранить" %}</button></form>
+{% endblock %}

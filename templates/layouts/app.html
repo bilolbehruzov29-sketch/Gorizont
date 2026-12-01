@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n eduverse %}
+{% block body %}
+<div class="ev-shell">
+  {% if env == "school" %}{% include "partials/sidebar_school.html" %}{% else %}{% include "partials/sidebar.html" %}{% endif %}
+  <div class="ev-backdrop" id="ev-backdrop"></div>
+  <div class="ev-main">
+    {% include "partials/topbar.html" %}
+    <main class="ev-content fade-up">
+      {% if platform.announcement_banner %}<div class="alert alert-primary d-flex gap-2"><i class="bi bi-megaphone"></i>{{ platform.announcement_banner }}</div>{% endif %}
+      {% if test_mode_notice or not media_persistent %}<div class="testrezhim" role="status"><i class="bi bi-exclamation-triangle"></i><div>{% if test_mode_notice %}<strong>{{ test_mode_notice }}</strong>{% endif %}{% if not media_persistent %} {% trans "Загруженные файлы (аватары, работы, PDF) хранятся временно и удаляются при перезапуске сервера." %}{% endif %}</div></div>{% endif %}
+      {% include "partials/messages.html" %}
+      {% block content %}{% endblock %}
+      <footer class="ev-app-footer"><span>© {% now "Y" %} {{ platform.site_name }} · {% trans "Продолжайте двигаться вперёд." %}</span><span>{{ platform.tagline }}</span></footer>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Курсы" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><h1>{% trans "Управление курсами" %}</h1><p>{% trans "Статусы, назначение учителей и наборы." %}</p></div><a href="{% url 'courses:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {% trans "Создать курс" %}</a></div>
+<form class="ev-card ev-card-body mb-3" method="get"><div class="row g-2"><div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'Название или фамилия учителя' %}"></div>
+<div class="col-md-4"><select class="form-select" name="status"><option value="">{% trans "Все статусы" %}</option>{% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div><div class="col-md-2"><button class="btn btn-primary w-100">{% trans "Найти" %}</button></div></div></form>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Курс" %}</th><th>{% trans "Учитель" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Учеников" %}</th><th>{% trans "Уроков" %}</th><th></th></tr></thead><tbody>
+{% for c in courses %}<tr><td><a href="{{ c.get_absolute_url }}" class="fw-semibold">{{ c.title }}</a><div class="small text-muted">{{ c.category.name }}{% if not c.is_published %} · {% trans "черновик" %}{% endif %}</div></td>
+<td colspan="2"><form method="post" class="d-flex gap-1">{% csrf_token %}<input type="hidden" name="course" value="{{ c.pk }}">
+<select name="teacher" class="form-select form-select-sm" style="min-width:150px">{% for t in teachers %}<option value="{{ t.pk }}" {% if t.pk == c.teacher_id %}selected{% endif %}>{{ t.display_name }}</option>{% endfor %}</select>
+<select name="status" class="form-select form-select-sm" style="min-width:150px">{% for v, l in statuses %}<option value="{{ v }}" {% if c.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<button class="btn btn-soft btn-sm"><i class="bi bi-check-lg"></i></button></form></td>
+<td>{{ c.n_students }}/{{ c.max_students }}{% if c.n_pending %} <a href="{% url 'courses:manage_students' c.slug %}" class="ev-status st-pending">+{{ c.n_pending }}</a>{% endif %}</td><td>{{ c.n_lessons }}</td>
+<td class="text-end text-nowrap"><a href="{% url 'courses:manage_students' c.slug %}" class="btn btn-ghost btn-sm"><i class="bi bi-people"></i></a> <a href="{% url 'courses:edit' c.slug %}" class="btn btn-ghost btn-sm"><i class="bi bi-pencil"></i></a></td></tr>
+{% empty %}<tr><td colspan="6" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

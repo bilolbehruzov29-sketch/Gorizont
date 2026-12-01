@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{% trans "Интеграции eDonish" %}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-env-badge mb-2">SCHOOL · ADMIN</span><h1>{% trans "Интеграции eDonish" %}</h1><p>{% trans "Только статусы подключений. Токены доступа зашифрованы и никогда не отображаются." %}</p></div></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Ученик" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Режим" %}</th><th>{% trans "Последняя синхронизация" %}</th><th>{% trans "Ошибка" %}</th></tr></thead><tbody>
+{% for i in items %}<tr><td>{{ i.user.display_name }}</td><td>{{ i.get_status_display }}</td><td>{{ i.get_mode_display }}</td><td class="small">{{ i.last_sync_at|date:"d.m.Y H:i"|default:"—" }}</td><td class="small text-danger">{{ i.last_error|truncatechars:80 }}</td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

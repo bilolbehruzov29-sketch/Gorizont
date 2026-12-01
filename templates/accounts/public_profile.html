@@ -1,0 +1,13 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ person.display_name }}{% endblock %}
+{% block content %}
+<div class="ev-card ev-card-body d-flex gap-4 align-items-center mb-4">
+  {% avatar person "lg" %}
+  <div class="flex-fill"><span class="ev-eyebrow">{{ person.get_role_display }}</span><h2 class="mb-1">{{ person.display_name }}</h2>
+    {% if person.is_teacher %}<div class="text-muted">{{ person.teacher_profile.specialization }}{% if person.teacher_profile.experience_years %} · {{ person.teacher_profile.experience_years }} {% trans "лет опыта" %}{% endif %}</div>{% endif %}
+    {% if person.bio %}<p class="mt-2 mb-0">{{ person.bio|linebreaksbr }}</p>{% endif %}</div>
+  {% if person != user %}<a href="{% url 'notifications:conversation' person.pk %}" class="btn btn-soft"><i class="bi bi-chat"></i> {% trans "Написать" %}</a>{% endif %}
+</div>
+{% if courses %}<h5 class="mb-3">{% trans "Курсы преподавателя" %}</h5>
+<div class="row g-3">{% for course in courses %}<div class="col-md-6 col-xl-4">{% include "courses/_course_card.html" %}</div>{% endfor %}</div>{% endif %}
+{% endblock %}

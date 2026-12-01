@@ -1,0 +1,9 @@
+{% load i18n eduverse %}
+  <div class="ev-sidebar-footer">
+    {% if promo %}{{ promo }}{% endif %}
+    <div class="ev-user">
+      {% avatar user %}
+      <a href="{% url 'accounts:profile' %}" class="min-w-0 flex-fill"><div class="ev-user-name text-truncate">{{ user.display_name }}</div><div class="small text-muted text-truncate">{{ user.get_role_display }}</div></a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="ev-icon-btn" style="width:32px" aria-label="{% trans 'Выйти' %}" title="{% trans 'Выйти' %}"><i class="bi bi-box-arrow-right"></i></button></form>
+    </div>
+  </div>

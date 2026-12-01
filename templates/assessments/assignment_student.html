@@ -1,0 +1,24 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-2"><a href="{% url 'assessments:assignments' %}">{% trans "Домашние задания" %}</a> / {{ a.course.title }}</nav>
+<div class="row g-4"><div class="col-lg-7">
+  <div class="ev-card mb-4"><div class="ev-card-body">
+    <h1 class="h3">{{ a.title }}</h1>
+    <div class="d-flex gap-3 small text-muted mb-3 flex-wrap"><span class="{% if a.is_overdue %}text-danger{% endif %}"><i class="bi bi-clock"></i> {% trans "Срок" %}: {{ a.due_date|date:"d.m.Y H:i" }}</span><span><i class="bi bi-star"></i> {% trans "Макс." %} {{ a.max_score }}</span>{% if a.lesson %}<a href="{{ a.lesson.get_absolute_url }}"><i class="bi bi-journal"></i> {{ a.lesson.title }}</a>{% endif %}</div>
+    <div class="ev-prose">{{ a.description|linebreaks }}</div>
+    {% if a.attachment %}<a href="{% url 'assessments:assignment_attachment' a.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-paperclip"></i> {% trans "Файл задания" %}</a>{% endif %}
+  </div></div>
+</div><div class="col-lg-5">
+  {% if sub %}<div class="ev-card mb-4"><div class="ev-card-header"><h3>{% trans "Ваша работа" %}</h3><span class="ms-auto">{% status_badge sub.status sub.get_status_display %}</span></div><div class="ev-card-body">
+    <div class="small text-muted mb-2">{% trans "Отправлено" %} {{ sub.submitted_at|date:"d.m.Y H:i" }}{% if sub.is_late %} · <span class="text-danger">{% trans "с опозданием" %}</span>{% endif %}</div>
+    {% if sub.text %}<div class="p-3 rounded" style="background:var(--ev-surface-2)">{{ sub.text|linebreaksbr }}</div>{% endif %}
+    {% if sub.file %}<a href="{% url 'assessments:submission_file' sub.pk %}" class="btn btn-ghost btn-sm mt-2"><i class="bi bi-file-earmark"></i> {% trans "Мой файл" %}</a>{% endif %}
+    {% if sub.status == 'graded' %}<div class="mt-3 p-3 rounded tone-teal"><div class="ev-stat-value">{{ sub.score }}/{{ a.max_score }}</div>{% if sub.feedback %}<div class="mt-1">{{ sub.feedback|linebreaksbr }}</div>{% endif %}<div class="small mt-1">{{ sub.graded_by.display_name }}</div></div>
+    {% elif sub.status == 'returned' %}<div class="mt-3 p-3 rounded tone-amber"><strong>{% trans "Нужна доработка" %}</strong>{% if sub.feedback %}<div class="mt-1">{{ sub.feedback|linebreaksbr }}</div>{% endif %}</div>{% endif %}
+  </div></div>{% endif %}
+  {% if can_submit %}<form method="post" enctype="multipart/form-data" class="ev-card ev-card-body">{% csrf_token %}<h5>{% if sub %}{% trans "Отправить заново" %}{% else %}{% trans "Сдать работу" %}{% endif %}</h5>
+    {% include "partials/form_fields.html" %}<button class="btn btn-gradient w-100"><i class="bi bi-send"></i> {% trans "Отправить" %}</button></form>
+  {% elif not sub %}<div class="alert alert-danger">{% trans "Срок сдачи истёк, приём работ закрыт." %}</div>{% endif %}
+</div></div>
+{% endblock %}

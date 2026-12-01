@@ -1,0 +1,13 @@
+{% extends "layouts/app.html" %}{% load i18n eduverse %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<div class="ev-page-header"><div><span class="ev-eyebrow">{{ a.course.title }}</span><h1>{{ a.title }}</h1><p>{% trans "Срок" %}: {{ a.due_date|date:"d.m.Y H:i" }} · {% trans "сдано" %} {{ n_sub }}/{{ rows|length }} · {% trans "проверено" %} {{ n_graded }}</p></div>
+<a href="{% url 'assessments:assignment_edit' a.pk %}" class="btn btn-ghost"><i class="bi bi-pencil"></i> {% trans "Редактировать" %}</a></div>
+<div class="ev-card mb-4"><div class="ev-card-body ev-prose">{{ a.description|linebreaks }}{% if a.attachment %}<a href="{% url 'assessments:assignment_attachment' a.pk %}"><i class="bi bi-paperclip"></i> {% trans "Файл задания" %}</a>{% endif %}</div></div>
+<div class="ev-card"><div class="ev-scroll-x"><table class="table ev-table"><thead><tr><th>{% trans "Ученик" %}</th><th>{% trans "Статус" %}</th><th>{% trans "Отправлено" %}</th><th>{% trans "Балл" %}</th><th></th></tr></thead><tbody>
+{% for st, s in rows %}<tr><td><div class="d-flex gap-2 align-items-center">{% avatar st "sm" %}{{ st.display_name }}</div></td>
+<td>{% if s %}{% status_badge s.status s.get_status_display %}{% if s.is_late %} <span class="small text-danger">{% trans "поздно" %}</span>{% endif %}{% else %}<span class="ev-status st-completed">{% trans "Не сдано" %}</span>{% endif %}</td>
+<td class="small text-muted">{{ s.submitted_at|date:"d.m H:i"|default:"—" }}</td><td>{% if s.score is not None %}{{ s.score }}/{{ a.max_score }}{% else %}—{% endif %}</td>
+<td class="text-end">{% if s %}<a href="{% url 'assessments:submission_grade' s.pk %}" class="btn btn-sm {% if s.status == 'submitted' %}btn-primary{% else %}btn-ghost{% endif %}">{% if s.status == 'submitted' %}{% trans "Проверить" %}{% else %}{% trans "Открыть" %}{% endif %}</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="ev-empty">{% trans "Нет назначенных учеников." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
